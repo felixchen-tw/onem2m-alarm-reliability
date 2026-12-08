@@ -4,9 +4,11 @@
 測項
   T0 環境         CSEBase 可達、記錄版本資訊
   T1 基準         接收端正常時，通知是否送達、延遲多少
-  T2 連續失敗     接收端離線 / 回 204 / 回 500 時：會不會重送？第幾次失敗後刪除訂閱？恢復後呢？
+  T2 連續失敗     接收端離線（連線被拒）/ 回 204 / 回 500 時：會不會重送？第幾次失敗後刪除訂閱？恢復後呢？
+                  另跑一次「關閉 socket」：WSL mirrored 網路下不回 RST，只當封包遲到的觀察
   T3 短暫斷線     失敗次數低於刪除門檻：訂閱還在，但斷線期間的通知會不會補送？
   T4 pn 補送      subscription 設 pendingNotification（1=sendLatest、2=sendAllPending）恢復後有沒有補送
+  每個測項用自己的 container（ALARM-<測項>），測完刪掉，避免前一項的訂閱收到後面的告警。
   T5 pollingChannel  ty=15 能不能建立、pollingChannelURI 能不能長輪詢、通知會不會進 pollingChannel
   T6 Discovery    fu=1&ty=4 能不能列出告警、cra（createdAfter）與 lim 有沒有生效
 
@@ -43,6 +45,7 @@ class Runner:
         self.limit, self.settle, self.wait, self.keep, self.mock = limit, settle, wait, keep, mock
         stamp = datetime.now().strftime("%Y%m%d%H%M%S")
         self.ae = f"BehavTest-{stamp}"
+        self.cnt = f"{self.ae}/ALARM"          # 目前測項的 container，run() 逐項切換
         self.results: dict[str, dict] = {}
 
     # ── 共用步驟 ──
@@ -54,10 +57,18 @@ class Runner:
                                         "lbl": ["onem2m-alarm-reliability", "behavior-test"]})
         if not r.ok:
             raise RuntimeError(f"建立 AE 失敗：{r.summary()}")
-        r = self.cse.create(self.ae, TY_CNT, {"rn": "ALARM", "mni": 1000})
+        self.log(f"建立測試 AE：{self.ae}")
+
+    def use_container(self, key: str) -> None:
+        rn = f"ALARM-{key}"
+        r = self.cse.create(self.ae, TY_CNT, {"rn": rn, "mni": 1000})
         if not r.ok:
-            raise RuntimeError(f"建立 ALARM container 失敗：{r.summary()}")
-        self.log(f"建立測試 AE：{self.ae}/ALARM")
+            raise RuntimeError(f"建立 {rn} container 失敗：{r.summary()}")
+        self.cnt = f"{self.ae}/{rn}"
+
+    def drop_container(self) -> None:
+        if not self.keep:
+            self.cse.delete(self.cnt)
 
     def teardown(self) -> None:
         if self.keep:
@@ -69,11 +80,11 @@ class Runner:
     def new_sub(self, rn: str, tag: str, extra: dict | None = None, nu: list[str] | None = None) -> Resp:
         attrs = {"rn": rn, "nu": nu or [f"{self.rx_url}/{tag}"], "nct": 1, "enc": {"net": [3]}}
         attrs.update(extra or {})
-        return self.cse.create(f"{self.ae}/ALARM", TY_SUB, attrs)
+        return self.cse.create(f"{self.cnt}", TY_SUB, attrs)
 
     def alarm(self, seq: int, note: str = "") -> tuple[Resp, float]:
         t = time.time()
-        r = self.cse.create(f"{self.ae}/ALARM", TY_CIN,
+        r = self.cse.create(f"{self.cnt}", TY_CIN,
                             {"cnf": "application/json",
                              "con": json.dumps({"seq": seq, "t": t, "note": note})})
         return r, t
@@ -127,7 +138,7 @@ class Runner:
         return out
 
     def t2_failures(self, mode: str) -> dict:
-        """接收端用 mode 回應（down / http204 / http500），持續產生告警，觀察訂閱何時被刪。"""
+        """接收端用 mode 回應（reset / down / http204 / http500），持續產生告警，觀察訂閱何時被刪。"""
         tag, rn = f"t2-{mode}", f"sub-t2-{mode}"
         self.rx.set_mode("ok")
         s = self.new_sub(rn, tag)
@@ -135,6 +146,7 @@ class Runner:
         if not s.ok:
             return out
         mark = self.rx.mark()
+        resets0 = self.rx.resets
         self.rx.set_mode(mode)
         n_max = self.limit + 4
         steps, deleted_at, sent = [], None, []
@@ -142,8 +154,8 @@ class Runner:
             r, _ = self.alarm(i, f"failure-{mode}")
             sent.append(r.res().get("ri"))
             time.sleep(self.settle)
-            alive = self.cse.exists(f"{self.ae}/ALARM/{rn}")
-            sub = self.cse.retrieve(f"{self.ae}/ALARM/{rn}").res() if alive else {}
+            alive = self.cse.exists(f"{self.cnt}/{rn}")
+            sub = self.cse.retrieve(f"{self.cnt}/{rn}").res() if alive else {}
             steps.append({"alarm": i, "sub_exists": alive,
                           "nbOfFailedNotifications_visible": sub.get("nfn") or sub.get("nbOfFailedNotifications")})
             if alive is False and deleted_at is None:
@@ -151,6 +163,7 @@ class Runner:
                 self.log(f"[{mode}] 第 {i} 筆告警後訂閱消失")
                 break
         attempts_during = len(self.notifs(tag, mark))
+        resets_during = self.rx.resets - resets0
         # 恢復
         self.rx.set_mode("ok")
         m2 = self.rx.mark()
@@ -166,7 +179,9 @@ class Runner:
             "deleted_after_n_failures": deleted_at,
             "configured_limit": self.limit,
             "attempts_reaching_receiver_while_failing": attempts_during,
-            "retries_observed": max(0, attempts_during - len(sent)) if mode != "down" else None,
+            "connections_reset_while_failing": resets_during if mode == "reset" else None,
+            "retries_observed": (max(0, resets_during - len(sent)) if mode == "reset" else
+                                 None if mode == "down" else max(0, attempts_during - len(sent))),
             "steps": steps,
             "after_recover": {"new_alarm_delivered": any(self.ri_of(e) == new_ri for e in after) if got else False,
                               "missed_alarms_resent": len(resent)},
@@ -182,7 +197,7 @@ class Runner:
         if not s.ok:
             return out
         n = max(1, self.limit - 1)
-        self.rx.set_mode("down")
+        self.rx.set_mode("reset")
         missed = []
         for i in range(n):
             r, _ = self.alarm(i, "short-outage")
@@ -198,7 +213,7 @@ class Runner:
         time.sleep(self.settle)
         after = self.notifs(tag, m)
         out.update({"alarms_during_outage": n,
-                    "sub_alive_after": self.cse.exists(f"{self.ae}/ALARM/{rn}"),
+                    "sub_alive_after": self.cse.exists(f"{self.cnt}/{rn}"),
                     "spontaneous_notifications_after_recover": spontaneous,
                     "missed_alarms_resent": sum(1 for e in after if self.ri_of(e) in missed),
                     "new_alarm_delivered": any(self.ri_of(e) == new_ri for e in after),
@@ -213,10 +228,10 @@ class Runner:
         out: dict = {"pn": pn, "meaning": {1: "sendLatest", 2: "sendAllPending"}[pn], "create_sub": s.summary()}
         if not s.ok:
             return out
-        got_back = self.cse.retrieve(f"{self.ae}/ALARM/{rn}").res()
+        got_back = self.cse.retrieve(f"{self.cnt}/{rn}").res()
         out["pn_echoed"] = got_back.get("pn")
         n = max(1, min(2, self.limit - 1))        # 不觸發刪除
-        self.rx.set_mode("down")
+        self.rx.set_mode("reset")
         missed = []
         for i in range(n):
             r, _ = self.alarm(i, f"pn{pn}")
@@ -254,7 +269,7 @@ class Runner:
             self.alarm(1, "polling")
             time.sleep(self.settle)
             out["retrieve_pcu_after_alarm"] = self.cse.retrieve(f"{self.ae}/pch/pcu", timeout=15).summary()
-            out["sub_alive_after"] = self.cse.exists(f"{self.ae}/ALARM/sub-t5")
+            out["sub_alive_after"] = self.cse.exists(f"{self.cnt}/sub-t5")
         pcu = out["retrieve_pcu_empty"]
         out["long_polling_supported"] = bool(pcu["rsc"] and 2000 <= pcu["rsc"] < 3000) or (
             pcu["error"] is not None and "timed out" in str(pcu["error"]))
@@ -266,10 +281,10 @@ class Runner:
         marker_ct = r0.res().get("ct")
         time.sleep(1.1)                                  # ct 精度到秒
         new = [self.alarm(i, "discovery-new")[0].res().get("ri") for i in range(3)]
-        total = self.cse.discover(f"{self.ae}/ALARM", ty=TY_CIN)
+        total = self.cse.discover(f"{self.cnt}", ty=TY_CIN)
         all_uris = uril(total)
-        cra = self.cse.discover(f"{self.ae}/ALARM", ty=TY_CIN, cra=marker_ct) if marker_ct else None
-        lim = self.cse.discover(f"{self.ae}/ALARM", ty=TY_CIN, lim=2)
+        cra = self.cse.discover(f"{self.cnt}", ty=TY_CIN, cra=marker_ct) if marker_ct else None
+        lim = self.cse.discover(f"{self.cnt}", ty=TY_CIN, lim=2)
         cra_uris = uril(cra) if cra else []
         # 取一筆回來看 ri / ct，確認兩階段（先列 URI，再逐筆 RETRIEVE）可行
         sample = self.cse.retrieve(cra_uris[-1] if cra_uris else (all_uris[-1] if all_uris else "")).res()
@@ -287,7 +302,8 @@ class Runner:
     def run(self, only: set[str] | None) -> dict:
         plan = [("T0", "環境", self.t0_env),
                 ("T1", "基準通知", self.t1_baseline),
-                ("T2-down", "接收端離線", lambda: self.t2_failures("down")),
+                ("T2-reset", "接收端離線（連線被拒）", lambda: self.t2_failures("reset")),
+                ("T2-down", "接收端關閉 socket（觀察封包遲到）", lambda: self.t2_failures("down")),
                 ("T2-http204", "接收端回 204", lambda: self.t2_failures("http204")),
                 ("T2-http500", "接收端回 500", lambda: self.t2_failures("http500")),
                 ("T3", "短暫斷線", self.t3_short_outage),
@@ -308,11 +324,13 @@ class Runner:
                     continue
                 print(f"▶ {key} {title}", flush=True)
                 try:
+                    self.use_container(key)
                     self.results[key] = fn()
                 except Exception as e:  # 單項失敗不中斷其他測項
                     self.results[key] = {"exception": repr(e), "trace": traceback.format_exc()}
                     self.log(f"{key} 例外：{e!r}")
                 self.rx.set_mode("ok")
+                self.drop_container()
         finally:
             self.teardown()
         return self.results
@@ -339,19 +357,32 @@ def summarize(res: dict, meta: dict) -> str:
         ("基準：通知送達", "送達", f"{g('T1', 'delivered')}/{g('T1', 'sent')}，p50 {g('T1', 'latency_ms', 'p50')} ms"),
         ("建立訂閱時送驗證請求", "會（vrq）", g("T1", "verification_request_seen")),
     ]
-    for m in ("down", "http204", "http500"):
+    labels = {"reset": "接收端離線（連線被拒）", "http204": "接收端回 204", "http500": "接收端回 500",
+              "down": "接收端關閉 socket（mirrored 網路下封包遲到，僅供觀察）"}
+    for m in ("reset", "http204", "http500", "down"):
         k = f"T2-{m}"
-        if k in res:
-            rows.append((f"接收端 {m}：訂閱何時被刪", "規格未要求刪除",
-                         f"第 {g(k, 'deleted_after_n_failures')} 筆後（門檻設定 {g(k, 'configured_limit')}）"))
-            rows.append((f"接收端 {m}：恢復後補送漏掉的", "依 pn / nsp", g(k, "after_recover", "missed_alarms_resent")))
+        if k not in res:
+            continue
+        n_del, n_sent = g(k, "deleted_after_n_failures"), g(k, "alarms_sent_while_failing")
+        when = (f"門檻設定 {g(k, 'configured_limit')}，第 {n_del} 次連續失敗後刪除" if n_del != "—"
+                else f"門檻設定 {g(k, 'configured_limit')}，送了 {n_sent} 筆仍未刪除")
+        rows.append((f"{labels[m]}：訂閱何時被刪", "規格未要求刪除", when))
+        if m == "down":
+            rows.append((f"{labels[m]}：恢復後收到斷線期間的告警", "—",
+                         f"{g(k, 'after_recover', 'missed_alarms_resent')} 筆（TCP 重傳遲到，不是 CSE 補送）"))
+        else:
+            rows.append((f"{labels[m]}：恢復後補送漏掉的", "依 pn / nsp", g(k, "after_recover", "missed_alarms_resent")))
+        if m == "reset":
+            rows.append((f"{labels[m]}：失敗期間的連線嘗試", "—",
+                         f"{g(k, 'connections_reset_while_failing')} 次（{n_sent} 筆告警）"))
     if "T3" in res:
-        rows.append(("短暫斷線（未達門檻）漏接率", "—", g("T3", "loss_rate")))
+        rows.append(("短暫斷線（連線被拒，未達門檻）漏接率", "—", g("T3", "loss_rate")))
     for pn in (1, 2):
         k = f"T4-pn{pn}"
         if k in res:
+            echo = "回應未包含 pn" if g(k, "pn_echoed") == "—" else f"回讀 pn={g(k, 'pn_echoed')}"
             rows.append((f"pn={pn}（{g(k, 'meaning')}）補送", f"補送 {g(k, 'spec_expected_resend')} 筆",
-                         f"建立 rsc={g(k, 'create_sub', 'rsc')}，回讀 pn={g(k, 'pn_echoed')}，實際補送 {g(k, 'resend_total')} 筆"))
+                         f"建立 rsc={g(k, 'create_sub', 'rsc')}，{echo}，實際補送 {g(k, 'resend_total')} 筆"))
     if "T5" in res:
         rows.append(("pollingChannel 建立", "支援", f"rsc={g('T5', 'create_pch', 'rsc')}"))
         rows.append(("pollingChannelURI 長輪詢", "支援",

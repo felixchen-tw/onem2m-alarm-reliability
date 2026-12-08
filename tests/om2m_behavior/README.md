@@ -8,7 +8,7 @@
 | 檔案 | 用途 |
 |---|---|
 | `run_behavior_tests.py` | 主程式，依序跑 T0–T6，輸出 `results/<時間>/` |
-| `receiver.py` | 通知接收器，可切換 `ok`、`http204`、`http500`、`down`、`blackhole`；也能單獨執行 |
+| `receiver.py` | 通知接收器，可切換 `ok`、`http204`、`http500`、`reset`、`down`、`blackhole`；也能單獨執行。斷線一律用 `reset`（accept 後送 RST）；`down`（關 socket）在 WSL mirrored 網路下不會被立刻拒絕，只當封包遲到的觀察 |
 | `om2m.py` | 極簡 oneM2M HTTP 客戶端（只用標準函式庫，之後 AE 也會沿用） |
 | `mock_cse.py` | 模擬 CSE，只用來確認腳本能跑，**結果不能當數據** |
 
@@ -18,7 +18,7 @@
 |---|---|---|
 | T0 | CSE 可達 | RETRIEVE CSEBase |
 | T1 | 正常通知 | 建訂閱、送 5 筆告警，量送達數與延遲；順便看建立訂閱時有沒有驗證請求 |
-| T2 | 連續失敗 | 接收端分別 `down`、回 `204`、回 `500`，一筆筆送告警，每筆後檢查訂閱是否還在；恢復後看漏掉的有沒有補送、新告警收不收得到 |
+| T2 | 連續失敗 | 接收端分別 `reset`（連線被拒）、回 `204`、回 `500`，另跑一次 `down` 觀察；每個測項用自己的 container，一筆筆送告警，每筆後檢查訂閱是否還在；恢復後看漏掉的有沒有補送、新告警收不收得到 |
 | T3 | 短暫斷線 | 失敗次數控制在門檻以下，確認訂閱存活，但斷線中的告警是否就此消失 |
 | T4 | `pn` 補送 | 訂閱設 `pn=1`（sendLatest）與 `pn=2`（sendAllPending），斷線後恢復，看有沒有補送 |
 | T5 | pollingChannel | 建 `ty=15`、RETRIEVE `pcu`（長輪詢）、訂閱 nu 指向 AE 後送告警再讀 `pcu` |

@@ -124,7 +124,7 @@ class MockCSE:
         if ty == 23:
             for nu in attrs.get("nu", []):
                 if nu.startswith("http"):
-                    ok = self._send_notify(nu, {"m2m:sgn": {"vrq": True, "sur": path, "cr": "admin:admin"}})
+                    ok = self._send_notify(nu, {"m2m:sgn": {"m2m:vrq": True, "m2m:sud": False}})
                     if not ok:
                         return 5204, {"m2m:dbg": "Error during the verification request"}
             attrs["nfn"] = 0
@@ -150,8 +150,9 @@ class MockCSE:
             subs = [(k, v) for k, v in self.res.items()
                     if v["ty"] == 23 and k.rsplit("/", 1)[0] == cnt_path]
         for sub_path, sub in subs:
-            payload = {"m2m:sgn": {"nev": {"rep": {"m2m:cin": cin_attrs}, "net": 3},
-                                   "sur": sub["attrs"]["ri"]}}
+            # 與 OM2M 1.4.1 實際送出的格式一致：內層鍵都帶 m2m: 前綴
+            payload = {"m2m:sgn": {"m2m:nev": {"m2m:rep": {"m2m:cin": cin_attrs}, "m2m:net": 3},
+                                   "m2m:sur": sub["attrs"]["ri"]}}
             for nu in sub["attrs"].get("nu", []):
                 threading.Thread(target=self._notify_and_count, args=(sub_path, nu, payload), daemon=True).start()
 

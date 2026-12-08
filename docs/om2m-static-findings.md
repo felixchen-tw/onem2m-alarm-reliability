@@ -2,7 +2,7 @@
 
 來源：Eclipse OM2M 1.4.1 官方發行包 `eclipse-om2m-v1-4-1.zip`（download.eclipse.org/om2m/releases/1.4.1），
 用 `javap -c` 反組譯 `org.eclipse.om2m.core`、`commons`、`binding.http` 三個 bundle 的 class 檔閱讀。
-**這些都是讀程式碼得到的推論，還沒有在執行中的 OM2M 上驗證**；`tests/om2m_behavior/` 的腳本就是用來實測確認的。
+第 1–6 節是讀程式碼得到的推論；2026-12-08 已在 WSL 的 OM2M 上實測，結果見文末「實測對照表」。
 課程 Lab 若用的是其他版本，結論可能不同，實測時要記錄版本。
 
 ## 1. 通知送不到時：不重送、不暫存，連續失敗後刪訂閱
@@ -19,7 +19,7 @@
 
 **對專題的意義**：告警送不到就直接消失；斷線期間只要累積幾筆告警，訂閱本身也會被刪掉，恢復後連新的告警都收不到。
 這是「直接通知」做法在長時間斷線後永久失聯的原因，也是 Discovery 補回做法必須「重連時檢查並重建訂閱」的依據。
-實測要確認的是：刪除發生在第幾次失敗（`>` 還是 `>=` 門檻）。
+實測結果：門檻設 3 時在第 5 次連續失敗刪除（見文末對照表）。
 
 ## 2. 成功的定義很窄：接收端要回 HTTP 200 或 `X-M2M-RSC: 2000`
 
@@ -62,14 +62,25 @@ Discovery 補回要改成：用 `fu=1&ty=4` 拿到全部 URI，再在 App 端依
 `Notifier.performVerificationRequest`：若 notificationURI 不等於建立者自己，OM2M 會先送一個 `vrq=true` 的 NOTIFY，
 失敗就讓建立訂閱失敗。所以**建立訂閱時接收端必須在線**，App 斷線中無法重建訂閱，要等連上後再建。
 
-## 實測後要填的對照表
+## 實測對照表
+
+實測環境：課程 Lab 版 OM2M（原始碼 tag 1.4.1，Jetty 8.1.16）IN-CSE，`in-cse/in-name`，
+`nbOfFailedNotificationsBeforeDeletion=3`，WSL Ubuntu-20.04，Python 3.8.10，2026-12-08。
+原始資料：`tests/om2m_behavior/results/20261208-191912/`（不進 git）與 OM2M 的 `log.out`。
+
+**注意（WSL mirrored 網路）**：這台 WSL 是 `networkingMode=mirrored`，連到沒人 listen 的 127.0.0.1 埠不會回 RST，
+而是卡到逾時；接收器重開後 TCP 重傳會把卡住的 NOTIFY 送進來（實測晚 3–20 秒、順序打亂）。
+所以「接收端離線」改用接收器的 `reset` 模式（accept 後送 RST）模擬，關閉 socket 的結果只當封包遲到的觀察，不當結論。
 
 | 項目 | 規格（TS-0001/0004） | 靜態檢查預期 | 實測結果 |
 |---|---|---|---|
-| 通知送不到 | 依 pn / nsp / CMDH 決定是否暫存 | 不重送、不暫存 | |
-| 連續失敗 | 規格未要求刪除訂閱 | 超過門檻刪除訂閱 | |
-| 接收端回 204 | 屬成功回應 | 可能算失敗 | |
-| pn=sendLatest / sendAllPending | 恢復可達後補送 | 接受但不補送 | |
-| pollingChannel 建立 | 支援 | 可建立 | |
-| pollingChannelURI 長輪詢 | 支援 | 5001 未實作 | |
-| Discovery `cra` | 支援 | 被忽略 | |
+| 建立訂閱時的驗證請求 | 會送 | 會送，失敗則建立失敗 | 符合：每個訂閱都先收到 `{"m2m:sgn":{"m2m:vrq":true,"m2m:sud":false}}`；nu 指向 AE 本身時建立失敗 `5204 Error during the verification request` |
+| 通知送不到 | 依 pn / nsp / CMDH 決定是否暫存 | 不重送、不暫存 | 符合：連線被拒時 5 筆告警只有 5 次連線嘗試，沒有重送；恢復後漏掉的 0 筆補送。短暫斷線（2 筆、未達刪除）訂閱仍在、新告警收得到，但斷線中的 2 筆全部遺失 |
+| 連續失敗 | 規格未要求刪除訂閱 | 超過門檻刪除訂閱 | 符合，且確認時機：門檻設 3 時，log 依序印 `increase failed notifs(0)`～`(3)`，**第 5 次連續失敗**印 `Reach the limit of failed notifs --> delete subscription`。連線被拒、回 204、回 500 三種情況都一樣 |
+| 接收端回 204 | 屬成功回應 | 可能算失敗 | 算失敗：與回 500 相同，第 5 次後刪除訂閱 |
+| pn=sendLatest / sendAllPending | 恢復可達後補送 | 接受但不補送 | 符合：建立回 `2001`，但建立與 RETRIEVE 的回應都不包含 `pn`；斷線 2 筆、恢復後補送 0 筆 |
+| pollingChannel 建立 | 支援 | 可建立 | 符合：`2001`，回應帶 `pcu`（例：`/in-cse/pcu-446863153`） |
+| pollingChannelURI 長輪詢 | 支援 | 5001 未實作 | 不能用，但回應碼與預期不同：RETRIEVE `<pch>/pcu` 回 `4004 Resource not found`（不是 5001） |
+| Discovery `fu=1&ty=4` | 支援 | 可用 | 符合：`2000`，回 container 內全部 contentInstance URI |
+| Discovery `cra` | 支援 | 被忽略 | 符合：帶 `cra` 仍回全部 4 筆（預期 3） |
+| Discovery `lim` | 支援 | 生效 | 符合：`lim=2` 回 2 筆 |

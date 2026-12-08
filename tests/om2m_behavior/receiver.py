@@ -4,7 +4,9 @@
   ok       回 HTTP 200 + X-M2M-RSC: 2000（正常）
   http204  回 HTTP 204、不帶 X-M2M-RSC（HTTP 上算成功，看 OM2M 認不認）
   http500  回 HTTP 500 + X-M2M-RSC: 5000（接收端出錯）
-  down     關掉 listening socket，連線會被拒絕（模擬接收端離線）
+  reset    繼續 listen，但 accept 後立刻送 RST 關閉（模擬「連線被拒」的接收端離線）
+  down     關掉 listening socket。WSL mirrored 網路下 loopback 不回 RST，連線會卡住，
+           接收器重開後 TCP 重傳才送到，所以只當「封包遲到」的觀察，不當作離線
   blackhole 收下連線但不回應，直到 OM2M 逾時（模擬封包被丟、NAT 失效）
 
 單獨執行：python3 receiver.py --port 9090   （Ctrl-C 結束，通知印到螢幕並寫成 JSONL）
@@ -13,12 +15,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import socket
+import struct
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-MODES = ("ok", "http204", "http500", "down", "blackhole")
+MODES = ("ok", "http204", "http500", "reset", "down", "blackhole")
 
 
 class _Handler(BaseHTTPRequestHandler):
@@ -58,6 +62,16 @@ class _Server(ThreadingHTTPServer):
     allow_reuse_address = True
     owner: "NotificationReceiver"
 
+    def verify_request(self, request, client_address) -> bool:
+        if self.owner.mode != "reset":
+            return True
+        # SO_LINGER(1, 0)：close 時直接送 RST，對方看到的是連線被重設
+        request.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))
+        request.close()
+        with self.owner._lock:
+            self.owner.resets += 1
+        return False
+
 
 class NotificationReceiver:
     def __init__(self, bind: str = "0.0.0.0", port: int = 9090, jsonl: str | Path | None = None,
@@ -66,6 +80,7 @@ class NotificationReceiver:
         self.jsonl = Path(jsonl) if jsonl else None
         self.blackhole_seconds = blackhole_seconds
         self.events: list[dict] = []
+        self.resets = 0                      # reset 模式下被 RST 掉的連線數
         self._lock = threading.Lock()
         self._srv: _Server | None = None
         self._thread: threading.Thread | None = None
@@ -140,10 +155,20 @@ class NotificationReceiver:
             time.sleep(0.1)
 
 
-# ── 解析通知內容（OM2M JSON：{"m2m:sgn": {"nev": {"rep": {...}, "net": 1}, "sur": ..., "vrq": ...}}）──
+# ── 解析通知內容 ──
+# OM2M 1.4.1 內層鍵都帶前綴：{"m2m:sgn": {"m2m:nev": {"m2m:rep": {"m2m:cin": {...}}}, "m2m:sur": ..., "m2m:vrq": ...}}
+# 其他實作可能不帶前綴，所以先把所有鍵的 "m2m:" 拿掉再查。
+def _strip(x):
+    if isinstance(x, dict):
+        return {(k[4:] if isinstance(k, str) and k.startswith("m2m:") else k): _strip(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_strip(v) for v in x]
+    return x
+
+
 def _sgn(body) -> dict:
     if isinstance(body, dict):
-        return body.get("m2m:sgn") or body.get("sgn") or {}
+        return _strip(body).get("sgn") or {}
     return {}
 
 
