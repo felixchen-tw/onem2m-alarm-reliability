@@ -46,7 +46,7 @@ docs/            實測紀錄、規格對照
 
 ## 目前進度
 
-- [x] 專案骨架
+- [x] 專案骨架、[開發用計畫書](docs/PLAN.md)
 - [x] OM2M 1.4.1 原始碼層級的靜態檢查，見 [docs/om2m-static-findings.md](docs/om2m-static-findings.md)
 - [x] OM2M 行為實測腳本，見 [tests/om2m_behavior/](tests/om2m_behavior/)
 - [ ] 在 WSL 的 OM2M 上實際跑行為實測，填寫規格對照表

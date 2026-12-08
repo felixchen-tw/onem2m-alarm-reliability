@@ -1,0 +1,49 @@
+# CLAUDE.md
+
+oneM2M 期末專題：「斷線也不漏接：NAT 後方邊緣場域的 oneM2M 告警可靠遞送」。一人組，作者 Felix。
+
+**開始任何工作前先讀 `docs/PLAN.md`**（題目、做法、架構、資源樹、指標、時程），以及 `docs/om2m-static-findings.md`（OM2M 1.4.1 已知行為）。
+
+## 溝通與寫作
+
+- 全程用**繁體中文**回覆、寫註解與文件。
+- 文件、簡報、commit message 裡**不要用 RQ1、S4、D2 這類代號**，直接寫「OM2M 行為實測」「Discovery 主動補回」「場域上行斷線」等描述。
+- 沒有實測過的東西不要寫成結論；靜態推論要標明「待實測」。不要編造數據。
+
+## 技術約定
+
+- 平台：Eclipse OM2M（課程 Lab 版本，或官方 1.4.1）。HTTP 綁定、JSON，路徑格式 `/~/<cse-id>/<cse-name>/...`，`X-M2M-Origin` 帶身分，`Content-Type: application/json;ty=N`。
+- Python 3.9+，**優先只用標準函式庫**（告警 App 要能在 Android Termux 跑）。共用客戶端在 `tests/om2m_behavior/om2m.py`，之後會移到 `ae/`。
+- 設定一律從 `.env` 讀（範本 `.env.example`）。**不要把密碼、金鑰、WireGuard 設定、原始實驗資料 commit 進 git**（見 `.gitignore`）。
+- 故障注入腳本只擋特定埠，不要整台斷網（會把 SSH 一起斷掉）；每個注入都要有對應的恢復指令。
+- 實驗輸出：原始資料寫到 `experiments/raw/` 或 `results/`（不進 git），整理後的 CSV／摘要才提交。
+
+## 常用指令
+
+```bash
+# 行為實測（需要 OM2M 在跑；設定見 tests/om2m_behavior/README.md）
+python3 tests/om2m_behavior/run_behavior_tests.py
+# 沒有 OM2M 時用模擬 CSE 驗證腳本
+python3 tests/om2m_behavior/run_behavior_tests.py --mock
+# 單獨開通知接收器
+python3 tests/om2m_behavior/receiver.py --port 9090
+```
+
+改完程式至少跑一次 `--mock` 確認沒壞。
+
+## 目錄
+
+```
+deploy/          in-cse（VPS）、mn-cse（Mini PC）的 docker compose 與反向代理
+ae/              感測器模擬、告警規則、告警 App
+tests/           OM2M 行為實測
+fault-injection/ 斷線與網路劣化腳本
+experiments/     實驗矩陣與執行器
+analysis/        分析與畫圖
+docs/            計畫、實測紀錄、規格對照
+```
+
+## 目前狀態（12/08）
+
+- 完成：專案骨架、OM2M 行為實測腳本（已用模擬 CSE 跑通）、OM2M 1.4.1 靜態檢查
+- 下一步：在 WSL 的 OM2M 上實際跑行為實測，把結果填進 `docs/om2m-static-findings.md` 的對照表；接著部署 VPS 與 Mini PC
