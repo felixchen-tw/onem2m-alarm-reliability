@@ -45,5 +45,7 @@ docs/            計畫、實測紀錄、規格對照
 
 ## 目前狀態（12/08）
 
-- 完成：專案骨架、OM2M 行為實測腳本（已用模擬 CSE 跑通）、OM2M 1.4.1 靜態檢查
-- 下一步：在 WSL 的 OM2M 上實際跑行為實測，把結果填進 `docs/om2m-static-findings.md` 的對照表；接著部署 VPS 與 Mini PC
+- 完成：專案骨架、OM2M 1.4.1 靜態檢查、OM2M 行為實測（WSL 上的 OM2M，結果在 `docs/om2m-static-findings.md`，證據在 `docs/evidence/om2m-behavior-20261208/`）
+- 已定案比較的做法：直接通知（基準）、輪詢信箱（IN-CSE 上的信箱 container）、Discovery 主動補回（重連時重建訂閱、App 端依 resourceID 過濾），MQTT 選做；「CSE 補送」與原生 pollingChannel 寫成規格落差，不列入比較
+- 下一步：部署 VPS 的 IN-CSE 與 Mini PC 的 MN-CSE
+- WSL 注意：這台是 mirrored 網路，Windows 的 8080 被佔用，OM2M IN-CSE 改用 18080；模擬接收端離線要用接收器的 `reset` 模式

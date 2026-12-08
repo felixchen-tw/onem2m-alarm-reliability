@@ -24,20 +24,23 @@ oneM2M 的通知預設是「送出就算」：Hosting CSE 把 NOTIFY 送到 noti
 
 預期貢獻：一份有數據支撐的建議做法「通知為主、Discovery 補回為輔、以 resourceID 去重」，以及一份 OM2M 與規格落差的實測紀錄。
 
-## 3. 比較的做法（逐層疊加）
+## 3. 比較的做法（12/08 依 OM2M 行為實測定案）
 
 | 做法 | 告警怎麼到 App | 預期：App 端斷線 | 預期：場域上行斷線 |
 |---|---|---|---|
 | 直接通知（基準） | App 經 WireGuard 可達，MN-CSE 直接 HTTP NOTIFY | 漏接 | 漏接 |
-| 輪詢通道 | 通知送進 App 在 IN-CSE 上的 pollingChannel，App 長輪詢 | 不漏 | 漏接（MN 送不到 IN） |
-| 輪詢通道 + CSE 補送 | 訂閱設 `pn=2`（sendAllPending），恢復後由 CSE 補送 | 不漏 | 若 OM2M 支援則不漏 |
-| 輪詢通道 + Discovery 主動補回 | App 重連後用 Discovery 查漏接告警，逐筆取回，依 resourceID 去重 | 不漏 | 不漏，代價是查詢流量與補回延遲 |
+| 輪詢信箱 | MN 的訂閱通知轉寫進 IN-CSE 上 App 專屬的信箱 container，App 長輪詢或定期 RETRIEVE | 不漏（信箱代存） | 漏接（MN 送不到 IN，且連續失敗後訂閱被刪） |
+| Discovery 主動補回 | App 重連後檢查並重建訂閱，用 Discovery 列出 ALARM 底下全部告警 URI，在 App 端依 resourceID 過濾出漏掉的，逐筆取回並去重 | 不漏 | 不漏，代價是查詢流量與補回延遲 |
 | MQTT 持久連線（選做） | MN-CSE 與 App 都連 VPS 上的 broker，QoS 1、persistent session | 不漏（broker 代存） | 取決於 MN 端 client 是否暫存 |
 
 Discovery 補回不依賴 CSE 實作細節：告警早已寫進 MN-CSE 的 ALARM container，只要資料在資源樹上就查得回來。
 
-> **靜態檢查已發現的落差**（見 `docs/om2m-static-findings.md`，待實測確認）：OM2M 1.4.1 通知失敗不重送、連續失敗後刪訂閱；pn 只存不用；pollingChannelURI 的 RETRIEVE 未實作；Discovery 的 `cra` 被忽略。
-> 若實測證實，「輪詢通道」改用備案（IN-CSE 上 App 專屬 container 當信箱，或 MQTT），「CSE 補送」從比較中移除並寫成規格落差；Discovery 補回改為「列出全部 URI 後在 App 端依 resourceID 過濾」，並加上「重連時檢查並重建訂閱」。
+> **定案依據**（OM2M 行為實測，見 `docs/om2m-static-findings.md` 的實測對照表與 `docs/evidence/om2m-behavior-20261208/`）：
+> OM2M 1.4.1 通知失敗不重送、不暫存，門檻 3 時第 5 次連續失敗刪除訂閱；`pn` 被接受但沒有作用；pollingChannelURI 讀取回 4004，不能長輪詢；Discovery 的 `cra` 被忽略、`lim` 有效。
+> 因此：
+> - 「CSE 補送」（訂閱設 `pn`）從比較中移除，寫成規格落差。
+> - 原生 `<pollingChannel>` 不可用，「輪詢通道」改為 IN-CSE 上的信箱 container。
+> - Discovery 補回不用 `cra`，改為列出全部 URI 後在 App 端依 resourceID 過濾，並在重連時檢查並重建訂閱。
 
 ## 4. 系統架構與設備
 
@@ -67,12 +70,11 @@ mn-cse <CSEBase>
       └─ sub-app <subscription>
            nu  = 告警 App（依做法而定）
            enc = net:[3]（只通知新增子資源）
-           pn  = 2（CSE 補送做法，若支援）
 
 IN-CSE（VPS）
 in-cse <CSEBase>
 └─ AE-AlarmApp <AE>
-   └─ pch <pollingChannel>  輪詢通道做法的通知落點
+   └─ MAILBOX <container>   輪詢信箱做法的告警落點（OM2M 的 pollingChannel 不能長輪詢，改用這個）
 ```
 
 ### 告警內容格式（contentInstance 的 con）
@@ -84,7 +86,7 @@ in-cse <CSEBase>
 
 ### 關鍵機制
 
-- **Discovery 補回**：App 記下已收到的 resourceID 集合與最後 `ct`；重連後送 `fu=1&ty=4`（加 `cra` 若 CSE 支援）到 ALARM，取得 URI 清單，對不在集合裡的逐筆 RETRIEVE（兩階段）。
+- **Discovery 補回**：App 記下已收到的 resourceID 集合與最後 `ct`；重連後送 `fu=1&ty=4` 到 ALARM（OM2M 忽略 `cra`，所以不帶），取得全部 URI 清單，對不在集合裡的逐筆 RETRIEVE（兩階段）。清單大小由 ALARM 的 `mni` 控制。
 - **去重**：通知與補回可能同時送到同一筆告警，以 contentInstance 的 resourceID 去重，並記錄重複次數。
 - **訂閱存活檢查**：OM2M 連續失敗後會刪訂閱，App 重連時檢查 `sub-app` 是否存在，不在就重建（建立時接收端必須在線，因為 OM2M 會先送驗證請求）。
 - **門檻判斷**：放在告警規則 AE，因為 `eventNotificationCriteria` 不能比較內容數值。

@@ -15,10 +15,11 @@
 | 做法 | 告警怎麼到 App |
 |---|---|
 | 直接通知（基準） | App 經 WireGuard 變得可達，CSE 直接 HTTP NOTIFY |
-| 輪詢通道 | 通知送進 App 在 IN-CSE 上的 `<pollingChannel>`，App 長輪詢取回 |
-| 輪詢通道 + CSE 補送 | subscription 設 `pn`，由 Hosting CSE 在恢復後補送 |
-| 輪詢通道 + Discovery 主動補回 | App 重連後用 Discovery 查漏掉的告警，依 resourceID 去重 |
+| 輪詢信箱 | 告警轉寫進 IN-CSE 上 App 專屬的信箱 container，App 長輪詢或定期取回 |
+| Discovery 主動補回 | App 重連後檢查並重建訂閱，用 Discovery 列出全部告警，依 resourceID 過濾出漏掉的並去重 |
 | MQTT 持久連線（選做） | MN-CSE 與 App 都連 VPS 上的 broker，QoS 1 |
+
+「CSE 補送」（subscription 設 `pn`）與原生 `<pollingChannel>` 長輪詢在 OM2M 1.4.1 上實測不可用，不列入比較，寫成規格落差，見 [docs/om2m-static-findings.md](docs/om2m-static-findings.md)。
 
 量測指標：漏接率、補齊時間（p50/p95）、正常延遲、重複告警數、額外流量。
 
@@ -49,7 +50,7 @@ docs/            實測紀錄、規格對照
 - [x] 專案骨架、[開發用計畫書](docs/PLAN.md)
 - [x] OM2M 1.4.1 原始碼層級的靜態檢查，見 [docs/om2m-static-findings.md](docs/om2m-static-findings.md)
 - [x] OM2M 行為實測腳本，見 [tests/om2m_behavior/](tests/om2m_behavior/)
-- [ ] 在 WSL 的 OM2M 上實際跑行為實測，填寫規格對照表
+- [x] 在 WSL 的 OM2M 上實際跑行為實測，填寫規格對照表（證據見 [docs/evidence/om2m-behavior-20261208/](docs/evidence/om2m-behavior-20261208/README.md)），並據此定案比較的做法
 - [ ] VPS 與 Mini PC 部署、跨公網註冊
 - [ ] 各做法實作、故障注入、實驗矩陣
 - [ ] 分析與 Demo
