@@ -1,0 +1,75 @@
+# OM2M 1.4.1 靜態檢查結果（實測前的預期）
+
+來源：Eclipse OM2M 1.4.1 官方發行包 `eclipse-om2m-v1-4-1.zip`（download.eclipse.org/om2m/releases/1.4.1），
+用 `javap -c` 反組譯 `org.eclipse.om2m.core`、`commons`、`binding.http` 三個 bundle 的 class 檔閱讀。
+**這些都是讀程式碼得到的推論，還沒有在執行中的 OM2M 上驗證**；`tests/om2m_behavior/` 的腳本就是用來實測確認的。
+課程 Lab 若用的是其他版本，結論可能不同，實測時要記錄版本。
+
+## 1. 通知送不到時：不重送、不暫存，連續失敗後刪訂閱
+
+`core.notifier.Notifier$NotificationWorker`：
+
+- 每個 notificationURI 各丟一個執行緒送一次 NOTIFY（`CoreExecutor.postThread`），**沒有重送迴圈**。
+- 回應碼等於 `2000 OK` 才算成功，成功時把 subscription 的 `nbOfFailedNotifications` 歸零。
+- 其他情況（連不上會被轉成 `5103 TARGET_NOT_REACHABLE`）就把計數加 1，超過門檻就**刪除整個 subscription**，日誌字串是
+  `Reach the limit of failed notifs --> delete subscription`。
+- 門檻來自系統屬性 `org.eclipse.om2m.subscriptions.nbOfFailedNotificationsBeforeDeletion`，
+  程式預設 `5`；發行版 IN-CSE 的 `config.ini` 設成 `3`，MN-CSE 沒設（用預設 5）。
+- 失敗的那則通知內容沒有被存下來。
+
+**對專題的意義**：告警送不到就直接消失；斷線期間只要累積幾筆告警，訂閱本身也會被刪掉，恢復後連新的告警都收不到。
+這是「直接通知」做法在長時間斷線後永久失聯的原因，也是 Discovery 補回做法必須「重連時檢查並重建訂閱」的依據。
+實測要確認的是：刪除發生在第幾次失敗（`>` 還是 `>=` 門檻）。
+
+## 2. 成功的定義很窄：接收端要回 HTTP 200 或 `X-M2M-RSC: 2000`
+
+`binding.http.RestHttpClient` 先讀回應的 `X-M2M-RSC` 標頭，沒有才用 HTTP 狀態碼對應。
+而 Notifier 只認 `2000 OK`。所以接收端如果回 `204 No Content` 這類「HTTP 上算成功」的狀態碼，
+OM2M 可能也會把它算成失敗並累積計數。實測腳本的接收器有 `http204` 模式專門驗證這點。
+
+## 3. `pendingNotification`（pn）：會存，但沒有任何地方用到
+
+- `commons.resource.Subscription` 和 `SubscriptionEntity` 都有 `pendingNotification`、`notificationStoragePriority`、`latestNotify` 欄位，
+  `SubscriptionController` 會把它們寫進資料庫。
+- 但 `Notifier`（以及它的內部類別）完全沒有讀這三個欄位。
+
+**預期**：建立帶 `pn` 的 subscription 會成功（`2001`），RETRIEVE 也看得到 `pn`，但斷線恢復後**不會補送**。
+也就是「CSE 補送」這個做法在 OM2M 上很可能不成立，屬於「規格有、實作沒做」的落差。
+
+## 4. `<pollingChannel>`：資源建得起來，但不能長輪詢
+
+- `PollingChannelController.doCreate` 有完整實作，建立後子資源名稱是 `pcu`（pollingChannelURI）。
+- `PollingChannelUriController`：
+  - `doRetrieve` 直接丟 `NotImplementedException("Retrieve operation on PollingChannelURI is not implemented")`，預期回 `5001`。
+  - CREATE、UPDATE、DELETE 都是 `OperationNotAllowed`。
+- 沒有看到 NOTIFY 被存進 pollingChannel 的路徑。
+
+**預期**：App 無法透過 OM2M 的 pollingChannel 取回通知，「輪詢通道」做法要改成備案：
+在 IN-CSE 上放一個 App 專屬的 container 當信箱（MN 的訂閱通知轉寫進去），App 長輪詢或定期 RETRIEVE 它；
+或改用 MQTT 持久連線。
+
+## 5. Discovery：HTTP 綁定不解析 `cra`（createdAfter）
+
+`RestHttpServlet` 只把這些 query 參數轉進 FilterCriteria：`fu`、`ty`、`lbl`、`lim`、`lvl`、`ofst`（另有 `rcn`、`drt` 等非過濾參數）。
+`cra`、`crb` 不在其中，持久層 `ComplexFindUtilImpl` 也只用到 `ty` 和 `lim`。
+
+**預期**：`?fu=1&ty=4&cra=...` 不會報錯，但 `cra` 被忽略，回傳 container 底下**全部**的 contentInstance。
+Discovery 補回要改成：用 `fu=1&ty=4` 拿到全部 URI，再在 App 端依 resourceID 或 `ct` 過濾，或配合 container 的 `mni` 控制數量。
+代價是補回流量會隨 container 內的告警數成長，這正好是要量的「流量代價」。
+
+## 6. 建立訂閱時會先送驗證請求
+
+`Notifier.performVerificationRequest`：若 notificationURI 不等於建立者自己，OM2M 會先送一個 `vrq=true` 的 NOTIFY，
+失敗就讓建立訂閱失敗。所以**建立訂閱時接收端必須在線**，App 斷線中無法重建訂閱，要等連上後再建。
+
+## 實測後要填的對照表
+
+| 項目 | 規格（TS-0001/0004） | 靜態檢查預期 | 實測結果 |
+|---|---|---|---|
+| 通知送不到 | 依 pn / nsp / CMDH 決定是否暫存 | 不重送、不暫存 | |
+| 連續失敗 | 規格未要求刪除訂閱 | 超過門檻刪除訂閱 | |
+| 接收端回 204 | 屬成功回應 | 可能算失敗 | |
+| pn=sendLatest / sendAllPending | 恢復可達後補送 | 接受但不補送 | |
+| pollingChannel 建立 | 支援 | 可建立 | |
+| pollingChannelURI 長輪詢 | 支援 | 5001 未實作 | |
+| Discovery `cra` | 支援 | 被忽略 | |

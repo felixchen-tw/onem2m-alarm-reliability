@@ -1,0 +1,43 @@
+# 機密：環境變數、金鑰、憑證
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.crt
+*.p12
+*.jks
+id_rsa*
+id_ed25519*
+
+# WireGuard 設定（內含私鑰）
+wg*.conf
+*.wg.conf
+deploy/**/wireguard/
+
+# 原始實驗資料與實測輸出（只提交整理後的摘要）
+experiments/raw/
+experiments/runs/
+tests/**/results/
+*.pcap
+*.pcapng
+*.jsonl
+data/raw/
+
+# OM2M 執行時產生的資料庫與日誌
+database/
+**/om2m/**/database/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# 編輯器與系統
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
