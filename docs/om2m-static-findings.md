@@ -66,7 +66,8 @@ Discovery 補回要改成：用 `fu=1&ty=4` 拿到全部 URI，再在 App 端依
 
 實測環境：課程 Lab 版 OM2M（原始碼 tag 1.4.1，Jetty 8.1.16）IN-CSE，`in-cse/in-name`，
 `nbOfFailedNotificationsBeforeDeletion=3`，WSL Ubuntu-20.04，Python 3.8.10，2026-12-08。
-原始資料：`tests/om2m_behavior/results/20261208-191912/`（不進 git）與 OM2M 的 `log.out`。
+證據：[evidence/om2m-behavior-20261208/](evidence/om2m-behavior-20261208/README.md)（summary、result.json、notifications.jsonl、OM2M log 摘錄，
+README 列出每個結論對應的檔案與行號）。
 
 **注意（WSL mirrored 網路）**：這台 WSL 是 `networkingMode=mirrored`，連到沒人 listen 的 127.0.0.1 埠不會回 RST，
 而是卡到逾時；接收器重開後 TCP 重傳會把卡住的 NOTIFY 送進來（實測晚 3–20 秒、順序打亂）。

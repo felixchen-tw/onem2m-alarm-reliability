@@ -1,0 +1,582 @@
+# 來源：/home/felix/om2m/src/org.eclipse.om2m.site.in-cse/target/products/in-cse/linux/gtk/x86_64/log.out
+# 範圍：log.out 第 21130 行（最後一次 "Starting CSE..."，即 19:19 的第二輪）之後
+# 格式：每段開頭的 L<行號> 是 log.out 原始行號；只保留與通知、刪除訂閱、pollingChannel、Discovery 相關的紀錄，
+#       每段最多保留前 12 行。第一輪（19:11）與啟動失敗那次的紀錄已排除。
+
+L21303
+[2026-12-08 19:19:04,929 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: /in-cse/in-name/SEMANTIC
+
+L21305
+[2026-12-08 19:19:04,930 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request...
+
+L21391
+[2026-12-08 19:19:04,963 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: /in-cse/in-name/SEMANTIC
+
+L21393
+[2026-12-08 19:19:04,963 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request...
+
+L21463
+[2026-12-08 19:19:04,978 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: /in-cse/in-name/SEMANTIC
+
+L21465
+[2026-12-08 19:19:04,978 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request...
+
+L21635
+[2026-12-08 19:19:05,015 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: /in-cse/in-name/SEMANTIC
+
+L21637
+[2026-12-08 19:19:05,016 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request...
+
+L21701
+[2026-12-08 19:19:05,027 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: /in-cse/in-name/SEMANTIC
+
+L21703
+[2026-12-08 19:19:05,027 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request...
+
+L21972
+[2026-12-08 19:19:12,731 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: /in-cse/in-name/SEMANTIC
+
+L21974
+[2026-12-08 19:19:12,732 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request...
+
+L22119
+[2026-12-08 19:19:12,747 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t1
+
+L22264
+[2026-12-08 19:19:12,866 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t1
+
+L22414
+[2026-12-08 19:19:12,975 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t1
+
+L22564
+[2026-12-08 19:19:13,083 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t1
+
+L22714
+[2026-12-08 19:19:13,191 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t1
+
+L22864
+[2026-12-08 19:19:13,298 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t1
+
+L22975
+[2026-12-08 19:19:13,458 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t1
+
+L23188
+[2026-12-08 19:19:13,479 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-reset
+
+L23307
+[2026-12-08 19:19:13,489 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-reset
+
+L23437
+[2026-12-08 19:19:13,494 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(0) for subscription /in-cse/sub-833300213
+
+L23605
+[2026-12-08 19:19:16,503 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-reset
+
+L23709
+[2026-12-08 19:19:16,507 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(1) for subscription /in-cse/sub-833300213
+
+L23877
+[2026-12-08 19:19:19,523 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-reset
+
+L23981
+[2026-12-08 19:19:19,525 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(2) for subscription /in-cse/sub-833300213
+
+L24149
+[2026-12-08 19:19:22,536 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-reset
+
+L24253
+[2026-12-08 19:19:22,539 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(3) for subscription /in-cse/sub-833300213
+
+L24421
+[2026-12-08 19:19:25,554 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-reset
+
+L24525
+[2026-12-08 19:19:25,559 ERROR] - org.eclipse.om2m.core.notifier.Notifier 
+Reach the limit of failed notifs --> delete subscription /in-cse/sub-833300213
+
+L24550
+[2026-12-08 19:19:28,560 ERROR] - org.eclipse.om2m.core.router.Router 
+OM2M exception caught in Router: Resource not found
+org.eclipse.om2m.commons.exceptions.ResourceNotFoundException: Resource not found
+	at org.eclipse.om2m.core.router.Router.doRequest(Router.java:210)
+	at org.eclipse.om2m.binding.http.RestHttpServlet.service(RestHttpServlet.java:140)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:790)
+	at org.eclipse.equinox.http.servlet.internal.ServletRegistration.service(ServletRegistration.java:61)
+	at org.eclipse.equinox.http.servlet.internal.ProxyServlet.processAlias(ProxyServlet.java:128)
+	at org.eclipse.equinox.http.servlet.internal.ProxyServlet.service(ProxyServlet.java:76)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:790)
+	at org.eclipse.equinox.http.jetty.internal.HttpServerManager$InternalHttpServiceServlet.service(HttpServerManager.java:360)
+	at org.eclipse.jetty.servlet.ServletHolder.handle(ServletHolder.java:684)
+  …（略）
+
+L24582
+[2026-12-08 19:19:28,560 INFO] - org.eclipse.om2m.core.router.Router 
+Response in Router= ResponsePrimitive [
+ responseStatusCode=4004
+ requestIdentifier=0cc9217f5f02
+ to=admin:admin
+ from=/in-cse
+ contentType=text/plain,
+ content (Only first 1000 caracters)=
+ Resource not found
+]
+
+L24798
+[2026-12-08 19:19:44,656 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-down
+
+L24943
+[2026-12-08 19:19:45,164 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-down
+
+L25013
+[2026-12-08 19:19:45,165 INFO] - org.eclipse.om2m.binding.http.RestHttpClient 
+Target is not reachable: http://127.0.0.1:9090/t2-down
+
+L25015
+[2026-12-08 19:19:45,166 INFO] - org.eclipse.om2m.core.comm.RestClient 
+ResponsePrimitive [
+ responseStatusCode=5103
+ to=/in-cse
+ from=/in-cse
+ contentType=text/plain,
+ content (Only first 1000 caracters)=
+ Target is not reachable: http://127.0.0.1:9090/t2-down
+]
+
+L25024
+[2026-12-08 19:19:45,167 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(0) for subscription /in-cse/sub-662443364
+
+L25192
+[2026-12-08 19:19:48,176 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-down
+
+L25428
+[2026-12-08 19:19:51,192 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-down
+
+L25664
+[2026-12-08 19:19:54,207 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-down
+
+L25898
+[2026-12-08 19:19:57,224 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-down
+
+L26136
+[2026-12-08 19:20:00,239 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-down
+
+L26372
+[2026-12-08 19:20:03,252 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-down
+
+L26646
+[2026-12-08 19:20:10,337 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-down
+
+L26799
+[2026-12-08 19:20:13,348 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-down
+
+L27012
+[2026-12-08 19:20:13,358 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http204
+
+L27155
+[2026-12-08 19:20:13,368 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http204
+
+L27239
+[2026-12-08 19:20:13,371 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(0) for subscription /in-cse/sub-90141070
+
+L27419
+[2026-12-08 19:20:16,379 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http204
+
+L27501
+[2026-12-08 19:20:16,382 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(1) for subscription /in-cse/sub-90141070
+
+L27667
+[2026-12-08 19:20:19,393 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http204
+
+L27751
+[2026-12-08 19:20:19,397 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(2) for subscription /in-cse/sub-90141070
+
+L27919
+[2026-12-08 19:20:22,406 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http204
+
+L28001
+[2026-12-08 19:20:22,409 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(3) for subscription /in-cse/sub-90141070
+
+L28169
+[2026-12-08 19:20:25,418 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http204
+
+L28251
+[2026-12-08 19:20:25,424 ERROR] - org.eclipse.om2m.core.notifier.Notifier 
+Reach the limit of failed notifs --> delete subscription /in-cse/sub-90141070
+
+L28276
+[2026-12-08 19:20:28,424 ERROR] - org.eclipse.om2m.core.router.Router 
+OM2M exception caught in Router: Resource not found
+org.eclipse.om2m.commons.exceptions.ResourceNotFoundException: Resource not found
+	at org.eclipse.om2m.core.router.Router.doRequest(Router.java:210)
+	at org.eclipse.om2m.binding.http.RestHttpServlet.service(RestHttpServlet.java:140)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:790)
+	at org.eclipse.equinox.http.servlet.internal.ServletRegistration.service(ServletRegistration.java:61)
+	at org.eclipse.equinox.http.servlet.internal.ProxyServlet.processAlias(ProxyServlet.java:128)
+	at org.eclipse.equinox.http.servlet.internal.ProxyServlet.service(ProxyServlet.java:76)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:790)
+	at org.eclipse.equinox.http.jetty.internal.HttpServerManager$InternalHttpServiceServlet.service(HttpServerManager.java:360)
+	at org.eclipse.jetty.servlet.ServletHolder.handle(ServletHolder.java:684)
+  …（略）
+
+L28308
+[2026-12-08 19:20:28,424 INFO] - org.eclipse.om2m.core.router.Router 
+Response in Router= ResponsePrimitive [
+ responseStatusCode=4004
+ requestIdentifier=0474534a2b10
+ to=admin:admin
+ from=/in-cse
+ contentType=text/plain,
+ content (Only first 1000 caracters)=
+ Resource not found
+]
+
+L28524
+[2026-12-08 19:20:45,094 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http500
+
+L28669
+[2026-12-08 19:20:45,103 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http500
+
+L28755
+[2026-12-08 19:20:45,106 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(0) for subscription /in-cse/sub-777709106
+
+L28923
+[2026-12-08 19:20:48,114 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http500
+
+L29009
+[2026-12-08 19:20:48,118 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(1) for subscription /in-cse/sub-777709106
+
+L29177
+[2026-12-08 19:20:51,127 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http500
+
+L29263
+[2026-12-08 19:20:51,131 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(2) for subscription /in-cse/sub-777709106
+
+L29431
+[2026-12-08 19:20:54,139 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http500
+
+L29517
+[2026-12-08 19:20:54,143 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(3) for subscription /in-cse/sub-777709106
+
+L29685
+[2026-12-08 19:20:57,149 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http500
+
+L29771
+[2026-12-08 19:20:57,154 ERROR] - org.eclipse.om2m.core.notifier.Notifier 
+Reach the limit of failed notifs --> delete subscription /in-cse/sub-777709106
+
+L29796
+[2026-12-08 19:21:00,155 ERROR] - org.eclipse.om2m.core.router.Router 
+OM2M exception caught in Router: Resource not found
+org.eclipse.om2m.commons.exceptions.ResourceNotFoundException: Resource not found
+	at org.eclipse.om2m.core.router.Router.doRequest(Router.java:210)
+	at org.eclipse.om2m.binding.http.RestHttpServlet.service(RestHttpServlet.java:140)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:790)
+	at org.eclipse.equinox.http.servlet.internal.ServletRegistration.service(ServletRegistration.java:61)
+	at org.eclipse.equinox.http.servlet.internal.ProxyServlet.processAlias(ProxyServlet.java:128)
+	at org.eclipse.equinox.http.servlet.internal.ProxyServlet.service(ProxyServlet.java:76)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:790)
+	at org.eclipse.equinox.http.jetty.internal.HttpServerManager$InternalHttpServiceServlet.service(HttpServerManager.java:360)
+	at org.eclipse.jetty.servlet.ServletHolder.handle(ServletHolder.java:684)
+  …（略）
+
+L29828
+[2026-12-08 19:21:00,155 INFO] - org.eclipse.om2m.core.router.Router 
+Response in Router= ResponsePrimitive [
+ responseStatusCode=4004
+ requestIdentifier=3d521f883f01
+ to=admin:admin
+ from=/in-cse
+ contentType=text/plain,
+ content (Only first 1000 caracters)=
+ Resource not found
+]
+
+L30044
+[2026-12-08 19:21:17,225 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t3
+
+L30189
+[2026-12-08 19:21:17,233 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t3
+
+L30293
+[2026-12-08 19:21:17,236 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(0) for subscription /in-cse/sub-273253742
+
+L30333
+[2026-12-08 19:21:20,240 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t3
+
+L30463
+[2026-12-08 19:21:20,243 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(1) for subscription /in-cse/sub-273253742
+
+L30529
+[2026-12-08 19:21:33,258 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t3
+
+L30691
+[2026-12-08 19:21:36,369 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t3
+
+L30904
+[2026-12-08 19:21:36,377 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t4-pn1
+
+L31100
+[2026-12-08 19:21:36,385 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t4-pn1
+
+L31204
+[2026-12-08 19:21:36,387 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(0) for subscription /in-cse/sub-353309484
+
+L31270
+[2026-12-08 19:21:39,394 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t4-pn1
+
+L31374
+[2026-12-08 19:21:39,396 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(1) for subscription /in-cse/sub-353309484
+
+L31440
+[2026-12-08 19:21:53,383 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t4-pn1
+
+L31551
+[2026-12-08 19:21:56,492 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t4-pn1
+
+L31764
+[2026-12-08 19:21:56,501 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t4-pn2
+
+L31960
+[2026-12-08 19:21:56,511 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t4-pn2
+
+L32064
+[2026-12-08 19:21:56,513 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(0) for subscription /in-cse/sub-50498932
+
+L32130
+[2026-12-08 19:21:59,524 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t4-pn2
+
+L32234
+[2026-12-08 19:21:59,527 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(1) for subscription /in-cse/sub-50498932
+
+L32300
+[2026-12-08 19:22:12,541 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t4-pn2
+
+L32411
+[2026-12-08 19:22:15,652 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t4-pn2
+
+L32622
+[2026-12-08 19:22:15,666 INFO] - org.eclipse.om2m.core.router.Router 
+ResourceController to be used [PollingChannelController]
+
+L32628
+[2026-12-08 19:22:15,669 INFO] - org.eclipse.om2m.core.router.Router 
+Response in Router= ResponsePrimitive [
+ responseStatusCode=2001
+ requestIdentifier=a09e6dfc17f5
+ to=admin:admin
+ from=/in-cse
+ location=/in-cse/pch-446863153,
+ contentType=application/json,
+ content (Only first 1000 caracters)=
+ {
+   "m2m:pch" : {
+      "rn" : "pch",
+  …（略）
+
+L32674
+[2026-12-08 19:22:15,671 INFO] - org.eclipse.om2m.core.router.Router 
+ResourceController to be used [PollingChannelController]
+
+L32678
+[2026-12-08 19:22:15,671 INFO] - org.eclipse.om2m.core.router.Router 
+Response in Router= ResponsePrimitive [
+ responseStatusCode=2000
+ requestIdentifier=38392227a31d
+ to=admin:admin
+ from=/in-cse
+ contentType=application/json,
+ content (Only first 1000 caracters)=
+ {
+   "m2m:pch" : {
+      "rn" : "pch",
+      "ty" : 15,
+  …（略）
+
+L32702
+[2026-12-08 19:22:15,672 INFO] - org.eclipse.om2m.binding.http.RestHttpServlet 
+Built RequestPrimitive: RequestPrimitive [to=/in-cse/in-name/BehavTest-20261208191912/pch/pcu,
+ filterCriteria=org.eclipse.om2m.commons.resource.FilterCriteria@528275e0,
+ , 
+,tokens=null]
+
+L32711
+[2026-12-08 19:22:15,672 INFO] - org.eclipse.om2m.core.router.Router 
+Received request in Router: RequestPrimitive [operation=2,
+ to=/in-cse/in-name/BehavTest-20261208191912/pch/pcu,
+ from=admin:admin,
+ requestIdentifier=c0a0ed23b4cc,
+ filterCriteria=org.eclipse.om2m.commons.resource.FilterCriteria@528275e0,
+ returnContentType=application/json,
+ requestContentType=application/xml,
+ queryStrings={}, 
+,tokens=null]
+
+L32721
+[2026-12-08 19:22:15,672 INFO] - org.eclipse.om2m.core.router.Router 
+Request handling in the current CSE: /in-cse/in-name/BehavTest-20261208191912/pch/pcu
+
+L32723
+[2026-12-08 19:22:15,672 ERROR] - org.eclipse.om2m.core.router.Router 
+OM2M exception caught in Router: Resource not found
+org.eclipse.om2m.commons.exceptions.ResourceNotFoundException: Resource not found
+	at org.eclipse.om2m.core.router.Router.doRequest(Router.java:210)
+	at org.eclipse.om2m.binding.http.RestHttpServlet.service(RestHttpServlet.java:140)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:790)
+	at org.eclipse.equinox.http.servlet.internal.ServletRegistration.service(ServletRegistration.java:61)
+	at org.eclipse.equinox.http.servlet.internal.ProxyServlet.processAlias(ProxyServlet.java:128)
+	at org.eclipse.equinox.http.servlet.internal.ProxyServlet.service(ProxyServlet.java:76)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:790)
+	at org.eclipse.equinox.http.jetty.internal.HttpServerManager$InternalHttpServiceServlet.service(HttpServerManager.java:360)
+	at org.eclipse.jetty.servlet.ServletHolder.handle(ServletHolder.java:684)
+  …（略）
+
+L32755
+[2026-12-08 19:22:15,673 INFO] - org.eclipse.om2m.core.router.Router 
+Response in Router= ResponsePrimitive [
+ responseStatusCode=4004
+ requestIdentifier=c0a0ed23b4cc
+ to=admin:admin
+ from=/in-cse
+ contentType=text/plain,
+ content (Only first 1000 caracters)=
+ Resource not found
+]
+
+L32803
+[2026-12-08 19:22:15,674 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: /in-cse/in-name/BehavTest-20261208191912
+
+L32805
+[2026-12-08 19:22:15,674 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request...
+
+L32870
+[2026-12-08 19:22:15,675 ERROR] - org.eclipse.om2m.core.controller.Controller 
+om2mException
+org.eclipse.om2m.commons.exceptions.Om2mException: Error during the verification request
+	at org.eclipse.om2m.core.notifier.Notifier.performVerificationRequest(Notifier.java:136)
+	at org.eclipse.om2m.core.controller.SubscriptionController.doCreate(SubscriptionController.java:288)
+	at org.eclipse.om2m.core.controller.Controller.doRequest(Controller.java:77)
+	at org.eclipse.om2m.core.router.Router.doRequest(Router.java:240)
+	at org.eclipse.om2m.binding.http.RestHttpServlet.service(RestHttpServlet.java:140)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:790)
+	at org.eclipse.equinox.http.servlet.internal.ServletRegistration.service(ServletRegistration.java:61)
+	at org.eclipse.equinox.http.servlet.internal.ProxyServlet.processAlias(ProxyServlet.java:128)
+	at org.eclipse.equinox.http.servlet.internal.ProxyServlet.service(ProxyServlet.java:76)
+  …（略）
+
+L32907
+[2026-12-08 19:22:15,675 ERROR] - org.eclipse.om2m.core.router.Router 
+OM2M exception caught in Router: Error during the verification request
+org.eclipse.om2m.commons.exceptions.Om2mException: Error during the verification request
+	at org.eclipse.om2m.core.notifier.Notifier.performVerificationRequest(Notifier.java:136)
+	at org.eclipse.om2m.core.controller.SubscriptionController.doCreate(SubscriptionController.java:288)
+	at org.eclipse.om2m.core.controller.Controller.doRequest(Controller.java:77)
+	at org.eclipse.om2m.core.router.Router.doRequest(Router.java:240)
+	at org.eclipse.om2m.binding.http.RestHttpServlet.service(RestHttpServlet.java:140)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:790)
+	at org.eclipse.equinox.http.servlet.internal.ServletRegistration.service(ServletRegistration.java:61)
+	at org.eclipse.equinox.http.servlet.internal.ProxyServlet.processAlias(ProxyServlet.java:128)
+	at org.eclipse.equinox.http.servlet.internal.ProxyServlet.service(ProxyServlet.java:76)
+  …（略）
+
+L32942
+[2026-12-08 19:22:15,675 INFO] - org.eclipse.om2m.core.router.Router 
+Response in Router= ResponsePrimitive [
+ responseStatusCode=5204
+ requestIdentifier=f879868b8da0
+ to=admin:admin
+ from=/in-cse
+ contentType=text/plain,
+ content (Only first 1000 caracters)=
+ Error during the verification request
+]
+
+L33548
+[2026-12-08 19:22:16,831 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: /in-cse/in-name/SEMANTIC
+
+L33550
+[2026-12-08 19:22:16,831 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request...

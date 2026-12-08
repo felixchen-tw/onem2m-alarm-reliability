@@ -29,6 +29,9 @@ database/
 **/om2m/**/database/
 *.log
 
+# 例外：報告引用的實測證據（整理過、已檢查無機密），原始 results/ 仍然排除
+!docs/evidence/**
+
 # Python
 __pycache__/
 *.py[cod]
