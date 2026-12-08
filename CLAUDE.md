@@ -9,11 +9,12 @@ oneM2M 期末專題：「斷線也不漏接：NAT 後方邊緣場域的 oneM2M �
 - 全程用**繁體中文**回覆、寫註解與文件。
 - 文件、簡報、commit message 裡**不要用 RQ1、S4、D2 這類代號**，直接寫「OM2M 行為實測」「Discovery 主動補回」「場域上行斷線」等描述。
 - 沒有實測過的東西不要寫成結論；靜態推論要標明「待實測」。不要編造數據。
+- 給人看的說明文件（README、docs/ 底下的文件，最後會給教授與助教看）都要用 speak-human-tw skill 的風格寫：直接、具體、不機械；改寫既有文件前照該 skill 的規則先列清單給 Felix 確認。
 
 ## 技術約定
 
 - 平台：Eclipse OM2M（課程 Lab 版本，或官方 1.4.1）。HTTP 綁定、JSON，路徑格式 `/~/<cse-id>/<cse-name>/...`，`X-M2M-Origin` 帶身分，`Content-Type: application/json;ty=N`。
-- Python 3.9+，**優先只用標準函式庫**（告警 App 要能在 Android Termux 跑）。共用客戶端在 `tests/om2m_behavior/om2m.py`，之後會移到 `ae/`。
+- Python 3.8+（實測用 3.8.10），**優先只用標準函式庫**（告警 App 要能在 Android Termux 跑）。共用客戶端在 `tests/om2m_behavior/om2m.py`，之後會移到 `ae/`。
 - 設定一律從 `.env` 讀（範本 `.env.example`）。**不要把密碼、金鑰、WireGuard 設定、原始實驗資料 commit 進 git**（見 `.gitignore`）。
 - 故障注入腳本只擋特定埠，不要整台斷網（會把 SSH 一起斷掉）；每個注入都要有對應的恢復指令。
 - 實驗輸出：原始資料寫到 `experiments/raw/` 或 `results/`（不進 git），整理後的 CSV／摘要才提交。

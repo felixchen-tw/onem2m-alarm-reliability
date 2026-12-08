@@ -2,24 +2,24 @@
 
 物聯網核心網路技術 期末專題（一人組）
 
-**一句話目標**：在 NAT 後方、上行會中斷的邊緣場域，讓 MN-CSE 產生的超標告警在送往手機 App 的路上即使斷線也不會消失，並量出達成「零漏接」要付出的延遲與流量代價。
+這個專題要處理的情況是：場域躲在 NAT 後面、對外網路會斷，MN-CSE 發出的超標告警在送到手機 App 的途中遇到斷線，不能就這樣消失。我也要量出做到「零漏接」得多付多少延遲和流量。
 
 ## 要回答的問題
 
-1. **OM2M 實際怎麼處理送不到的通知**：重送、丟棄，還是刪掉訂閱？`<pollingChannel>` 和 subscription 的 `pendingNotification` 有沒有實作？和規格差多少？
-2. **兩種斷線下會漏掉多少告警**：App 端斷線（手機飛航、換基地台）與場域上行斷線（家用寬頻中斷），斷線 30 秒到 5 分鐘。
-3. **零漏接的代價**：額外流量、延遲、重複告警。
+1. OM2M 遇到送不到的通知會怎麼做：重送、丟掉，還是直接刪訂閱？規格裡的 `<pollingChannel>` 和 subscription 的 `pendingNotification`，它實作了沒有、跟規格差多少？
+2. 斷線 30 秒到 5 分鐘時，會漏掉多少告警。斷線分兩種：App 端斷線（手機開飛航、換基地台）和場域上行斷線（家用寬頻中斷）。
+3. 要做到零漏接，得多付多少流量、延遲，又會多出多少重複告警。
 
 ## 比較的做法
 
 | 做法 | 告警怎麼到 App |
 |---|---|
-| 直接通知（基準） | App 經 WireGuard 變得可達，CSE 直接 HTTP NOTIFY |
+| 直接通知（基準） | App 透過 WireGuard 連進來，CSE 直接用 HTTP NOTIFY 推給它 |
 | 輪詢信箱 | 告警轉寫進 IN-CSE 上 App 專屬的信箱 container，App 長輪詢或定期取回 |
-| Discovery 主動補回 | App 重連後檢查並重建訂閱，用 Discovery 列出全部告警，依 resourceID 過濾出漏掉的並去重 |
+| Discovery 主動補回 | App 重新連上後，先確認訂閱還在（不在就重建），再用 Discovery 列出所有告警，挑出還沒收過的取回；重複的依 resourceID 去掉 |
 | MQTT 持久連線（選做） | MN-CSE 與 App 都連 VPS 上的 broker，QoS 1 |
 
-「CSE 補送」（subscription 設 `pn`）與原生 `<pollingChannel>` 長輪詢在 OM2M 1.4.1 上實測不可用，不列入比較，寫成規格落差，見 [docs/om2m-static-findings.md](docs/om2m-static-findings.md)。
+「CSE 補送」（subscription 設 `pn`）和原生 `<pollingChannel>` 長輪詢，實測在 OM2M 1.4.1 上都用不了，所以不放進比較，改當成規格和實作的落差來討論，見 [docs/om2m-static-findings.md](docs/om2m-static-findings.md)。
 
 量測指標：漏接率、補齊時間（p50/p95）、正常延遲、重複告警數、額外流量。
 
@@ -50,14 +50,14 @@ docs/            實測紀錄、規格對照
 - [x] 專案骨架、[開發用計畫書](docs/PLAN.md)
 - [x] OM2M 1.4.1 原始碼層級的靜態檢查，見 [docs/om2m-static-findings.md](docs/om2m-static-findings.md)
 - [x] OM2M 行為實測腳本，見 [tests/om2m_behavior/](tests/om2m_behavior/)
-- [x] 在 WSL 的 OM2M 上實際跑行為實測，填寫規格對照表（證據見 [docs/evidence/om2m-behavior-20261208/](docs/evidence/om2m-behavior-20261208/README.md)），並據此定案比較的做法
+- [x] 在 WSL 的 OM2M 上跑完行為實測、填好規格對照表（證據在 [docs/evidence/om2m-behavior-20261208/](docs/evidence/om2m-behavior-20261208/README.md)），也依結果決定了要比較哪些做法
 - [ ] VPS 與 Mini PC 部署、跨公網註冊
 - [ ] 各做法實作、故障注入、實驗矩陣
 - [ ] 分析與 Demo
 
 ## 快速開始：OM2M 行為實測
 
-需要 Python 3.9 以上，只用標準函式庫。
+需要 Python 3.8 以上（實測用 3.8.10），只用標準函式庫。
 
 ```bash
 cp .env.example .env          # 填入 CSE 位址與帳密

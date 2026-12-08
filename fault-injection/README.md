@@ -1,4 +1,4 @@
-# fault-injection
+# fault-injection：斷線與網路劣化腳本
 
 | 斷線類型 | 做法（待補腳本） |
 |---|---|

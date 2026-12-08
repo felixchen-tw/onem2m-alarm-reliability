@@ -1,7 +1,7 @@
 # OM2M 行為實測證據（2026-12-08，第二輪）
 
-這個資料夾是 [../../om2m-static-findings.md](../../om2m-static-findings.md) 文末「實測對照表」的佐證資料，
-來自 `tests/om2m_behavior/run_behavior_tests.py` 對真的 OM2M 跑的第二輪實測（輸出原本在 `tests/om2m_behavior/results/20261208-191912/`，不進 git）。
+這裡放的是 [../../om2m-static-findings.md](../../om2m-static-findings.md) 文末「實測對照表」的佐證。
+資料來自 2026-12-08 的第二輪真機實測：用 `tests/om2m_behavior/run_behavior_tests.py` 對真的 OM2M 跑出來，原始輸出在 `tests/om2m_behavior/results/20261208-191912/`，沒有進 git。
 
 ## 環境
 
@@ -30,7 +30,7 @@
 | `om2m-log-excerpt.txt` | OM2M `log.out` 的摘錄：只取 19:19 那次啟動之後、與通知、刪除訂閱、pollingChannel、驗證請求相關的紀錄；每段開頭 `L<行號>` 是 log.out 的原始行號，時間戳保留原樣 |
 
 `om2m-log-excerpt.txt` 裡的 `X-M2M-Origin: admin:admin` 是 OM2M 的預設帳密，只用在本機測試；部署到公網前會改掉。
-這些檔案已檢查過，沒有其他密碼、金鑰或 token，出現的 IP 只有 127.0.0.1。
+我檢查過這些檔案，除了上面的預設帳密，沒有其他密碼、金鑰或 token，出現的 IP 只有 127.0.0.1。
 
 ## 各測項的訂閱 ID
 

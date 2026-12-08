@@ -1,6 +1,6 @@
 # OM2M 行為實測
 
-回答專題的第一個問題：**通知目標收不到時，OM2M 實際怎麼做？** 結果決定後面要比較哪些做法。
+這組測試回答專題的第一個問題：通知送不到時，OM2M 實際會怎麼做。結果已經用來決定要比較哪些做法。
 跑之前可以先看 [../../docs/om2m-static-findings.md](../../docs/om2m-static-findings.md)，那是讀 OM2M 1.4.1 程式碼得到的預期。
 
 ## 檔案
@@ -8,7 +8,7 @@
 | 檔案 | 用途 |
 |---|---|
 | `run_behavior_tests.py` | 主程式，依序跑 T0–T6，輸出 `results/<時間>/` |
-| `receiver.py` | 通知接收器，可切換 `ok`、`http204`、`http500`、`reset`、`down`、`blackhole`；也能單獨執行。斷線一律用 `reset`（accept 後送 RST）；`down`（關 socket）在 WSL mirrored 網路下不會被立刻拒絕，只當封包遲到的觀察 |
+| `receiver.py` | 通知接收器，可以切換成 `ok`、`http204`、`http500`、`reset`、`down`、`blackhole`，也能單獨執行。模擬斷線請用 `reset`（收到連線就回 RST）；`down`（直接關掉 socket）在 WSL mirrored 網路下連線不會馬上被拒，只能用來觀察封包遲到 |
 | `om2m.py` | 極簡 oneM2M HTTP 客戶端（只用標準函式庫，之後 AE 也會沿用） |
 | `mock_cse.py` | 模擬 CSE，只用來確認腳本能跑，**結果不能當數據** |
 
@@ -41,14 +41,14 @@ python3 tests/om2m_behavior/run_behavior_tests.py
 # 網路比較慢時加長等待：--settle 3 --wait 10
 ```
 
-4. 同時開著 OM2M 的 console，記下這些日誌（截圖放報告）：
+4. 到 OM2M 目錄下的 `log.out` 找這些日誌（可截圖放報告）：
    `unable to notify, increase failed notifs`、`Reach the limit of failed notifs --> delete subscription`
 
 ## 輸出
 
 `results/<時間>/`（不進 git，整理後的結論寫到 `docs/`）：
 
-- `summary.md`：規格 vs. 實測對照表，可直接貼進報告
+- `summary.md`：規格與實測的對照表，可以直接貼進報告
 - `result.json`：每個測項的細節與所有 HTTP 請求紀錄（含 rsc、耗時）
 - `notifications.jsonl`：接收器收到的每一則通知
 

@@ -1,4 +1,4 @@
-# OM2M 1.4.1 靜態檢查結果（實測前的預期）
+# OM2M 1.4.1 靜態檢查與實測結果
 
 來源：Eclipse OM2M 1.4.1 官方發行包 `eclipse-om2m-v1-4-1.zip`（download.eclipse.org/om2m/releases/1.4.1），
 用 `javap -c` 反組譯 `org.eclipse.om2m.core`、`commons`、`binding.http` 三個 bundle 的 class 檔閱讀。
