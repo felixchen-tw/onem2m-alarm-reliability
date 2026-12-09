@@ -1,7 +1,7 @@
 # OM2M 行為實測證據（2026-12-08，第二輪）
 
 這是**未修改的上游 1.4.1**：`~/om2m/src` 的 Notifier.java 沒有 Lab 5 的兩處修改，連續失敗會刪訂閱。
-課堂用的 Lab 5 修改版另外在 2026-12-09 測過，見 [../om2m-behavior-20261209-lab5/](../om2m-behavior-20261209-lab5/README.md)；主實驗以那一版為準，這裡留作上游行為的對照。
+課堂用的 Lab 5 修改版和專題自己的專案版另外在 2026-12-09 測過，見 [../om2m-behavior-20261209-lab5/](../om2m-behavior-20261209-lab5/README.md) 和 [../om2m-behavior-20261209-project/](../om2m-behavior-20261209-project/README.md)。主實驗用專案版，這裡留作上游行為的對照。
 
 這裡放的是 [../../om2m-static-findings.md](../../om2m-static-findings.md) 文末「實測對照表」的佐證。
 資料來自 2026-12-08 的第二輪真機實測：用 `tests/om2m_behavior/run_behavior_tests.py` 對真的 OM2M 跑出來，原始輸出在 `tests/om2m_behavior/results/20261208-191912/`，沒有進 git。

@@ -13,7 +13,8 @@ oneM2M 期末專題：「斷線也不漏接：NAT 後方邊緣場域的 oneM2M �
 
 ## 技術約定
 
-- 平台：Eclipse OM2M 1.4.1 的**課程 Lab 5 修改版**（Notifier.java 通知改用管理者身分、連續失敗不刪訂閱），跟課堂和 Lab 8 的 Docker image 一致；上游原版只當對照。上游 1.5.0 只讀過原始碼、沒有實測（Discovery 支援 `cra`，其他通知行為不變），見 `docs/om2m-static-findings.md` 最後一節。HTTP 綁定、JSON，路徑格式 `/~/<cse-id>/<cse-name>/...`，`X-M2M-Origin` 帶身分，`Content-Type: application/json;ty=N`。
+- 平台：Eclipse OM2M 1.4.1 的**專案版**，主實驗和部署都用它：上游只套用 `deploy/om2m/no-delete-subscription.patch`（連續失敗不刪訂閱）。不用課程 Lab 5 把通知發送者改成管理者的那處修改，因為那樣通知會帶著管理者帳密；IN-CSE 和 MN-CSE 之間的通知用 ACP 放行 `/mn-cse`（acop 16）。上游原版、Lab 5 修改版只當對照。
+- 帳密：部署時每台 CSE 的 `adminRequestingEntity`、`guestRequestingEntity` 都換成強密碼，放 `.env` 或主機上，改完用新資料庫初始化。`admin:admin` 只限本機實測。上游 1.5.0 只讀過原始碼、沒有實測（Discovery 支援 `cra`，其他通知行為不變），見 `docs/om2m-static-findings.md` 最後一節。HTTP 綁定、JSON，路徑格式 `/~/<cse-id>/<cse-name>/...`，`X-M2M-Origin` 帶身分，`Content-Type: application/json;ty=N`。
 - Python 3.8+（實測用 3.8.10），**優先只用標準函式庫**（告警 App 要能在 Android Termux 跑）。共用客戶端在 `tests/om2m_behavior/om2m.py`，之後會移到 `ae/`。
 - 設定一律從 `.env` 讀（範本 `.env.example`）。**不要把密碼、金鑰、WireGuard 設定、原始實驗資料 commit 進 git**（見 `.gitignore`）。
 - 故障注入腳本只擋特定埠，不要整台斷網（會把 SSH 一起斷掉）；每個注入都要有對應的恢復指令。
@@ -46,8 +47,9 @@ docs/            計畫、實測紀錄、規格對照
 
 ## 目前狀態（12/09）
 
-- 完成：專案骨架、OM2M 1.4.1 靜態檢查、OM2M 行為實測兩版（結果在 `docs/om2m-static-findings.md`；Lab 5 修改版的證據在 `docs/evidence/om2m-behavior-20261209-lab5/`，上游原版在 `docs/evidence/om2m-behavior-20261208/`）
+- 完成：專案骨架、OM2M 1.4.1 靜態檢查、OM2M 行為實測三版（結果在 `docs/om2m-static-findings.md`；專案版的證據在 `docs/evidence/om2m-behavior-20261209-project/`，Lab 5 修改版在 `-20261209-lab5/`，上游原版在 `-20261208/`）
 - 已定案比較的做法：直接通知（基準）、輪詢信箱（IN-CSE 上的信箱 container）、Discovery 主動補回（重連時重建訂閱、App 端依 resourceID 過濾），MQTT 選做；「CSE 補送」與原生 pollingChannel 寫成規格落差，不列入比較
 - 下一步：部署 VPS 的 IN-CSE 與 Mini PC 的 MN-CSE
 - WSL 注意：這台是 mirrored 網路，Windows 的 8080 被佔用，OM2M IN-CSE 改用 18080；模擬接收端離線要用接收器的 `reset` 模式
-- WSL 上的 OM2M：Lab 5 修改版的 IN-CSE 複本在 `~/om2m-lab5/in-cse`（從 `D:\NCKU\om2m` 複製，只改埠），上游原版在 `~/om2m/src/.../in-cse`；兩個都設 18080，一次只開一個
+- WSL 上的 OM2M：專案版原始碼與產品在 `~/om2m-project/src`（IN-CSE 在 `org.eclipse.om2m.site.in-cse/target/products/in-cse/linux/gtk/x86_64`）；Lab 5 修改版的 IN-CSE 複本在 `~/om2m-lab5/in-cse`；上游原版在 `~/om2m/src/.../in-cse`。三個都設 18080，一次只開一個
+- 安全檢核：W13 清單逐條對照寫在 `docs/PLAN.md` 第 6 節；第一條「沒有使用預設帳密；每個 AE 有自己的身分」部署時要驗證

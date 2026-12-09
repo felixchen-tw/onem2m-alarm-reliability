@@ -1,0 +1,17 @@
+diff --git a/org.eclipse.om2m.core/src/main/java/org/eclipse/om2m/core/notifier/Notifier.java b/org.eclipse.om2m.core/src/main/java/org/eclipse/om2m/core/notifier/Notifier.java
+index 76b3f691..0bb34d1d 100644
+--- a/org.eclipse.om2m.core/src/main/java/org/eclipse/om2m/core/notifier/Notifier.java
++++ b/org.eclipse.om2m.core/src/main/java/org/eclipse/om2m/core/notifier/Notifier.java
+@@ -310,9 +310,9 @@ public class Notifier {
+ 								nbOfFailed = 0;
+ 							}
+ 							if (nbOfFailed > NB_OF_FAILED_NOTIFS_BEFORE_DELETION) {
+-								// delete notification
+-								deleteSubscription(sub.getResourceID());
+-								LOGGER.error("Reach the limit of failed notifs --> delete subscription " + sub.getResourceID());
++								// onem2m-alarm-reliability: keep the subscription so it recovers when the receiver is back
++								// deleteSubscription(sub.getResourceID());
++								LOGGER.warn("Reach the limit of failed notifs (" + nbOfFailed + ") --> subscription kept: " + sub.getResourceID());
+ 							} else {
+ 								updateSubscription(sub.getResourceID(), nbOfFailed+1);
+ 								LOGGER.warn("unable to notify, increase failed notifs(" + nbOfFailed +") for subscription " + sub.getResourceID());

@@ -1,0 +1,695 @@
+# 來源：~/om2m-project/src/org.eclipse.om2m.site.in-cse/target/products/in-cse/linux/gtk/x86_64/log.out
+# 範圍：log.out 第 24 行（2026-12-09 15:01 這次啟動的 "Starting CSE..."）之後；這份產品第一次啟動，資料庫是新的
+# 格式：每段開頭的 L<行號> 是 log.out 原始行號；只保留與通知、刪除訂閱、pollingChannel、Discovery 相關的紀錄，
+#       每段最多保留前 12 行。
+# 專案版達到門檻時印 "Reach the limit of failed notifs (N) --> subscription kept"，訂閱不刪。
+
+L579
+[2026-12-09 15:01:56,857 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t1
+
+L724
+[2026-12-09 15:01:56,987 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t1
+
+L874
+[2026-12-09 15:01:57,094 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t1
+
+L1024
+[2026-12-09 15:01:57,202 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t1
+
+L1174
+[2026-12-09 15:01:57,309 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t1
+
+L1324
+[2026-12-09 15:01:57,417 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t1
+
+L1435
+[2026-12-09 15:01:57,583 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t1
+
+L1648
+[2026-12-09 15:01:57,606 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-reset
+
+L1793
+[2026-12-09 15:01:57,616 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-reset
+
+L1863
+[2026-12-09 15:01:57,618 ERROR] - org.eclipse.om2m.binding.http.RestHttpClient 
+http://127.0.0.1:9090/t2-reset not found
+java.net.SocketException: Connection reset
+	at java.net.SocketInputStream.read(SocketInputStream.java:210)
+	at java.net.SocketInputStream.read(SocketInputStream.java:141)
+	at org.apache.http.impl.io.SessionInputBufferImpl.streamRead(SessionInputBufferImpl.java:136)
+	at org.apache.http.impl.io.SessionInputBufferImpl.fillBuffer(SessionInputBufferImpl.java:152)
+	at org.apache.http.impl.io.SessionInputBufferImpl.readLine(SessionInputBufferImpl.java:270)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:140)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:57)
+	at org.apache.http.impl.io.AbstractMessageParser.parse(AbstractMessageParser.java:260)
+	at org.apache.http.impl.DefaultBHttpClientConnection.receiveResponseHeader(DefaultBHttpClientConnection.java:161)
+
+L1897
+[2026-12-09 15:01:57,619 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(0) for subscription /in-cse/sub-891845473
+
+L2065
+[2026-12-09 15:02:00,633 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-reset
+
+L2135
+[2026-12-09 15:02:00,635 ERROR] - org.eclipse.om2m.binding.http.RestHttpClient 
+http://127.0.0.1:9090/t2-reset not found
+java.net.SocketException: Connection reset
+	at java.net.SocketInputStream.read(SocketInputStream.java:210)
+	at java.net.SocketInputStream.read(SocketInputStream.java:141)
+	at org.apache.http.impl.io.SessionInputBufferImpl.streamRead(SessionInputBufferImpl.java:136)
+	at org.apache.http.impl.io.SessionInputBufferImpl.fillBuffer(SessionInputBufferImpl.java:152)
+	at org.apache.http.impl.io.SessionInputBufferImpl.readLine(SessionInputBufferImpl.java:270)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:140)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:57)
+	at org.apache.http.impl.io.AbstractMessageParser.parse(AbstractMessageParser.java:260)
+	at org.apache.http.impl.DefaultBHttpClientConnection.receiveResponseHeader(DefaultBHttpClientConnection.java:161)
+
+L2169
+[2026-12-09 15:02:00,636 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(1) for subscription /in-cse/sub-891845473
+
+L2337
+[2026-12-09 15:02:03,651 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-reset
+
+L2407
+[2026-12-09 15:02:03,653 ERROR] - org.eclipse.om2m.binding.http.RestHttpClient 
+http://127.0.0.1:9090/t2-reset not found
+java.net.SocketException: Connection reset
+	at java.net.SocketInputStream.read(SocketInputStream.java:210)
+	at java.net.SocketInputStream.read(SocketInputStream.java:141)
+	at org.apache.http.impl.io.SessionInputBufferImpl.streamRead(SessionInputBufferImpl.java:136)
+	at org.apache.http.impl.io.SessionInputBufferImpl.fillBuffer(SessionInputBufferImpl.java:152)
+	at org.apache.http.impl.io.SessionInputBufferImpl.readLine(SessionInputBufferImpl.java:270)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:140)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:57)
+	at org.apache.http.impl.io.AbstractMessageParser.parse(AbstractMessageParser.java:260)
+	at org.apache.http.impl.DefaultBHttpClientConnection.receiveResponseHeader(DefaultBHttpClientConnection.java:161)
+
+L2441
+[2026-12-09 15:02:03,654 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(2) for subscription /in-cse/sub-891845473
+
+L2609
+[2026-12-09 15:02:06,687 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-reset
+
+L2679
+[2026-12-09 15:02:06,688 ERROR] - org.eclipse.om2m.binding.http.RestHttpClient 
+http://127.0.0.1:9090/t2-reset not found
+java.net.SocketException: Connection reset
+	at java.net.SocketInputStream.read(SocketInputStream.java:210)
+	at java.net.SocketInputStream.read(SocketInputStream.java:141)
+	at org.apache.http.impl.io.SessionInputBufferImpl.streamRead(SessionInputBufferImpl.java:136)
+	at org.apache.http.impl.io.SessionInputBufferImpl.fillBuffer(SessionInputBufferImpl.java:152)
+	at org.apache.http.impl.io.SessionInputBufferImpl.readLine(SessionInputBufferImpl.java:270)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:140)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:57)
+	at org.apache.http.impl.io.AbstractMessageParser.parse(AbstractMessageParser.java:260)
+	at org.apache.http.impl.DefaultBHttpClientConnection.receiveResponseHeader(DefaultBHttpClientConnection.java:161)
+
+L2713
+[2026-12-09 15:02:06,689 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(3) for subscription /in-cse/sub-891845473
+
+L2881
+[2026-12-09 15:02:09,708 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-reset
+
+L2951
+[2026-12-09 15:02:09,710 ERROR] - org.eclipse.om2m.binding.http.RestHttpClient 
+http://127.0.0.1:9090/t2-reset not found
+java.net.SocketException: Connection reset
+	at java.net.SocketInputStream.read(SocketInputStream.java:210)
+	at java.net.SocketInputStream.read(SocketInputStream.java:141)
+	at org.apache.http.impl.io.SessionInputBufferImpl.streamRead(SessionInputBufferImpl.java:136)
+	at org.apache.http.impl.io.SessionInputBufferImpl.fillBuffer(SessionInputBufferImpl.java:152)
+	at org.apache.http.impl.io.SessionInputBufferImpl.readLine(SessionInputBufferImpl.java:270)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:140)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:57)
+	at org.apache.http.impl.io.AbstractMessageParser.parse(AbstractMessageParser.java:260)
+	at org.apache.http.impl.DefaultBHttpClientConnection.receiveResponseHeader(DefaultBHttpClientConnection.java:161)
+
+L2985
+[2026-12-09 15:02:09,710 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+Reach the limit of failed notifs (4) --> subscription kept: /in-cse/sub-891845473
+
+L3153
+[2026-12-09 15:02:12,721 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-reset
+
+L3223
+[2026-12-09 15:02:12,723 ERROR] - org.eclipse.om2m.binding.http.RestHttpClient 
+http://127.0.0.1:9090/t2-reset not found
+java.net.SocketException: Connection reset
+	at java.net.SocketInputStream.read(SocketInputStream.java:210)
+	at java.net.SocketInputStream.read(SocketInputStream.java:141)
+	at org.apache.http.impl.io.SessionInputBufferImpl.streamRead(SessionInputBufferImpl.java:136)
+	at org.apache.http.impl.io.SessionInputBufferImpl.fillBuffer(SessionInputBufferImpl.java:152)
+	at org.apache.http.impl.io.SessionInputBufferImpl.readLine(SessionInputBufferImpl.java:270)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:140)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:57)
+	at org.apache.http.impl.io.AbstractMessageParser.parse(AbstractMessageParser.java:260)
+	at org.apache.http.impl.DefaultBHttpClientConnection.receiveResponseHeader(DefaultBHttpClientConnection.java:161)
+
+L3257
+[2026-12-09 15:02:12,723 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+Reach the limit of failed notifs (4) --> subscription kept: /in-cse/sub-891845473
+
+L3425
+[2026-12-09 15:02:15,745 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-reset
+
+L3495
+[2026-12-09 15:02:15,747 ERROR] - org.eclipse.om2m.binding.http.RestHttpClient 
+http://127.0.0.1:9090/t2-reset not found
+java.net.SocketException: Connection reset
+	at java.net.SocketOutputStream.socketWrite(SocketOutputStream.java:115)
+	at java.net.SocketOutputStream.write(SocketOutputStream.java:155)
+	at org.apache.http.impl.io.SessionOutputBufferImpl.streamWrite(SessionOutputBufferImpl.java:123)
+	at org.apache.http.impl.io.SessionOutputBufferImpl.flushBuffer(SessionOutputBufferImpl.java:135)
+	at org.apache.http.impl.io.SessionOutputBufferImpl.flush(SessionOutputBufferImpl.java:142)
+	at org.apache.http.impl.io.ContentLengthOutputStream.flush(ContentLengthOutputStream.java:101)
+	at org.apache.http.entity.StringEntity.writeTo(StringEntity.java:171)
+	at org.apache.http.impl.DefaultBHttpClientConnection.sendRequestEntity(DefaultBHttpClientConnection.java:155)
+	at org.apache.http.impl.conn.CPoolProxy.sendRequestEntity(CPoolProxy.java:149)
+
+L3528
+[2026-12-09 15:02:15,747 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+Reach the limit of failed notifs (4) --> subscription kept: /in-cse/sub-891845473
+
+L3696
+[2026-12-09 15:02:21,779 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-reset
+
+L3807
+[2026-12-09 15:02:24,891 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-reset
+
+L4020
+[2026-12-09 15:02:24,905 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-down
+
+L4165
+[2026-12-09 15:02:25,412 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-down
+
+L4246
+[2026-12-09 15:02:25,414 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(0) for subscription /in-cse/sub-842202023
+
+L4414
+[2026-12-09 15:02:28,425 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-down
+
+L4650
+[2026-12-09 15:02:31,438 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-down
+
+L4886
+[2026-12-09 15:02:34,453 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-down
+
+L5122
+[2026-12-09 15:02:37,467 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-down
+
+L5358
+[2026-12-09 15:02:40,488 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-down
+
+L5594
+[2026-12-09 15:02:43,502 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-down
+
+L5894
+[2026-12-09 15:02:49,531 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-down
+
+L6021
+[2026-12-09 15:02:52,543 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-down
+
+L6234
+[2026-12-09 15:02:52,554 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http204
+
+L6379
+[2026-12-09 15:02:52,560 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http204
+
+L6461
+[2026-12-09 15:02:52,563 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(0) for subscription /in-cse/sub-689514930
+
+L6641
+[2026-12-09 15:02:55,573 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http204
+
+L6723
+[2026-12-09 15:02:55,576 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(1) for subscription /in-cse/sub-689514930
+
+L6891
+[2026-12-09 15:02:58,593 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http204
+
+L6973
+[2026-12-09 15:02:58,596 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(2) for subscription /in-cse/sub-689514930
+
+L7141
+[2026-12-09 15:03:01,605 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http204
+
+L7223
+[2026-12-09 15:03:01,608 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(3) for subscription /in-cse/sub-689514930
+
+L7391
+[2026-12-09 15:03:04,616 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http204
+
+L7473
+[2026-12-09 15:03:04,618 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+Reach the limit of failed notifs (4) --> subscription kept: /in-cse/sub-689514930
+
+L7641
+[2026-12-09 15:03:07,630 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http204
+
+L7723
+[2026-12-09 15:03:07,632 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+Reach the limit of failed notifs (4) --> subscription kept: /in-cse/sub-689514930
+
+L7891
+[2026-12-09 15:03:10,643 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http204
+
+L7973
+[2026-12-09 15:03:10,645 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+Reach the limit of failed notifs (4) --> subscription kept: /in-cse/sub-689514930
+
+L8141
+[2026-12-09 15:03:16,661 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http204
+
+L8252
+[2026-12-09 15:03:19,781 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http204
+
+L8465
+[2026-12-09 15:03:19,796 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http500
+
+L8610
+[2026-12-09 15:03:19,802 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http500
+
+L8696
+[2026-12-09 15:03:19,804 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(0) for subscription /in-cse/sub-674161924
+
+L8864
+[2026-12-09 15:03:22,815 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http500
+
+L8950
+[2026-12-09 15:03:22,818 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(1) for subscription /in-cse/sub-674161924
+
+L9118
+[2026-12-09 15:03:25,832 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http500
+
+L9204
+[2026-12-09 15:03:25,834 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(2) for subscription /in-cse/sub-674161924
+
+L9372
+[2026-12-09 15:03:28,849 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http500
+
+L9458
+[2026-12-09 15:03:28,853 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(3) for subscription /in-cse/sub-674161924
+
+L9626
+[2026-12-09 15:03:31,870 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http500
+
+L9712
+[2026-12-09 15:03:31,872 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+Reach the limit of failed notifs (4) --> subscription kept: /in-cse/sub-674161924
+
+L9880
+[2026-12-09 15:03:34,881 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http500
+
+L9966
+[2026-12-09 15:03:34,883 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+Reach the limit of failed notifs (4) --> subscription kept: /in-cse/sub-674161924
+
+L10134
+[2026-12-09 15:03:37,896 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http500
+
+L10220
+[2026-12-09 15:03:37,898 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+Reach the limit of failed notifs (4) --> subscription kept: /in-cse/sub-674161924
+
+L10388
+[2026-12-09 15:03:43,918 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http500
+
+L10499
+[2026-12-09 15:03:47,043 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t2-http500
+
+L10712
+[2026-12-09 15:03:47,053 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t3
+
+L10857
+[2026-12-09 15:03:47,059 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t3
+
+L10927
+[2026-12-09 15:03:47,059 ERROR] - org.eclipse.om2m.binding.http.RestHttpClient 
+http://127.0.0.1:9090/t3 not found
+java.net.SocketException: Connection reset
+	at java.net.SocketInputStream.read(SocketInputStream.java:210)
+	at java.net.SocketInputStream.read(SocketInputStream.java:141)
+	at org.apache.http.impl.io.SessionInputBufferImpl.streamRead(SessionInputBufferImpl.java:136)
+	at org.apache.http.impl.io.SessionInputBufferImpl.fillBuffer(SessionInputBufferImpl.java:152)
+	at org.apache.http.impl.io.SessionInputBufferImpl.readLine(SessionInputBufferImpl.java:270)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:140)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:57)
+	at org.apache.http.impl.io.AbstractMessageParser.parse(AbstractMessageParser.java:260)
+	at org.apache.http.impl.DefaultBHttpClientConnection.receiveResponseHeader(DefaultBHttpClientConnection.java:161)
+
+L10961
+[2026-12-09 15:03:47,060 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(0) for subscription /in-cse/sub-804311957
+
+L11027
+[2026-12-09 15:03:50,071 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t3
+
+L11097
+[2026-12-09 15:03:50,072 ERROR] - org.eclipse.om2m.binding.http.RestHttpClient 
+http://127.0.0.1:9090/t3 not found
+java.net.SocketException: Connection reset
+	at java.net.SocketInputStream.read(SocketInputStream.java:210)
+	at java.net.SocketInputStream.read(SocketInputStream.java:141)
+	at org.apache.http.impl.io.SessionInputBufferImpl.streamRead(SessionInputBufferImpl.java:136)
+	at org.apache.http.impl.io.SessionInputBufferImpl.fillBuffer(SessionInputBufferImpl.java:152)
+	at org.apache.http.impl.io.SessionInputBufferImpl.readLine(SessionInputBufferImpl.java:270)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:140)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:57)
+	at org.apache.http.impl.io.AbstractMessageParser.parse(AbstractMessageParser.java:260)
+	at org.apache.http.impl.DefaultBHttpClientConnection.receiveResponseHeader(DefaultBHttpClientConnection.java:161)
+
+L11131
+[2026-12-09 15:03:50,073 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(1) for subscription /in-cse/sub-804311957
+
+L11197
+[2026-12-09 15:04:03,091 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t3
+
+L11359
+[2026-12-09 15:04:06,202 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t3
+
+L11572
+[2026-12-09 15:04:06,211 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t4-pn1
+
+L11768
+[2026-12-09 15:04:06,219 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t4-pn1
+
+L11838
+[2026-12-09 15:04:06,220 ERROR] - org.eclipse.om2m.binding.http.RestHttpClient 
+http://127.0.0.1:9090/t4-pn1 not found
+java.net.SocketException: Connection reset
+	at java.net.SocketInputStream.read(SocketInputStream.java:210)
+	at java.net.SocketInputStream.read(SocketInputStream.java:141)
+	at org.apache.http.impl.io.SessionInputBufferImpl.streamRead(SessionInputBufferImpl.java:136)
+	at org.apache.http.impl.io.SessionInputBufferImpl.fillBuffer(SessionInputBufferImpl.java:152)
+	at org.apache.http.impl.io.SessionInputBufferImpl.readLine(SessionInputBufferImpl.java:270)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:140)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:57)
+	at org.apache.http.impl.io.AbstractMessageParser.parse(AbstractMessageParser.java:260)
+	at org.apache.http.impl.DefaultBHttpClientConnection.receiveResponseHeader(DefaultBHttpClientConnection.java:161)
+
+L11872
+[2026-12-09 15:04:06,221 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(0) for subscription /in-cse/sub-661098372
+
+L11938
+[2026-12-09 15:04:09,224 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t4-pn1
+
+L12008
+[2026-12-09 15:04:09,225 ERROR] - org.eclipse.om2m.binding.http.RestHttpClient 
+http://127.0.0.1:9090/t4-pn1 not found
+java.net.SocketException: Connection reset
+	at java.net.SocketInputStream.read(SocketInputStream.java:210)
+	at java.net.SocketInputStream.read(SocketInputStream.java:141)
+	at org.apache.http.impl.io.SessionInputBufferImpl.streamRead(SessionInputBufferImpl.java:136)
+	at org.apache.http.impl.io.SessionInputBufferImpl.fillBuffer(SessionInputBufferImpl.java:152)
+	at org.apache.http.impl.io.SessionInputBufferImpl.readLine(SessionInputBufferImpl.java:270)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:140)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:57)
+	at org.apache.http.impl.io.AbstractMessageParser.parse(AbstractMessageParser.java:260)
+	at org.apache.http.impl.DefaultBHttpClientConnection.receiveResponseHeader(DefaultBHttpClientConnection.java:161)
+
+L12042
+[2026-12-09 15:04:09,226 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(1) for subscription /in-cse/sub-661098372
+
+L12108
+[2026-12-09 15:04:22,242 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t4-pn1
+
+L12219
+[2026-12-09 15:04:25,363 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t4-pn1
+
+L12432
+[2026-12-09 15:04:25,378 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t4-pn2
+
+L12628
+[2026-12-09 15:04:25,386 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t4-pn2
+
+L12698
+[2026-12-09 15:04:25,387 ERROR] - org.eclipse.om2m.binding.http.RestHttpClient 
+http://127.0.0.1:9090/t4-pn2 not found
+java.net.SocketException: Connection reset
+	at java.net.SocketInputStream.read(SocketInputStream.java:210)
+	at java.net.SocketInputStream.read(SocketInputStream.java:141)
+	at org.apache.http.impl.io.SessionInputBufferImpl.streamRead(SessionInputBufferImpl.java:136)
+	at org.apache.http.impl.io.SessionInputBufferImpl.fillBuffer(SessionInputBufferImpl.java:152)
+	at org.apache.http.impl.io.SessionInputBufferImpl.readLine(SessionInputBufferImpl.java:270)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:140)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:57)
+	at org.apache.http.impl.io.AbstractMessageParser.parse(AbstractMessageParser.java:260)
+	at org.apache.http.impl.DefaultBHttpClientConnection.receiveResponseHeader(DefaultBHttpClientConnection.java:161)
+
+L12732
+[2026-12-09 15:04:25,387 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(0) for subscription /in-cse/sub-706348687
+
+L12798
+[2026-12-09 15:04:28,393 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t4-pn2
+
+L12868
+[2026-12-09 15:04:28,395 ERROR] - org.eclipse.om2m.binding.http.RestHttpClient 
+http://127.0.0.1:9090/t4-pn2 not found
+java.net.SocketException: Connection reset
+	at java.net.SocketInputStream.read(SocketInputStream.java:210)
+	at java.net.SocketInputStream.read(SocketInputStream.java:141)
+	at org.apache.http.impl.io.SessionInputBufferImpl.streamRead(SessionInputBufferImpl.java:136)
+	at org.apache.http.impl.io.SessionInputBufferImpl.fillBuffer(SessionInputBufferImpl.java:152)
+	at org.apache.http.impl.io.SessionInputBufferImpl.readLine(SessionInputBufferImpl.java:270)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:140)
+	at org.apache.http.impl.conn.DefaultHttpResponseParser.parseHead(DefaultHttpResponseParser.java:57)
+	at org.apache.http.impl.io.AbstractMessageParser.parse(AbstractMessageParser.java:260)
+	at org.apache.http.impl.DefaultBHttpClientConnection.receiveResponseHeader(DefaultBHttpClientConnection.java:161)
+
+L12902
+[2026-12-09 15:04:28,396 WARN] - org.eclipse.om2m.core.notifier.Notifier 
+unable to notify, increase failed notifs(1) for subscription /in-cse/sub-706348687
+
+L12968
+[2026-12-09 15:04:41,408 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t4-pn2
+
+L13088
+[2026-12-09 15:04:44,517 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: http://127.0.0.1:9090/t4-pn2
+
+L13290
+[2026-12-09 15:04:44,522 INFO] - org.eclipse.om2m.core.router.Router 
+ResourceController to be used [PollingChannelController]
+
+L13296
+[2026-12-09 15:04:44,526 INFO] - org.eclipse.om2m.core.router.Router 
+Response in Router= ResponsePrimitive [
+ responseStatusCode=2001
+ requestIdentifier=da580946eb2b
+ to=admin:admin
+ from=/in-cse
+ location=/in-cse/pch-464867575,
+ contentType=application/json,
+ content (Only first 1000 caracters)=
+ {
+   "m2m:pch" : {
+      "rn" : "pch",
+
+L13342
+[2026-12-09 15:04:44,528 INFO] - org.eclipse.om2m.core.router.Router 
+ResourceController to be used [PollingChannelController]
+
+L13346
+[2026-12-09 15:04:44,528 INFO] - org.eclipse.om2m.core.router.Router 
+Response in Router= ResponsePrimitive [
+ responseStatusCode=2000
+ requestIdentifier=00ff9a91030d
+ to=admin:admin
+ from=/in-cse
+ contentType=application/json,
+ content (Only first 1000 caracters)=
+ {
+   "m2m:pch" : {
+      "rn" : "pch",
+      "ty" : 15,
+
+L13370
+[2026-12-09 15:04:44,529 INFO] - org.eclipse.om2m.binding.http.RestHttpServlet 
+Built RequestPrimitive: RequestPrimitive [to=/in-cse/in-name/BehavTest-20261209150156/pch/pcu,
+ filterCriteria=org.eclipse.om2m.commons.resource.FilterCriteria@67e751b8,
+ , 
+,tokens=null]
+
+L13379
+[2026-12-09 15:04:44,529 INFO] - org.eclipse.om2m.core.router.Router 
+Received request in Router: RequestPrimitive [operation=2,
+ to=/in-cse/in-name/BehavTest-20261209150156/pch/pcu,
+ from=admin:admin,
+ requestIdentifier=dda115853583,
+ filterCriteria=org.eclipse.om2m.commons.resource.FilterCriteria@67e751b8,
+ returnContentType=application/json,
+ requestContentType=application/xml,
+ queryStrings={}, 
+,tokens=null]
+
+L13389
+[2026-12-09 15:04:44,529 INFO] - org.eclipse.om2m.core.router.Router 
+Request handling in the current CSE: /in-cse/in-name/BehavTest-20261209150156/pch/pcu
+
+L13391
+[2026-12-09 15:04:44,530 ERROR] - org.eclipse.om2m.core.router.Router 
+OM2M exception caught in Router: Resource not found
+org.eclipse.om2m.commons.exceptions.ResourceNotFoundException: Resource not found
+	at org.eclipse.om2m.core.router.Router.doRequest(Router.java:210)
+	at org.eclipse.om2m.binding.http.RestHttpServlet.service(RestHttpServlet.java:140)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:790)
+	at org.eclipse.equinox.http.servlet.internal.ServletRegistration.service(ServletRegistration.java:61)
+	at org.eclipse.equinox.http.servlet.internal.ProxyServlet.processAlias(ProxyServlet.java:128)
+	at org.eclipse.equinox.http.servlet.internal.ProxyServlet.service(ProxyServlet.java:76)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:790)
+	at org.eclipse.equinox.http.jetty.internal.HttpServerManager$InternalHttpServiceServlet.service(HttpServerManager.java:360)
+	at org.eclipse.jetty.servlet.ServletHolder.handle(ServletHolder.java:684)
+
+L13471
+[2026-12-09 15:04:44,532 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request to: /in-cse/in-name/BehavTest-20261209150156
+
+L13473
+[2026-12-09 15:04:44,532 INFO] - org.eclipse.om2m.core.notifier.Notifier 
+Sending notify request...
+
+L13491
+[2026-12-09 15:04:44,533 ERROR] - org.eclipse.om2m.core.router.Router 
+OM2M exception caught in Router: AE has no point of access
+org.eclipse.om2m.commons.exceptions.Om2mException: AE has no point of access
+	at org.eclipse.om2m.core.redirector.Redirector.retargetNotify(Redirector.java:241)
+	at org.eclipse.om2m.core.router.Router.doRequest(Router.java:218)
+	at org.eclipse.om2m.core.notifier.Notifier.notify(Notifier.java:158)
+	at org.eclipse.om2m.core.notifier.Notifier.performVerificationRequest(Notifier.java:134)
+	at org.eclipse.om2m.core.controller.SubscriptionController.doCreate(SubscriptionController.java:288)
+	at org.eclipse.om2m.core.controller.Controller.doRequest(Controller.java:77)
+	at org.eclipse.om2m.core.router.Router.doRequest(Router.java:240)
+	at org.eclipse.om2m.binding.http.RestHttpServlet.service(RestHttpServlet.java:140)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:790)
+
+L13538
+[2026-12-09 15:04:44,533 ERROR] - org.eclipse.om2m.core.controller.Controller 
+om2mException
+org.eclipse.om2m.commons.exceptions.Om2mException: Error during the verification request
+	at org.eclipse.om2m.core.notifier.Notifier.performVerificationRequest(Notifier.java:136)
+	at org.eclipse.om2m.core.controller.SubscriptionController.doCreate(SubscriptionController.java:288)
+	at org.eclipse.om2m.core.controller.Controller.doRequest(Controller.java:77)
+	at org.eclipse.om2m.core.router.Router.doRequest(Router.java:240)
+	at org.eclipse.om2m.binding.http.RestHttpServlet.service(RestHttpServlet.java:140)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:790)
+	at org.eclipse.equinox.http.servlet.internal.ServletRegistration.service(ServletRegistration.java:61)
+	at org.eclipse.equinox.http.servlet.internal.ProxyServlet.processAlias(ProxyServlet.java:128)
+	at org.eclipse.equinox.http.servlet.internal.ProxyServlet.service(ProxyServlet.java:76)
+
+L13575
+[2026-12-09 15:04:44,533 ERROR] - org.eclipse.om2m.core.router.Router 
+OM2M exception caught in Router: Error during the verification request
+org.eclipse.om2m.commons.exceptions.Om2mException: Error during the verification request
+	at org.eclipse.om2m.core.notifier.Notifier.performVerificationRequest(Notifier.java:136)
+	at org.eclipse.om2m.core.controller.SubscriptionController.doCreate(SubscriptionController.java:288)
+	at org.eclipse.om2m.core.controller.Controller.doRequest(Controller.java:77)
+	at org.eclipse.om2m.core.router.Router.doRequest(Router.java:240)
+	at org.eclipse.om2m.binding.http.RestHttpServlet.service(RestHttpServlet.java:140)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:790)
+	at org.eclipse.equinox.http.servlet.internal.ServletRegistration.service(ServletRegistration.java:61)
+	at org.eclipse.equinox.http.servlet.internal.ProxyServlet.processAlias(ProxyServlet.java:128)
+	at org.eclipse.equinox.http.servlet.internal.ProxyServlet.service(ProxyServlet.java:76)
+
+L13610
+[2026-12-09 15:04:44,534 INFO] - org.eclipse.om2m.core.router.Router 
+Response in Router= ResponsePrimitive [
+ responseStatusCode=5204
+ requestIdentifier=9ce7b4eae838
+ to=admin:admin
+ from=/in-cse
+ contentType=text/plain,
+ content (Only first 1000 caracters)=
+ Error during the verification request
+]
+
+L14005
+[2026-12-09 15:04:45,660 INFO] - org.eclipse.om2m.core.router.Router 
+ResourceController to be used [DiscoveryController]
+
+L14046
+[2026-12-09 15:04:45,672 INFO] - org.eclipse.om2m.core.router.Router 
+ResourceController to be used [DiscoveryController]
+
+L14087
+[2026-12-09 15:04:45,675 INFO] - org.eclipse.om2m.core.router.Router 
+ResourceController to be used [DiscoveryController]
+
