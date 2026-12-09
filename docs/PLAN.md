@@ -47,15 +47,15 @@ IN-CSE 和 MN-CSE 之間的通知用 ACP 放行：在 IN-CSE 收件的資源掛�
 
 ## 4. 系統架構與設備
 
-三個網路位置，只有 VPS 有公網 IP，所有連線都由 NAT 內往外發起。
+三個網路位置，只有 VPS 有公網 IP，所有連線都由 NAT 內往外發起。VPS、Mini PC、MacBook 都在同一個 Tailscale 網路上，IN-CSE 和 MN-CSE 之間的註冊與通知走 Tailscale（OM2M 這兩段寫死用 `http://`，不能直接開在公網）。
 
 | 位置 | 設備 | 節點與元件 |
 |---|---|---|
 | 家中（NAT 後） | Debian 13 Mini PC | MN-CSE（OM2M，Docker）、感測器模擬 AE ×4、告警規則 AE；場域上行斷線故障注入（iptables、tc netem） |
-| 公網 | 台灣 VPS | IN-CSE（OM2M，Docker）、TLS 反向代理（只開 443）、WireGuard 中樞、MQTT broker（選做） |
+| 公網 | 台灣 VPS | IN-CSE（OM2M，Docker）、TLS 反向代理（只開 443）、MQTT broker（選做） |
 | 行動網路（CGNAT 後） | Android 手機 | 告警 App AE（Termux + Python），走行動數據；App 端斷線用飛航模式 |
-| 家中 | Windows PC（WSL） | 開發、OM2M 行為實測（本地起 OM2M）、本地重現拓樸的備案 |
-| — | MacBook Air | Demo 控制台（SSH、scrcpy 鏡像手機、OM2M 網頁介面）、數據分析 |
+| 家中 | Windows PC（WSL） | 12/08 的 OM2M 行為實測在這台做；12/09 起開發移到 MacBook |
+| — | MacBook Air | 開發、Demo 控制台（SSH、scrcpy 鏡像手機、OM2M 網頁介面）、數據分析 |
 
 ### 資源樹（MN-CSE）
 
@@ -134,7 +134,9 @@ in-cse <CSEBase>
   - acp-alarm：CAlarmRule → 3；CAlarmApp → 50（R+N+Disc，Discovery 補回必需）
   - acp-viewer：CViewer → 34（R+Disc）
   - 所有 ACP 的 pvs：CAdmin → 63
-- 密碼、WireGuard 金鑰放 `.env` 或 `/etc/wireguard/`，不進 git
+- 兩台都用專門的 `om2m` 帳號部署，不用 root。VPS 上 om2m 在 docker 群組；Mini PC 上還跑著其他服務，所以 MN-CSE 用 om2m 的 rootless Docker，碰不到其他容器
+- 兩台 CSE 的埠只綁在 Tailscale IP，公網連不到
+- 密碼只放在各主機的 `.env`（權限 600），不進 git
 
 ### W13 安全檢核清單對照
 
@@ -142,7 +144,7 @@ in-cse <CSEBase>
 
 | 檢核項目 | 怎麼做到 | 怎麼驗證 | 狀態 |
 |---|---|---|---|
-| 沒有使用預設帳密；每個 AE 有自己的身分 | `adminRequestingEntity`、`guestRequestingEntity` 換成強密碼並用新資料庫初始化；通知不帶管理者帳密（專案版 OM2M）；每個 AE 用上面列的 AE-ID，權限由各自的 ACP 給 | 用 `admin:admin`、`guest:guest` 打 VPS 上的 CSE 都要被拒絕；抓一則通知看 `X-M2M-Origin` 是 CSE 自己的 ID；列出 AE 確認每個 AE-ID 都不一樣 | 未完成：本機實測仍用 `admin:admin`（只限本機）；專案版的通知已確認是 `/in-cse`；部署還沒做 |
+| 沒有使用預設帳密；每個 AE 有自己的身分 | `adminRequestingEntity`、`guestRequestingEntity` 換成強密碼並用新資料庫初始化；通知不帶管理者帳密（專案版 OM2M）；每個 AE 用上面列的 AE-ID，權限由各自的 ACP 給 | 用 `admin:admin`、`guest:guest` 打 VPS 上的 CSE 都要被拒絕；抓一則通知看 `X-M2M-Origin` 是 CSE 自己的 ID；列出 AE 確認每個 AE-ID 都不一樣 | 部分完成：12/09 在 VPS 和 Mini PC 上驗證，預設帳密都回 4103，MN 送到 IN 的通知 `X-M2M-Origin` 是 `/mn-cse`（`deploy/verify_deploy.py`，證據在 `docs/evidence/deploy-20261209/`）；各 AE 身分待 12/17 |
 
 ## 7. 時程（以 12/31 W17 週四 Demo 為準，全部內容在那之前完成）
 
@@ -151,13 +153,13 @@ in-cse <CSEBase>
 | 日期 | 工作 |
 |---|---|
 | 12/08（二） | 專案骨架、OM2M 行為實測腳本（已完成） |
-| 12/09（三） | VPS 架 IN-CSE + TLS + WireGuard；Mini PC 架 MN-CSE 並註冊 |
+| 12/09（三） | VPS 架 IN-CSE；Mini PC 架 MN-CSE 並註冊；兩台走 Tailscale（已完成，TLS 移到 12/19） |
 | 12/10（四） | 繳交 Proposal |
 | 12/12（六） | 在 WSL 的 OM2M 跑行為實測 T0–T6（12/08 已提前完成） |
 | 12/15（二） | 行為實測結論、決定最終比較的做法（12/08 已提前完成） |
 | 12/16（三） | Discovery 補回、告警規則 AE、感測器模擬 |
 | 12/17（四） | ACP 與各 AE 身分 |
-| 12/19（六） | 故障注入腳本、Android 告警 App AE |
+| 12/19（六） | 故障注入腳本、Android 告警 App AE、VPS 的 TLS 反向代理 |
 | 12/22（二） | 實驗執行器、試跑一輪 |
 | 12/23（三） | 跑完整實驗矩陣 |
 | 12/24（四） | Mac Demo 環境 |

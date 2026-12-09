@@ -9,6 +9,10 @@
 
 原則：密碼與金鑰只放 `.env` 或各機器的 `/etc/wireguard/`，不進 git；OM2M 預設的 `admin:admin`、`guest:guest` 部署前一定要改，改完用新資料庫初始化（見 [om2m/README.md](om2m/README.md)）。
 
+## 主機帳號
+
+兩台都用專門的 `om2m` 帳號部署，不用 root。VPS 上 om2m 在 docker 群組；Mini PC 上還跑著其他服務，所以 MN-CSE 用 om2m 的 rootless Docker，碰不到其他容器。
+
 ## 啟動
 
 每台機器在對應目錄放 `.env`（照 `.env.example` 填），然後：
