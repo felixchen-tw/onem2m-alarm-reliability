@@ -28,12 +28,14 @@ oneM2M 的通知預設是「送出就算」：Hosting CSE 把 NOTIFY 送到 noti
 
 | 做法 | 告警怎麼到 App | 預期：App 端斷線 | 預期：場域上行斷線 |
 |---|---|---|---|
-| 直接通知（基準） | App 經 WireGuard 可達，MN-CSE 直接 HTTP NOTIFY | 漏接 | 漏接 |
+| 直接通知（基準） | App 經 Tailscale 可達，MN-CSE 直接 HTTP NOTIFY 到 App 的 Tailscale IP | 漏接 | 漏接 |
 | 輪詢信箱 | MN 的訂閱通知轉寫進 IN-CSE 上 App 專屬的信箱 container，App 長輪詢或定期 RETRIEVE | 不漏（信箱代存） | 漏接（MN 送不到 IN；上游原版還會在連續失敗後刪訂閱） |
 | Discovery 主動補回 | App 重連後檢查並重建訂閱，用 Discovery 列出 ALARM 底下全部告警 URI，在 App 端依 resourceID 過濾出漏掉的，逐筆取回並去重 | 不漏 | 不漏，代價是查詢流量與補回延遲 |
 | MQTT 持久連線（選做） | MN-CSE 與 App 都連 VPS 上的 broker，QoS 1、persistent session | 不漏（broker 代存） | 取決於 MN 端 client 是否暫存 |
 
 Discovery 補回不依賴 CSE 實作細節：告警早已寫進 MN-CSE 的 ALARM container，只要資料在資源樹上就查得回來。
+
+告警 App 只寫一份 Python 腳本，只用標準函式庫，同一份程式在 MacBook 和手機的 Termux 都能跑，三種做法用參數切換。每收到一筆告警就記下序號和收到時間，之後拿來算漏接率和延遲。
 
 為什麼這樣定：OM2M 行為實測（見 `docs/om2m-static-findings.md` 的實測對照表與 `docs/evidence/om2m-behavior-20261209-project/`）發現，OM2M 通知失敗不重送、不暫存；`pn` 被接受但沒有作用；pollingChannelURI 讀取回 4004，不能長輪詢；Discovery 的 `cra` 被忽略、`lim` 有效。所以「CSE 補送」拿掉，改寫成規格落差；原生 `<pollingChannel>` 用不了，輪詢改用 IN-CSE 上的信箱 container；Discovery 補回不帶 `cra`，改成列出全部 URI 再由 App 依 resourceID 過濾，重連時也要檢查並重建訂閱。
 
@@ -53,9 +55,9 @@ IN-CSE 和 MN-CSE 之間的通知用 ACP 放行：在 IN-CSE 收件的資源掛�
 |---|---|---|
 | 家中（NAT 後） | Debian 13 Mini PC | MN-CSE（OM2M，Docker）、感測器模擬 AE ×4、告警規則 AE；場域上行斷線故障注入（iptables、tc netem） |
 | 公網 | 台灣 VPS | IN-CSE（OM2M，Docker）、TLS 反向代理（只開 443）、MQTT broker（選做） |
-| 行動網路（CGNAT 後） | Android 手機 | 告警 App AE（Termux + Python），走行動數據；App 端斷線用飛航模式 |
+| 行動網路（CGNAT 後） | Android 手機 | 告警 App AE（Termux + Python），走行動數據並裝 Tailscale；Demo 與真機驗證用，App 端斷線用飛航模式 |
 | 家中 | Windows PC（WSL） | 12/08 的 OM2M 行為實測在這台做；12/09 起開發移到 MacBook |
-| — | MacBook Air | 開發、Demo 控制台（SSH、scrcpy 鏡像手機、OM2M 網頁介面）、數據分析 |
+| — | MacBook Air | 開發、對照實驗的告警 App（App 端斷線由腳本控制）、Demo 控制台（SSH、scrcpy 鏡像手機、OM2M 網頁介面）、數據分析 |
 
 ### 資源樹（MN-CSE）
 
@@ -105,6 +107,8 @@ in-cse <CSEBase>
 ### 對照實驗
 
 做法 × 斷線情境（正常、App 端斷線、場域上行斷線）× 斷線時長（30 秒、1 分鐘、5 分鐘）。每組以固定速率觸發告警（每 5 秒一筆），每種組合重複 5 次（時間不夠降為 3 次）。
+
+完整矩陣約 135 輪，告警 App 跑在 MacBook 上，斷線的開始和長度由腳本控制，runner 可以整晚自動跑完。手機切飛航模式要人操作、時間抓不準，所以手機只做真機驗證：每種做法挑一個情境跑 3 到 5 次，確認 MacBook 上量到的結果在真的行動網路上也成立。手機上要開 `termux-wake-lock`，並把 Termux 和 Tailscale 排除在電池最佳化之外，免得省電讓 App 睡著。
 
 | 指標 | 量測方式 | 成功標準 |
 |---|---|---|
