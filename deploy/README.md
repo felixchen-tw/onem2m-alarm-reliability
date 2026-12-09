@@ -2,7 +2,7 @@
 
 | 目錄 | 機器 | 內容 |
 |---|---|---|
-| `in-cse/` | 台灣 VPS | OM2M IN-CSE 的 docker compose（已完成）；反向代理（TLS，只開 443）、WireGuard 中樞設定範本（待補） |
+| `in-cse/` | 台灣 VPS | OM2M IN-CSE 的 docker compose（已完成）；反向代理（TLS，只開 443）（待補）；IN 和 MN 之間走 Tailscale |
 | `mn-cse/` | Debian 13 Mini PC | OM2M MN-CSE 的 docker compose，註冊到 VPS 的 IN-CSE（已完成） |
 | `om2m/` | 兩台都用 | 專案版 OM2M 的 patch、Dockerfile（在容器裡套 patch 編譯，IN、MN 共用一個映像）、啟動腳本（拒絕預設帳密） |
 | `verify_deploy.py` | 部署後 | 檢查預設帳密被拒、MN 已註冊、ACP 放行通知、通知不帶管理者帳密 |
@@ -17,6 +17,6 @@
 docker compose up -d --build
 ```
 
-兩台的 `OM2M_CSE_ADMIN` 要設成同一組：OM2M 1.4.1 的 MN-CSE 註冊到 IN-CSE 時，用的是自己的管理者帳密，IN-CSE 要認得。MN-CSE 註冊和 CSE 之間的通知都寫死走 `http://`，所以 IN 和 MN 之間一定要走 WireGuard，不能直接開在公網上。
+兩台的 `OM2M_CSE_ADMIN` 要設成同一組：OM2M 1.4.1 的 MN-CSE 註冊到 IN-CSE 時，用的是自己的管理者帳密，IN-CSE 要認得。MN-CSE 註冊和 CSE 之間的通知都寫死走 `http://`，所以 IN 和 MN 之間一定要走 Tailscale（底層是 WireGuard，VPS 叫 `tw-vps`、Mini PC 叫 `felix-server`），不能直接開在公網上。
 
-MN-CSE 訂閱的 `nu` 要寫成網址（`http://<IN 的 WireGuard IP>:8080/~/in-cse/in-name/<AE>`），不要寫資源路徑（`/in-cse/in-name/<AE>`）。寫資源路徑時，OM2M 會把通知的發送者換成管理者帳密，IN 上的 ACP 也就擋不住（12/09 在 Mini PC 上本地實測，見 `docs/evidence/deploy-local-20261209/`）。
+MN-CSE 訂閱的 `nu` 要寫成網址（`http://<VPS 的 Tailscale IP>:8080/~/in-cse/in-name/<AE>`），不要寫資源路徑（`/in-cse/in-name/<AE>`）。寫資源路徑時，OM2M 會把通知的發送者換成管理者帳密，IN 上的 ACP 也就擋不住（12/09 在 Mini PC 上本地實測，見 `docs/evidence/deploy-local-20261209/`）。
