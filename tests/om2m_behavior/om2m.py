@@ -18,7 +18,7 @@ from pathlib import Path
 TY_ACP, TY_AE, TY_CNT, TY_CIN, TY_CSE = 1, 2, 3, 4, 5
 TY_PCH, TY_SUB = 15, 23
 
-SHORT_NAME = {TY_AE: "m2m:ae", TY_CNT: "m2m:cnt", TY_CIN: "m2m:cin",
+SHORT_NAME = {TY_ACP: "m2m:acp", TY_AE: "m2m:ae", TY_CNT: "m2m:cnt", TY_CIN: "m2m:cin",
               TY_SUB: "m2m:sub", TY_PCH: "m2m:pch"}
 
 

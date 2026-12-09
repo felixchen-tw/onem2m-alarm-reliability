@@ -1,0 +1,19 @@
+# Mini PC 上的 MN-CSE，啟動後自動註冊到 IN-CSE。設定放同目錄的 .env（範本 .env.example，不進 git）。
+services:
+  mn-cse:
+    build: ../om2m
+    image: om2m-project:1.4.1
+    environment:
+      OM2M_ROLE: mn
+      OM2M_ADMIN: ${OM2M_CSE_ADMIN:?}
+      OM2M_GUEST: ${OM2M_GUEST:?}
+      CSE_BASE_ADDRESS: ${CSE_BASE_ADDRESS:?}
+      REMOTE_CSE_ADDRESS: ${REMOTE_CSE_ADDRESS:?}
+      REMOTE_CSE_PORT: ${REMOTE_CSE_PORT:-8080}
+    ports: ["${CSE_BIND:-127.0.0.1}:8282:8282"]
+    volumes: [mndb:/om2m/database]
+    tty: true
+    stdin_open: true
+    restart: unless-stopped
+volumes:
+  mndb:

@@ -50,6 +50,6 @@ docs/            計畫、實測紀錄、規格對照
 - 完成：專案骨架、OM2M 1.4.1 靜態檢查、OM2M 行為實測（結果在 `docs/om2m-static-findings.md`，證據在 `docs/evidence/om2m-behavior-20261209-project/`；上游原版和 Lab 5 修改版的對照證據在 `docs/evidence/appendix/`）
 - 已定案比較的做法：直接通知（基準）、輪詢信箱（IN-CSE 上的信箱 container）、Discovery 主動補回（重連時重建訂閱、App 端依 resourceID 過濾），MQTT 選做；「CSE 補送」與原生 pollingChannel 寫成規格落差，不列入比較
 - 下一步：部署 VPS 的 IN-CSE 與 Mini PC 的 MN-CSE
-- WSL 注意：這台是 mirrored 網路，Windows 的 8080 被佔用，OM2M IN-CSE 改用 18080；模擬接收端離線要用接收器的 `reset` 模式
-- WSL 上的 OM2M：專案版原始碼與產品在 `~/om2m-project/src`（IN-CSE 在 `org.eclipse.om2m.site.in-cse/target/products/in-cse/linux/gtk/x86_64`）；Lab 5 修改版的 IN-CSE 複本在 `~/om2m-lab5/in-cse`；上游原版在 `~/om2m/src/.../in-cse`。三個都設 18080，一次只開一個
+- 開發機（12/09 起）：MacBook（Apple Silicon），repo 在 `~/Felix-Mac/Project/onem2m-alarm-reliability`；Python 3.13、Java 23（arm64），沒有 Java 8、Maven、Docker。OM2M 不在 Mac 上編，改用 `deploy/om2m/Dockerfile` 在 Mini PC（`ssh mini-pc`，Debian 13，有 Docker）裡編譯與執行
+- 先前的 WSL 環境（現在連不上，只留紀錄）：mirrored 網路、OM2M 改用 18080，專案版／Lab 5／上游原版各在 `~/om2m-project`、`~/om2m-lab5`、`~/om2m`；模擬接收端離線要用接收器的 `reset` 模式
 - 安全檢核：W13 清單逐條對照寫在 `docs/PLAN.md` 第 6 節；第一條「沒有使用預設帳密；每個 AE 有自己的身分」部署時要驗證

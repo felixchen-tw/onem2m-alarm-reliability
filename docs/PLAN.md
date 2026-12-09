@@ -28,12 +28,14 @@ oneM2M 的通知預設是「送出就算」：Hosting CSE 把 NOTIFY 送到 noti
 
 | 做法 | 告警怎麼到 App | 預期：App 端斷線 | 預期：場域上行斷線 |
 |---|---|---|---|
-| 直接通知（基準） | App 經 WireGuard 可達，MN-CSE 直接 HTTP NOTIFY | 漏接 | 漏接 |
+| 直接通知（基準） | App 經 Tailscale 可達，MN-CSE 直接 HTTP NOTIFY 到 App 的 Tailscale IP | 漏接 | 漏接 |
 | 輪詢信箱 | MN 的訂閱通知轉寫進 IN-CSE 上 App 專屬的信箱 container，App 長輪詢或定期 RETRIEVE | 不漏（信箱代存） | 漏接（MN 送不到 IN；上游原版還會在連續失敗後刪訂閱） |
 | Discovery 主動補回 | App 重連後檢查並重建訂閱，用 Discovery 列出 ALARM 底下全部告警 URI，在 App 端依 resourceID 過濾出漏掉的，逐筆取回並去重 | 不漏 | 不漏，代價是查詢流量與補回延遲 |
 | MQTT 持久連線（選做） | MN-CSE 與 App 都連 VPS 上的 broker，QoS 1、persistent session | 不漏（broker 代存） | 取決於 MN 端 client 是否暫存 |
 
 Discovery 補回不依賴 CSE 實作細節：告警早已寫進 MN-CSE 的 ALARM container，只要資料在資源樹上就查得回來。
+
+告警 App 只寫一份 Python 腳本，只用標準函式庫，同一份程式在 MacBook 和手機的 Termux 都能跑，三種做法用參數切換。每收到一筆告警就記下序號和收到時間，之後拿來算漏接率和延遲。
 
 為什麼這樣定：OM2M 行為實測（見 `docs/om2m-static-findings.md` 的實測對照表與 `docs/evidence/om2m-behavior-20261209-project/`）發現，OM2M 通知失敗不重送、不暫存；`pn` 被接受但沒有作用；pollingChannelURI 讀取回 4004，不能長輪詢；Discovery 的 `cra` 被忽略、`lim` 有效。所以「CSE 補送」拿掉，改寫成規格落差；原生 `<pollingChannel>` 用不了，輪詢改用 IN-CSE 上的信箱 container；Discovery 補回不帶 `cra`，改成列出全部 URI 再由 App 依 resourceID 過濾，重連時也要檢查並重建訂閱。
 
@@ -47,15 +49,15 @@ IN-CSE 和 MN-CSE 之間的通知用 ACP 放行：在 IN-CSE 收件的資源掛�
 
 ## 4. 系統架構與設備
 
-三個網路位置，只有 VPS 有公網 IP，所有連線都由 NAT 內往外發起。
+三個網路位置，只有 VPS 有公網 IP，所有連線都由 NAT 內往外發起。VPS、Mini PC、MacBook 都在同一個 Tailscale 網路上，IN-CSE 和 MN-CSE 之間的註冊與通知走 Tailscale（OM2M 這兩段寫死用 `http://`，不能直接開在公網）。
 
 | 位置 | 設備 | 節點與元件 |
 |---|---|---|
 | 家中（NAT 後） | Debian 13 Mini PC | MN-CSE（OM2M，Docker）、感測器模擬 AE ×4、告警規則 AE；場域上行斷線故障注入（iptables、tc netem） |
-| 公網 | 台灣 VPS | IN-CSE（OM2M，Docker）、TLS 反向代理（只開 443）、WireGuard 中樞、MQTT broker（選做） |
-| 行動網路（CGNAT 後） | Android 手機 | 告警 App AE（Termux + Python），走行動數據；App 端斷線用飛航模式 |
-| 家中 | Windows PC（WSL） | 開發、OM2M 行為實測（本地起 OM2M）、本地重現拓樸的備案 |
-| — | MacBook Air | Demo 控制台（SSH、scrcpy 鏡像手機、OM2M 網頁介面）、數據分析 |
+| 公網 | 台灣 VPS | IN-CSE（OM2M，Docker）、TLS 反向代理（只開 443）、MQTT broker（選做） |
+| 行動網路（CGNAT 後） | Android 手機 | 告警 App AE（Termux + Python），走行動數據並裝 Tailscale；Demo 與真機驗證用，App 端斷線用飛航模式 |
+| 家中 | Windows PC（WSL） | 12/08 的 OM2M 行為實測在這台做；12/09 起開發移到 MacBook |
+| — | MacBook Air | 開發、對照實驗的告警 App（App 端斷線由腳本控制）、Demo 控制台（SSH、scrcpy 鏡像手機、OM2M 網頁介面）、數據分析 |
 
 ### 資源樹（MN-CSE）
 
@@ -106,6 +108,8 @@ in-cse <CSEBase>
 
 做法 × 斷線情境（正常、App 端斷線、場域上行斷線）× 斷線時長（30 秒、1 分鐘、5 分鐘）。每組以固定速率觸發告警（每 5 秒一筆），每種組合重複 5 次（時間不夠降為 3 次）。
 
+完整矩陣約 135 輪，告警 App 跑在 MacBook 上，斷線的開始和長度由腳本控制，runner 可以整晚自動跑完。手機切飛航模式要人操作、時間抓不準，所以手機只做真機驗證：每種做法挑一個情境跑 3 到 5 次，確認 MacBook 上量到的結果在真的行動網路上也成立。手機上要開 `termux-wake-lock`，並把 Termux 和 Tailscale 排除在電池最佳化之外，免得省電讓 App 睡著。
+
 | 指標 | 量測方式 | 成功標準 |
 |---|---|---|
 | 漏接率 | （觸發數 − App 收到的不重複序號數）÷ 觸發數 | Discovery 補回在所有斷線情境皆為 0% |
@@ -134,7 +138,9 @@ in-cse <CSEBase>
   - acp-alarm：CAlarmRule → 3；CAlarmApp → 50（R+N+Disc，Discovery 補回必需）
   - acp-viewer：CViewer → 34（R+Disc）
   - 所有 ACP 的 pvs：CAdmin → 63
-- 密碼、WireGuard 金鑰放 `.env` 或 `/etc/wireguard/`，不進 git
+- 兩台都用專門的 `om2m` 帳號部署，不用 root。VPS 上 om2m 在 docker 群組；Mini PC 上還跑著其他服務，所以 MN-CSE 用 om2m 的 rootless Docker，碰不到其他容器
+- 兩台 CSE 的埠只綁在 Tailscale IP，公網連不到
+- 密碼只放在各主機的 `.env`（權限 600），不進 git
 
 ### W13 安全檢核清單對照
 
@@ -142,7 +148,7 @@ in-cse <CSEBase>
 
 | 檢核項目 | 怎麼做到 | 怎麼驗證 | 狀態 |
 |---|---|---|---|
-| 沒有使用預設帳密；每個 AE 有自己的身分 | `adminRequestingEntity`、`guestRequestingEntity` 換成強密碼並用新資料庫初始化；通知不帶管理者帳密（專案版 OM2M）；每個 AE 用上面列的 AE-ID，權限由各自的 ACP 給 | 用 `admin:admin`、`guest:guest` 打 VPS 上的 CSE 都要被拒絕；抓一則通知看 `X-M2M-Origin` 是 CSE 自己的 ID；列出 AE 確認每個 AE-ID 都不一樣 | 未完成：本機實測仍用 `admin:admin`（只限本機）；專案版的通知已確認是 `/in-cse`；部署還沒做 |
+| 沒有使用預設帳密；每個 AE 有自己的身分 | `adminRequestingEntity`、`guestRequestingEntity` 換成強密碼並用新資料庫初始化；通知不帶管理者帳密（專案版 OM2M）；每個 AE 用上面列的 AE-ID，權限由各自的 ACP 給 | 用 `admin:admin`、`guest:guest` 打 VPS 上的 CSE 都要被拒絕；抓一則通知看 `X-M2M-Origin` 是 CSE 自己的 ID；列出 AE 確認每個 AE-ID 都不一樣 | 部分完成：12/09 在 VPS 和 Mini PC 上驗證，預設帳密都回 4103，MN 送到 IN 的通知 `X-M2M-Origin` 是 `/mn-cse`（`deploy/verify_deploy.py`，證據在 `docs/evidence/deploy-20261209/`）；各 AE 身分待 12/17 |
 
 ## 7. 時程（以 12/31 W17 週四 Demo 為準，全部內容在那之前完成）
 
@@ -151,13 +157,13 @@ in-cse <CSEBase>
 | 日期 | 工作 |
 |---|---|
 | 12/08（二） | 專案骨架、OM2M 行為實測腳本（已完成） |
-| 12/09（三） | VPS 架 IN-CSE + TLS + WireGuard；Mini PC 架 MN-CSE 並註冊 |
+| 12/09（三） | VPS 架 IN-CSE；Mini PC 架 MN-CSE 並註冊；兩台走 Tailscale（已完成，TLS 移到 12/19） |
 | 12/10（四） | 繳交 Proposal |
 | 12/12（六） | 在 WSL 的 OM2M 跑行為實測 T0–T6（12/08 已提前完成） |
 | 12/15（二） | 行為實測結論、決定最終比較的做法（12/08 已提前完成） |
 | 12/16（三） | Discovery 補回、告警規則 AE、感測器模擬 |
 | 12/17（四） | ACP 與各 AE 身分 |
-| 12/19（六） | 故障注入腳本、Android 告警 App AE |
+| 12/19（六） | 故障注入腳本、Android 告警 App AE、VPS 的 TLS 反向代理 |
 | 12/22（二） | 實驗執行器、試跑一輪 |
 | 12/23（三） | 跑完整實驗矩陣 |
 | 12/24（四） | Mac Demo 環境 |
