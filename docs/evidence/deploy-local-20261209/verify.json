@@ -1,0 +1,82 @@
+[
+ {
+  "check": "in-cse 拒絕 admin:admin",
+  "ok": true,
+  "detail": "http=403 rsc=4103"
+ },
+ {
+  "check": "in-cse 拒絕 guest:guest",
+  "ok": true,
+  "detail": "http=403 rsc=4103"
+ },
+ {
+  "check": "in-cse 新管理者帳密可用",
+  "ok": true,
+  "detail": "http=200 rsc=2000"
+ },
+ {
+  "check": "mn-cse 拒絕 admin:admin",
+  "ok": true,
+  "detail": "http=403 rsc=4103"
+ },
+ {
+  "check": "mn-cse 拒絕 guest:guest",
+  "ok": true,
+  "detail": "http=403 rsc=4103"
+ },
+ {
+  "check": "mn-cse 新管理者帳密可用",
+  "ok": true,
+  "detail": "http=200 rsc=2000"
+ },
+ {
+  "check": "MN-CSE 已註冊到 IN-CSE",
+  "ok": true,
+  "detail": "rsc=2000"
+ },
+ {
+  "check": "IN 建立 ACP（/mn-cse, acop 16）",
+  "ok": true,
+  "detail": "rsc=2001"
+ },
+ {
+  "check": "IN 建立 AE-AlarmApp-155854",
+  "ok": true,
+  "detail": "rsc=2001"
+ },
+ {
+  "check": "IN 建立 AE-NoACP-155854",
+  "ok": true,
+  "detail": "rsc=2001"
+ },
+ {
+  "check": "MN 建立 ALARM container",
+  "ok": true,
+  "detail": "rsc=2001"
+ },
+ {
+  "check": "對照組：沒掛 ACP 時通知被 IN 擋下",
+  "ok": true,
+  "detail": "訂閱 rsc=2001，接收器收到 0 則"
+ },
+ {
+  "check": "掛 ACP 後訂閱建立成功（驗證請求送到）",
+  "ok": true,
+  "detail": "http=201 rsc=2001"
+ },
+ {
+  "check": "告警通知送達 IN 上的 AE",
+  "ok": true,
+  "detail": "1 則"
+ },
+ {
+  "check": "通知不帶管理者帳密",
+  "ok": true,
+  "detail": "X-M2M-Origin=['/mn-cse']"
+ },
+ {
+  "check": "紀錄：nu 寫資源路徑",
+  "ok": true,
+  "detail": "沒掛 ACP 也建立 rsc=2001；X-M2M-Origin=['<管理者帳密>']"
+ }
+]

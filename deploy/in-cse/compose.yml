@@ -1,0 +1,18 @@
+# VPS 上的 IN-CSE。設定放同目錄的 .env（範本 .env.example，不進 git）。
+services:
+  in-cse:
+    build: ../om2m
+    image: om2m-project:1.4.1
+    environment:
+      OM2M_ROLE: in
+      OM2M_ADMIN: ${OM2M_CSE_ADMIN:?}
+      OM2M_GUEST: ${OM2M_GUEST:?}
+      CSE_BASE_ADDRESS: ${CSE_BASE_ADDRESS:?}
+    # 只綁在指定介面（WireGuard 位址或 127.0.0.1 給反向代理），不直接對公網
+    ports: ["${CSE_BIND:-127.0.0.1}:8080:8080"]
+    volumes: [indb:/om2m/database]
+    tty: true
+    stdin_open: true
+    restart: unless-stopped
+volumes:
+  indb:
