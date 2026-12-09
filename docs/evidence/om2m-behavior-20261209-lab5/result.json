@@ -1,0 +1,3940 @@
+{
+  "meta": {
+    "time": "2026-12-09T09:42:43",
+    "cse_url": "http://127.0.0.1:18080",
+    "cse_id": "in-cse",
+    "cse_name": "in-name",
+    "limit": 3,
+    "settle": 3.0,
+    "wait": 10.0,
+    "mock": false,
+    "receiver": "http://127.0.0.1:9090",
+    "ae": "BehavTest-20261209094243"
+  },
+  "results": {
+    "T0": {
+      "reachable": true,
+      "rsc": 2000,
+      "http": 200,
+      "error": null,
+      "csi": "in-cse",
+      "ri": "/in-cse",
+      "cst": 1,
+      "srt": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        14,
+        15,
+        16,
+        17,
+        23,
+        28
+      ],
+      "poa": [
+        "http://127.0.0.1:8080/"
+      ],
+      "server_header_hint": "見 result.json 的 request_log"
+    },
+    "T1": {
+      "create_sub": {
+        "http": 201,
+        "rsc": 2001,
+        "elapsed_ms": 77.2,
+        "error": null,
+        "body": {
+          "m2m:sub": {
+            "rn": "sub-t1",
+            "ty": 23,
+            "ri": "/in-cse/sub-445986063",
+            "pi": "/in-cse/cnt-469609796",
+            "ct": "20261209T094243",
+            "lt": "20261209T094243",
+            "acpi": [
+              "/in-cse/acp-872791904"
+            ],
+            "nu": [
+              "http://127.0.0.1:9090/t1"
+            ],
+            "nct": 1
+          }
+        }
+      },
+      "verification_request_seen": true,
+      "sent": 5,
+      "delivered": 5,
+      "latency_ms": {
+        "p50": 10.4,
+        "max": 15.338659286499023,
+        "samples": [
+          15.3,
+          10.9,
+          9.1,
+          8.7,
+          10.4
+        ]
+      },
+      "sample_notification": {
+        "m2m:sgn": {
+          "m2m:nev": {
+            "m2m:rep": {
+              "m2m:cin": {
+                "rn": "cin_564226401",
+                "ty": 4,
+                "ri": "/in-cse/cin-564226401",
+                "pi": "/in-cse/cnt-469609796",
+                "ct": "20261209T094243",
+                "lt": "20261209T094243",
+                "st": 0,
+                "cnf": "application/json",
+                "cs": 55,
+                "con": "{\"seq\": 0, \"t\": 1796780563.6230748, \"note\": \"baseline\"}"
+              }
+            },
+            "m2m:rss": 1
+          },
+          "m2m:sud": false,
+          "m2m:sur": "/in-cse/sub-445986063"
+        }
+      }
+    },
+    "T2-reset": {
+      "mode": "reset",
+      "create_sub": {
+        "http": 201,
+        "rsc": 2001,
+        "elapsed_ms": 7.5,
+        "error": null,
+        "body": {
+          "m2m:sub": {
+            "rn": "sub-t2-reset",
+            "ty": 23,
+            "ri": "/in-cse/sub-393430255",
+            "pi": "/in-cse/cnt-610529607",
+            "ct": "20261209T094244",
+            "lt": "20261209T094244",
+            "acpi": [
+              "/in-cse/acp-872791904"
+            ],
+            "nu": [
+              "http://127.0.0.1:9090/t2-reset"
+            ],
+            "nct": 1
+          }
+        }
+      },
+      "alarms_sent_while_failing": 7,
+      "deleted_after_n_failures": null,
+      "configured_limit": 3,
+      "attempts_reaching_receiver_while_failing": 0,
+      "connections_reset_while_failing": 7,
+      "retries_observed": 0,
+      "steps": [
+        {
+          "alarm": 1,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 2,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 3,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 4,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 5,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 6,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 7,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        }
+      ],
+      "after_recover": {
+        "new_alarm_delivered": true,
+        "missed_alarms_resent": 0
+      }
+    },
+    "T2-down": {
+      "mode": "down",
+      "create_sub": {
+        "http": 201,
+        "rsc": 2001,
+        "elapsed_ms": 6.2,
+        "error": null,
+        "body": {
+          "m2m:sub": {
+            "rn": "sub-t2-down",
+            "ty": 23,
+            "ri": "/in-cse/sub-953164173",
+            "pi": "/in-cse/cnt-836103715",
+            "ct": "20261209T094314",
+            "lt": "20261209T094314",
+            "acpi": [
+              "/in-cse/acp-872791904"
+            ],
+            "nu": [
+              "http://127.0.0.1:9090/t2-down"
+            ],
+            "nct": 1
+          }
+        }
+      },
+      "alarms_sent_while_failing": 7,
+      "deleted_after_n_failures": null,
+      "configured_limit": 3,
+      "attempts_reaching_receiver_while_failing": 0,
+      "connections_reset_while_failing": null,
+      "retries_observed": null,
+      "steps": [
+        {
+          "alarm": 1,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 2,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 3,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 4,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 5,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 6,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 7,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        }
+      ],
+      "after_recover": {
+        "new_alarm_delivered": true,
+        "missed_alarms_resent": 5
+      }
+    },
+    "T2-http204": {
+      "mode": "http204",
+      "create_sub": {
+        "http": 201,
+        "rsc": 2001,
+        "elapsed_ms": 6.2,
+        "error": null,
+        "body": {
+          "m2m:sub": {
+            "rn": "sub-t2-http204",
+            "ty": 23,
+            "ri": "/in-cse/sub-186433591",
+            "pi": "/in-cse/cnt-929913933",
+            "ct": "20261209T094344",
+            "lt": "20261209T094344",
+            "acpi": [
+              "/in-cse/acp-872791904"
+            ],
+            "nu": [
+              "http://127.0.0.1:9090/t2-http204"
+            ],
+            "nct": 1
+          }
+        }
+      },
+      "alarms_sent_while_failing": 7,
+      "deleted_after_n_failures": null,
+      "configured_limit": 3,
+      "attempts_reaching_receiver_while_failing": 7,
+      "connections_reset_while_failing": null,
+      "retries_observed": 0,
+      "steps": [
+        {
+          "alarm": 1,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 2,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 3,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 4,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 5,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 6,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 7,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        }
+      ],
+      "after_recover": {
+        "new_alarm_delivered": true,
+        "missed_alarms_resent": 0
+      }
+    },
+    "T2-http500": {
+      "mode": "http500",
+      "create_sub": {
+        "http": 201,
+        "rsc": 2001,
+        "elapsed_ms": 4.9,
+        "error": null,
+        "body": {
+          "m2m:sub": {
+            "rn": "sub-t2-http500",
+            "ty": 23,
+            "ri": "/in-cse/sub-569736700",
+            "pi": "/in-cse/cnt-965617307",
+            "ct": "20261209T094413",
+            "lt": "20261209T094413",
+            "acpi": [
+              "/in-cse/acp-872791904"
+            ],
+            "nu": [
+              "http://127.0.0.1:9090/t2-http500"
+            ],
+            "nct": 1
+          }
+        }
+      },
+      "alarms_sent_while_failing": 7,
+      "deleted_after_n_failures": null,
+      "configured_limit": 3,
+      "attempts_reaching_receiver_while_failing": 7,
+      "connections_reset_while_failing": null,
+      "retries_observed": 0,
+      "steps": [
+        {
+          "alarm": 1,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 2,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 3,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 4,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 5,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 6,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        },
+        {
+          "alarm": 7,
+          "sub_exists": true,
+          "nbOfFailedNotifications_visible": null
+        }
+      ],
+      "after_recover": {
+        "new_alarm_delivered": true,
+        "missed_alarms_resent": 0
+      }
+    },
+    "T3": {
+      "create_sub": {
+        "http": 201,
+        "rsc": 2001,
+        "elapsed_ms": 4.9,
+        "error": null,
+        "body": {
+          "m2m:sub": {
+            "rn": "sub-t3",
+            "ty": 23,
+            "ri": "/in-cse/sub-475359851",
+            "pi": "/in-cse/cnt-458648125",
+            "ct": "20261209T094443",
+            "lt": "20261209T094443",
+            "acpi": [
+              "/in-cse/acp-872791904"
+            ],
+            "nu": [
+              "http://127.0.0.1:9090/t3"
+            ],
+            "nct": 1
+          }
+        }
+      },
+      "alarms_during_outage": 2,
+      "sub_alive_after": true,
+      "spontaneous_notifications_after_recover": 0,
+      "missed_alarms_resent": 0,
+      "new_alarm_delivered": true,
+      "loss_rate": 1.0
+    },
+    "T4-pn1": {
+      "pn": 1,
+      "meaning": "sendLatest",
+      "create_sub": {
+        "http": 201,
+        "rsc": 2001,
+        "elapsed_ms": 4.6,
+        "error": null,
+        "body": {
+          "m2m:sub": {
+            "rn": "sub-t4-pn1",
+            "ty": 23,
+            "ri": "/in-cse/sub-814662954",
+            "pi": "/in-cse/cnt-69421338",
+            "ct": "20261209T094505",
+            "lt": "20261209T094505",
+            "acpi": [
+              "/in-cse/acp-872791904"
+            ],
+            "nu": [
+              "http://127.0.0.1:9090/t4-pn1"
+            ],
+            "nct": 1
+          }
+        }
+      },
+      "pn_echoed": null,
+      "alarms_during_outage": 2,
+      "spec_expected_resend": 1,
+      "spontaneous_resend": 0,
+      "resend_total": 0,
+      "pn_effective": false
+    },
+    "T4-pn2": {
+      "pn": 2,
+      "meaning": "sendAllPending",
+      "create_sub": {
+        "http": 201,
+        "rsc": 2001,
+        "elapsed_ms": 6.9,
+        "error": null,
+        "body": {
+          "m2m:sub": {
+            "rn": "sub-t4-pn2",
+            "ty": 23,
+            "ri": "/in-cse/sub-229516780",
+            "pi": "/in-cse/cnt-569221486",
+            "ct": "20261209T094524",
+            "lt": "20261209T094524",
+            "acpi": [
+              "/in-cse/acp-872791904"
+            ],
+            "nu": [
+              "http://127.0.0.1:9090/t4-pn2"
+            ],
+            "nct": 1
+          }
+        }
+      },
+      "pn_echoed": null,
+      "alarms_during_outage": 2,
+      "spec_expected_resend": 2,
+      "spontaneous_resend": 0,
+      "resend_total": 0,
+      "pn_effective": false
+    },
+    "T5": {
+      "create_pch": {
+        "http": 201,
+        "rsc": 2001,
+        "elapsed_ms": 5.6,
+        "error": null,
+        "body": {
+          "m2m:pch": {
+            "rn": "pch",
+            "ty": 15,
+            "ri": "/in-cse/pch-370233767",
+            "pi": "/in-cse/CAE593646988",
+            "ct": "20261209T094546",
+            "lt": "20261209T094546",
+            "m2m:pcu": "/in-cse/pcu-370233767"
+          }
+        }
+      },
+      "retrieve_pch": {
+        "http": 200,
+        "rsc": 2000,
+        "elapsed_ms": 1.9,
+        "error": null,
+        "body": {
+          "m2m:pch": {
+            "rn": "pch",
+            "ty": 15,
+            "ri": "/in-cse/pch-370233767",
+            "pi": "/in-cse/CAE593646988",
+            "ct": "20261209T094546",
+            "lt": "20261209T094546",
+            "m2m:pcu": "/in-cse/pcu-370233767"
+          }
+        }
+      },
+      "retrieve_pcu_empty": {
+        "http": 404,
+        "rsc": 4004,
+        "elapsed_ms": 1.5,
+        "error": null,
+        "body": "Resource not found"
+      },
+      "create_sub_nu_ae": {
+        "http": 500,
+        "rsc": 5204,
+        "elapsed_ms": 3.3,
+        "error": null,
+        "body": "Error during the verification request"
+      },
+      "long_polling_supported": false
+    },
+    "T6": {
+      "marker_ct": "20261209T094546",
+      "new_after_marker": 3,
+      "discover_all": {
+        "rsc": 2000,
+        "count": 4,
+        "elapsed_ms": 12.7
+      },
+      "discover_cra": {
+        "rsc": 2000,
+        "count": 4,
+        "elapsed_ms": 2.0
+      },
+      "discover_lim2": {
+        "rsc": 2000,
+        "count": 2
+      },
+      "cra_honored": false,
+      "lim_honored": true,
+      "sample_retrieve": {
+        "ri": "/in-cse/cin-83719895",
+        "rn": "cin_83719895",
+        "ct": "20261209T094547",
+        "con": "{\"seq\": 2, \"t\": 1796780747.5052254, \"note\": \"discovery-new\"}"
+      },
+      "bytes_discover_all": 281
+    }
+  },
+  "request_log": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 4.6,
+      "error": null,
+      "body": {
+        "m2m:cb": {
+          "rn": "in-name",
+          "ty": 5,
+          "ri": "/in-cse",
+          "ct": "20261113T172753",
+          "lt": "20261113T172753",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "cst": 1,
+          "csi": "in-cse",
+          "srt": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            9,
+            14,
+            15,
+            16,
+            17,
+            23,
+            28
+          ],
+          "poa": [
+            "http://127.0.0.1:8080/"
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 20.6,
+      "error": null,
+      "body": {
+        "m2m:ae": {
+          "rn": "BehavTest-20261209094243",
+          "ty": 2,
+          "ri": "/in-cse/CAE593646988",
+          "pi": "/in-cse",
+          "ct": "20261209T094243",
+          "lt": "20261209T094243",
+          "lbl": [
+            "onem2m-alarm-reliability",
+            "behavior-test"
+          ],
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "et": "20271209T094243",
+          "api": "Nbehavior-test",
+          "aei": "CAE593646988",
+          "rr": false
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 8.3,
+      "error": null,
+      "body": {
+        "m2m:cnt": {
+          "rn": "ALARM-T1",
+          "ty": 3,
+          "ri": "/in-cse/cnt-469609796",
+          "pi": "/in-cse/CAE593646988",
+          "ct": "20261209T094243",
+          "lt": "20261209T094243",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "et": "20271209T094243",
+          "st": 0,
+          "mni": 1000,
+          "mbs": 10000,
+          "mia": 0,
+          "cni": 0,
+          "cbs": 0,
+          "ol": "/in-cse/in-name/BehavTest-20261209094243/ALARM-T1/ol",
+          "la": "/in-cse/in-name/BehavTest-20261209094243/ALARM-T1/la"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T1",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 77.2,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t1",
+          "ty": 23,
+          "ri": "/in-cse/sub-445986063",
+          "pi": "/in-cse/cnt-469609796",
+          "ct": "20261209T094243",
+          "lt": "20261209T094243",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t1"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T1",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 11.0,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_564226401",
+          "ty": 4,
+          "ri": "/in-cse/cin-564226401",
+          "pi": "/in-cse/cnt-469609796",
+          "ct": "20261209T094243",
+          "lt": "20261209T094243",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 55,
+          "con": "{\"seq\": 0, \"t\": 1796780563.6230748, \"note\": \"baseline\"}"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T1",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 8.5,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_343040088",
+          "ty": 4,
+          "ri": "/in-cse/cin-343040088",
+          "pi": "/in-cse/cnt-469609796",
+          "ct": "20261209T094243",
+          "lt": "20261209T094243",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 55,
+          "con": "{\"seq\": 1, \"t\": 1796780563.7343638, \"note\": \"baseline\"}"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T1",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 8.0,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_791218763",
+          "ty": 4,
+          "ri": "/in-cse/cin-791218763",
+          "pi": "/in-cse/cnt-469609796",
+          "ct": "20261209T094243",
+          "lt": "20261209T094243",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 55,
+          "con": "{\"seq\": 2, \"t\": 1796780563.8431246, \"note\": \"baseline\"}"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T1",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 7.4,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_114118396",
+          "ty": 4,
+          "ri": "/in-cse/cin-114118396",
+          "pi": "/in-cse/cnt-469609796",
+          "ct": "20261209T094243",
+          "lt": "20261209T094243",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 55,
+          "con": "{\"seq\": 3, \"t\": 1796780563.9514601, \"note\": \"baseline\"}"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T1",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 8.7,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_439472479",
+          "ty": 4,
+          "ri": "/in-cse/cin-439472479",
+          "pi": "/in-cse/cnt-469609796",
+          "ct": "20261209T094244",
+          "lt": "20261209T094244",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 55,
+          "con": "{\"seq\": 4, \"t\": 1796780564.0591733, \"note\": \"baseline\"}"
+        }
+      }
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T1",
+      "http": 200,
+      "rsc": 2002,
+      "elapsed_ms": 65.8,
+      "error": null,
+      "body": null
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 7.5,
+      "error": null,
+      "body": {
+        "m2m:cnt": {
+          "rn": "ALARM-T2-reset",
+          "ty": 3,
+          "ri": "/in-cse/cnt-610529607",
+          "pi": "/in-cse/CAE593646988",
+          "ct": "20261209T094244",
+          "lt": "20261209T094244",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "et": "20271209T094244",
+          "st": 0,
+          "mni": 1000,
+          "mbs": 10000,
+          "mia": 0,
+          "cni": 0,
+          "cbs": 0,
+          "ol": "/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset/ol",
+          "la": "/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset/la"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 7.5,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-reset",
+          "ty": 23,
+          "ri": "/in-cse/sub-393430255",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094244",
+          "lt": "20261209T094244",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-reset"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 5.9,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_411945459",
+          "ty": 4,
+          "ri": "/in-cse/cin-411945459",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094244",
+          "lt": "20261209T094244",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 60,
+          "con": "{\"seq\": 1, \"t\": 1796780564.2493029, \"note\": \"failure-reset\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset/sub-t2-reset",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 6.9,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-reset",
+          "ty": 23,
+          "ri": "/in-cse/sub-393430255",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094244",
+          "lt": "20261209T094244",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-reset"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset/sub-t2-reset",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 3.6,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-reset",
+          "ty": 23,
+          "ri": "/in-cse/sub-393430255",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094244",
+          "lt": "20261209T094244",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-reset"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 6.9,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_571238241",
+          "ty": 4,
+          "ri": "/in-cse/cin-571238241",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094247",
+          "lt": "20261209T094247",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 60,
+          "con": "{\"seq\": 2, \"t\": 1796780567.2678704, \"note\": \"failure-reset\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset/sub-t2-reset",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 10.0,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-reset",
+          "ty": 23,
+          "ri": "/in-cse/sub-393430255",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094244",
+          "lt": "20261209T094244",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-reset"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset/sub-t2-reset",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 4.3,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-reset",
+          "ty": 23,
+          "ri": "/in-cse/sub-393430255",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094244",
+          "lt": "20261209T094244",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-reset"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 5.6,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_739739226",
+          "ty": 4,
+          "ri": "/in-cse/cin-739739226",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094250",
+          "lt": "20261209T094250",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 60,
+          "con": "{\"seq\": 3, \"t\": 1796780570.2905958, \"note\": \"failure-reset\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset/sub-t2-reset",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 8.0,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-reset",
+          "ty": 23,
+          "ri": "/in-cse/sub-393430255",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094244",
+          "lt": "20261209T094244",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-reset"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset/sub-t2-reset",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 3.0,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-reset",
+          "ty": 23,
+          "ri": "/in-cse/sub-393430255",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094244",
+          "lt": "20261209T094244",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-reset"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 5.2,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_862270966",
+          "ty": 4,
+          "ri": "/in-cse/cin-862270966",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094253",
+          "lt": "20261209T094253",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 60,
+          "con": "{\"seq\": 4, \"t\": 1796780573.3103304, \"note\": \"failure-reset\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset/sub-t2-reset",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 6.2,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-reset",
+          "ty": 23,
+          "ri": "/in-cse/sub-393430255",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094244",
+          "lt": "20261209T094244",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-reset"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset/sub-t2-reset",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 3.7,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-reset",
+          "ty": 23,
+          "ri": "/in-cse/sub-393430255",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094244",
+          "lt": "20261209T094244",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-reset"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.8,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_281828339",
+          "ty": 4,
+          "ri": "/in-cse/cin-281828339",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094256",
+          "lt": "20261209T094256",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 60,
+          "con": "{\"seq\": 5, \"t\": 1796780576.3270864, \"note\": \"failure-reset\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset/sub-t2-reset",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.6,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-reset",
+          "ty": 23,
+          "ri": "/in-cse/sub-393430255",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094244",
+          "lt": "20261209T094244",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-reset"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset/sub-t2-reset",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.2,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-reset",
+          "ty": 23,
+          "ri": "/in-cse/sub-393430255",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094244",
+          "lt": "20261209T094244",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-reset"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 5.0,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_456668388",
+          "ty": 4,
+          "ri": "/in-cse/cin-456668388",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094259",
+          "lt": "20261209T094259",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 59,
+          "con": "{\"seq\": 6, \"t\": 1796780579.338973, \"note\": \"failure-reset\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset/sub-t2-reset",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 6.6,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-reset",
+          "ty": 23,
+          "ri": "/in-cse/sub-393430255",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094244",
+          "lt": "20261209T094244",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-reset"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset/sub-t2-reset",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.0,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-reset",
+          "ty": 23,
+          "ri": "/in-cse/sub-393430255",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094244",
+          "lt": "20261209T094244",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-reset"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 5.0,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_652851031",
+          "ty": 4,
+          "ri": "/in-cse/cin-652851031",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094302",
+          "lt": "20261209T094302",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 59,
+          "con": "{\"seq\": 7, \"t\": 1796780582.355196, \"note\": \"failure-reset\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset/sub-t2-reset",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 6.8,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-reset",
+          "ty": 23,
+          "ri": "/in-cse/sub-393430255",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094244",
+          "lt": "20261209T094244",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-reset"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset/sub-t2-reset",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.7,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-reset",
+          "ty": 23,
+          "ri": "/in-cse/sub-393430255",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094244",
+          "lt": "20261209T094244",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-reset"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 7.3,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_657675075",
+          "ty": 4,
+          "ri": "/in-cse/cin-657675075",
+          "pi": "/in-cse/cnt-610529607",
+          "ct": "20261209T094311",
+          "lt": "20261209T094311",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 68,
+          "con": "{\"seq\": 999, \"t\": 1796780591.0207117, \"note\": \"after-recover-reset\"}"
+        }
+      }
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-reset",
+      "http": 200,
+      "rsc": 2002,
+      "elapsed_ms": 13.3,
+      "error": null,
+      "body": null
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 5.5,
+      "error": null,
+      "body": {
+        "m2m:cnt": {
+          "rn": "ALARM-T2-down",
+          "ty": 3,
+          "ri": "/in-cse/cnt-836103715",
+          "pi": "/in-cse/CAE593646988",
+          "ct": "20261209T094314",
+          "lt": "20261209T094314",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "et": "20271209T094314",
+          "st": 0,
+          "mni": 1000,
+          "mbs": 10000,
+          "mia": 0,
+          "cni": 0,
+          "cbs": 0,
+          "ol": "/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down/ol",
+          "la": "/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down/la"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 6.2,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-down",
+          "ty": 23,
+          "ri": "/in-cse/sub-953164173",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094314",
+          "lt": "20261209T094314",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-down"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 7.1,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_425038171",
+          "ty": 4,
+          "ri": "/in-cse/cin-425038171",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094314",
+          "lt": "20261209T094314",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 59,
+          "con": "{\"seq\": 1, \"t\": 1796780594.6540716, \"note\": \"failure-down\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down/sub-t2-down",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 7.9,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-down",
+          "ty": 23,
+          "ri": "/in-cse/sub-953164173",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094314",
+          "lt": "20261209T094314",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-down"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down/sub-t2-down",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.7,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-down",
+          "ty": 23,
+          "ri": "/in-cse/sub-953164173",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094314",
+          "lt": "20261209T094314",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-down"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.0,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_625168181",
+          "ty": 4,
+          "ri": "/in-cse/cin-625168181",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094317",
+          "lt": "20261209T094317",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 59,
+          "con": "{\"seq\": 2, \"t\": 1796780597.6749635, \"note\": \"failure-down\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down/sub-t2-down",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.8,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-down",
+          "ty": 23,
+          "ri": "/in-cse/sub-953164173",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094314",
+          "lt": "20261209T094314",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-down"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down/sub-t2-down",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.6,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-down",
+          "ty": 23,
+          "ri": "/in-cse/sub-953164173",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094314",
+          "lt": "20261209T094314",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-down"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.9,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_93309030",
+          "ty": 4,
+          "ri": "/in-cse/cin-93309030",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094320",
+          "lt": "20261209T094320",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 59,
+          "con": "{\"seq\": 3, \"t\": 1796780600.6873367, \"note\": \"failure-down\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down/sub-t2-down",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 3.0,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-down",
+          "ty": 23,
+          "ri": "/in-cse/sub-953164173",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094314",
+          "lt": "20261209T094314",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-down"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down/sub-t2-down",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.9,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-down",
+          "ty": 23,
+          "ri": "/in-cse/sub-953164173",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094314",
+          "lt": "20261209T094314",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-down"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.0,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_72549388",
+          "ty": 4,
+          "ri": "/in-cse/cin-72549388",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094323",
+          "lt": "20261209T094323",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 59,
+          "con": "{\"seq\": 4, \"t\": 1796780603.7005677, \"note\": \"failure-down\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down/sub-t2-down",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 11.4,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-down",
+          "ty": 23,
+          "ri": "/in-cse/sub-953164173",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094314",
+          "lt": "20261209T094314",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-down"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down/sub-t2-down",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 6.2,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-down",
+          "ty": 23,
+          "ri": "/in-cse/sub-953164173",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094314",
+          "lt": "20261209T094314",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-down"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 9.5,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_122202439",
+          "ty": 4,
+          "ri": "/in-cse/cin-122202439",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094326",
+          "lt": "20261209T094326",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 59,
+          "con": "{\"seq\": 5, \"t\": 1796780606.7250562, \"note\": \"failure-down\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down/sub-t2-down",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 3.6,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-down",
+          "ty": 23,
+          "ri": "/in-cse/sub-953164173",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094314",
+          "lt": "20261209T094314",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-down"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down/sub-t2-down",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 1.8,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-down",
+          "ty": 23,
+          "ri": "/in-cse/sub-953164173",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094314",
+          "lt": "20261209T094314",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-down"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.4,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_39471793",
+          "ty": 4,
+          "ri": "/in-cse/cin-39471793",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094329",
+          "lt": "20261209T094329",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 59,
+          "con": "{\"seq\": 6, \"t\": 1796780609.7421327, \"note\": \"failure-down\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down/sub-t2-down",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 3.4,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-down",
+          "ty": 23,
+          "ri": "/in-cse/sub-953164173",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094314",
+          "lt": "20261209T094314",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-down"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down/sub-t2-down",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.1,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-down",
+          "ty": 23,
+          "ri": "/in-cse/sub-953164173",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094314",
+          "lt": "20261209T094314",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-down"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 8.8,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_205193351",
+          "ty": 4,
+          "ri": "/in-cse/cin-205193351",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094332",
+          "lt": "20261209T094332",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 58,
+          "con": "{\"seq\": 7, \"t\": 1796780612.754629, \"note\": \"failure-down\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down/sub-t2-down",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 4.0,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-down",
+          "ty": 23,
+          "ri": "/in-cse/sub-953164173",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094314",
+          "lt": "20261209T094314",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-down"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down/sub-t2-down",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 4.1,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-down",
+          "ty": 23,
+          "ri": "/in-cse/sub-953164173",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094314",
+          "lt": "20261209T094314",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-down"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 14.7,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_667597516",
+          "ty": 4,
+          "ri": "/in-cse/cin-667597516",
+          "pi": "/in-cse/cnt-836103715",
+          "ct": "20261209T094341",
+          "lt": "20261209T094341",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 67,
+          "con": "{\"seq\": 999, \"t\": 1796780621.1255867, \"note\": \"after-recover-down\"}"
+        }
+      }
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-down",
+      "http": 200,
+      "rsc": 2002,
+      "elapsed_ms": 11.2,
+      "error": null,
+      "body": null
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 7.5,
+      "error": null,
+      "body": {
+        "m2m:cnt": {
+          "rn": "ALARM-T2-http204",
+          "ty": 3,
+          "ri": "/in-cse/cnt-929913933",
+          "pi": "/in-cse/CAE593646988",
+          "ct": "20261209T094344",
+          "lt": "20261209T094344",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "et": "20271209T094344",
+          "st": 0,
+          "mni": 1000,
+          "mbs": 10000,
+          "mia": 0,
+          "cni": 0,
+          "cbs": 0,
+          "ol": "/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204/ol",
+          "la": "/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204/la"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 6.2,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http204",
+          "ty": 23,
+          "ri": "/in-cse/sub-186433591",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094344",
+          "lt": "20261209T094344",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http204"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.4,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_497858155",
+          "ty": 4,
+          "ri": "/in-cse/cin-497858155",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094344",
+          "lt": "20261209T094344",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 62,
+          "con": "{\"seq\": 1, \"t\": 1796780624.1679373, \"note\": \"failure-http204\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204/sub-t2-http204",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.8,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http204",
+          "ty": 23,
+          "ri": "/in-cse/sub-186433591",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094344",
+          "lt": "20261209T094344",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http204"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204/sub-t2-http204",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 1.7,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http204",
+          "ty": 23,
+          "ri": "/in-cse/sub-186433591",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094344",
+          "lt": "20261209T094344",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http204"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 3.6,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_989877293",
+          "ty": 4,
+          "ri": "/in-cse/cin-989877293",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094347",
+          "lt": "20261209T094347",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 62,
+          "con": "{\"seq\": 2, \"t\": 1796780627.1781402, \"note\": \"failure-http204\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204/sub-t2-http204",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 4.7,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http204",
+          "ty": 23,
+          "ri": "/in-cse/sub-186433591",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094344",
+          "lt": "20261209T094344",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http204"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204/sub-t2-http204",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 3.1,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http204",
+          "ty": 23,
+          "ri": "/in-cse/sub-186433591",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094344",
+          "lt": "20261209T094344",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http204"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 5.3,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_630513381",
+          "ty": 4,
+          "ri": "/in-cse/cin-630513381",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094350",
+          "lt": "20261209T094350",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 62,
+          "con": "{\"seq\": 3, \"t\": 1796780630.1926746, \"note\": \"failure-http204\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204/sub-t2-http204",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.3,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http204",
+          "ty": 23,
+          "ri": "/in-cse/sub-186433591",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094344",
+          "lt": "20261209T094344",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http204"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204/sub-t2-http204",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.0,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http204",
+          "ty": 23,
+          "ri": "/in-cse/sub-186433591",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094344",
+          "lt": "20261209T094344",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http204"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.0,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_999743146",
+          "ty": 4,
+          "ri": "/in-cse/cin-999743146",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094355",
+          "lt": "20261209T094355",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 61,
+          "con": "{\"seq\": 4, \"t\": 1796780635.506345, \"note\": \"failure-http204\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204/sub-t2-http204",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 3.1,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http204",
+          "ty": 23,
+          "ri": "/in-cse/sub-186433591",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094344",
+          "lt": "20261209T094344",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http204"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204/sub-t2-http204",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 1.8,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http204",
+          "ty": 23,
+          "ri": "/in-cse/sub-186433591",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094344",
+          "lt": "20261209T094344",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http204"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.3,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_469411965",
+          "ty": 4,
+          "ri": "/in-cse/cin-469411965",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094358",
+          "lt": "20261209T094358",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 62,
+          "con": "{\"seq\": 5, \"t\": 1796780638.5156558, \"note\": \"failure-http204\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204/sub-t2-http204",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 3.4,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http204",
+          "ty": 23,
+          "ri": "/in-cse/sub-186433591",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094344",
+          "lt": "20261209T094344",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http204"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204/sub-t2-http204",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.0,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http204",
+          "ty": 23,
+          "ri": "/in-cse/sub-186433591",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094344",
+          "lt": "20261209T094344",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http204"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 5.5,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_85073295",
+          "ty": 4,
+          "ri": "/in-cse/cin-85073295",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094401",
+          "lt": "20261209T094401",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 62,
+          "con": "{\"seq\": 6, \"t\": 1796780641.5268517, \"note\": \"failure-http204\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204/sub-t2-http204",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 10.3,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http204",
+          "ty": 23,
+          "ri": "/in-cse/sub-186433591",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094344",
+          "lt": "20261209T094344",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http204"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204/sub-t2-http204",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 4.7,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http204",
+          "ty": 23,
+          "ri": "/in-cse/sub-186433591",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094344",
+          "lt": "20261209T094344",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http204"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.2,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_754940426",
+          "ty": 4,
+          "ri": "/in-cse/cin-754940426",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094404",
+          "lt": "20261209T094404",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 62,
+          "con": "{\"seq\": 7, \"t\": 1796780644.5493324, \"note\": \"failure-http204\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204/sub-t2-http204",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 10.8,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http204",
+          "ty": 23,
+          "ri": "/in-cse/sub-186433591",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094344",
+          "lt": "20261209T094344",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http204"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204/sub-t2-http204",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 4.1,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http204",
+          "ty": 23,
+          "ri": "/in-cse/sub-186433591",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094344",
+          "lt": "20261209T094344",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http204"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.3,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_432494599",
+          "ty": 4,
+          "ri": "/in-cse/cin-432494599",
+          "pi": "/in-cse/cnt-929913933",
+          "ct": "20261209T094410",
+          "lt": "20261209T094410",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 70,
+          "con": "{\"seq\": 999, \"t\": 1796780650.5721886, \"note\": \"after-recover-http204\"}"
+        }
+      }
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http204",
+      "http": 200,
+      "rsc": 2002,
+      "elapsed_ms": 23.9,
+      "error": null,
+      "body": null
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.1,
+      "error": null,
+      "body": {
+        "m2m:cnt": {
+          "rn": "ALARM-T2-http500",
+          "ty": 3,
+          "ri": "/in-cse/cnt-965617307",
+          "pi": "/in-cse/CAE593646988",
+          "ct": "20261209T094413",
+          "lt": "20261209T094413",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "et": "20271209T094413",
+          "st": 0,
+          "mni": 1000,
+          "mbs": 10000,
+          "mia": 0,
+          "cni": 0,
+          "cbs": 0,
+          "ol": "/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500/ol",
+          "la": "/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500/la"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.9,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http500",
+          "ty": 23,
+          "ri": "/in-cse/sub-569736700",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094413",
+          "lt": "20261209T094413",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http500"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.2,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_512403379",
+          "ty": 4,
+          "ri": "/in-cse/cin-512403379",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094413",
+          "lt": "20261209T094413",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 62,
+          "con": "{\"seq\": 1, \"t\": 1796780653.7127624, \"note\": \"failure-http500\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500/sub-t2-http500",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 7.1,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http500",
+          "ty": 23,
+          "ri": "/in-cse/sub-569736700",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094413",
+          "lt": "20261209T094413",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http500"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500/sub-t2-http500",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 3.7,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http500",
+          "ty": 23,
+          "ri": "/in-cse/sub-569736700",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094413",
+          "lt": "20261209T094413",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http500"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 5.0,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_297322975",
+          "ty": 4,
+          "ri": "/in-cse/cin-297322975",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094416",
+          "lt": "20261209T094416",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 62,
+          "con": "{\"seq\": 2, \"t\": 1796780656.7295518, \"note\": \"failure-http500\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500/sub-t2-http500",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 5.4,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http500",
+          "ty": 23,
+          "ri": "/in-cse/sub-569736700",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094413",
+          "lt": "20261209T094413",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http500"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500/sub-t2-http500",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 3.5,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http500",
+          "ty": 23,
+          "ri": "/in-cse/sub-569736700",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094413",
+          "lt": "20261209T094413",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http500"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.6,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_682779277",
+          "ty": 4,
+          "ri": "/in-cse/cin-682779277",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094419",
+          "lt": "20261209T094419",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 62,
+          "con": "{\"seq\": 3, \"t\": 1796780659.7469409, \"note\": \"failure-http500\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500/sub-t2-http500",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.5,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http500",
+          "ty": 23,
+          "ri": "/in-cse/sub-569736700",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094413",
+          "lt": "20261209T094413",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http500"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500/sub-t2-http500",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.0,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http500",
+          "ty": 23,
+          "ri": "/in-cse/sub-569736700",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094413",
+          "lt": "20261209T094413",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http500"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 3.7,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_433585851",
+          "ty": 4,
+          "ri": "/in-cse/cin-433585851",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094422",
+          "lt": "20261209T094422",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 62,
+          "con": "{\"seq\": 4, \"t\": 1796780662.7585104, \"note\": \"failure-http500\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500/sub-t2-http500",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.4,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http500",
+          "ty": 23,
+          "ri": "/in-cse/sub-569736700",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094413",
+          "lt": "20261209T094413",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http500"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500/sub-t2-http500",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.6,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http500",
+          "ty": 23,
+          "ri": "/in-cse/sub-569736700",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094413",
+          "lt": "20261209T094413",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http500"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.1,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_359274140",
+          "ty": 4,
+          "ri": "/in-cse/cin-359274140",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094428",
+          "lt": "20261209T094428",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 62,
+          "con": "{\"seq\": 5, \"t\": 1796780668.5005274, \"note\": \"failure-http500\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500/sub-t2-http500",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 10.5,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http500",
+          "ty": 23,
+          "ri": "/in-cse/sub-569736700",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094413",
+          "lt": "20261209T094413",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http500"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500/sub-t2-http500",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 4.4,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http500",
+          "ty": 23,
+          "ri": "/in-cse/sub-569736700",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094413",
+          "lt": "20261209T094413",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http500"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.4,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_783404504",
+          "ty": 4,
+          "ri": "/in-cse/cin-783404504",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094431",
+          "lt": "20261209T094431",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 62,
+          "con": "{\"seq\": 6, \"t\": 1796780671.5225334, \"note\": \"failure-http500\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500/sub-t2-http500",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 9.5,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http500",
+          "ty": 23,
+          "ri": "/in-cse/sub-569736700",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094413",
+          "lt": "20261209T094413",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http500"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500/sub-t2-http500",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 3.4,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http500",
+          "ty": 23,
+          "ri": "/in-cse/sub-569736700",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094413",
+          "lt": "20261209T094413",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http500"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 5.9,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_242201347",
+          "ty": 4,
+          "ri": "/in-cse/cin-242201347",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094434",
+          "lt": "20261209T094434",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 62,
+          "con": "{\"seq\": 7, \"t\": 1796780674.5410318, \"note\": \"failure-http500\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500/sub-t2-http500",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.5,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http500",
+          "ty": 23,
+          "ri": "/in-cse/sub-569736700",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094413",
+          "lt": "20261209T094413",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http500"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500/sub-t2-http500",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.3,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t2-http500",
+          "ty": 23,
+          "ri": "/in-cse/sub-569736700",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094413",
+          "lt": "20261209T094413",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t2-http500"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 7.1,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_431933208",
+          "ty": 4,
+          "ri": "/in-cse/cin-431933208",
+          "pi": "/in-cse/cnt-965617307",
+          "ct": "20261209T094440",
+          "lt": "20261209T094440",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 69,
+          "con": "{\"seq\": 999, \"t\": 1796780680.554029, \"note\": \"after-recover-http500\"}"
+        }
+      }
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T2-http500",
+      "http": 200,
+      "rsc": 2002,
+      "elapsed_ms": 12.4,
+      "error": null,
+      "body": null
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 5.0,
+      "error": null,
+      "body": {
+        "m2m:cnt": {
+          "rn": "ALARM-T3",
+          "ty": 3,
+          "ri": "/in-cse/cnt-458648125",
+          "pi": "/in-cse/CAE593646988",
+          "ct": "20261209T094443",
+          "lt": "20261209T094443",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "et": "20271209T094443",
+          "st": 0,
+          "mni": 1000,
+          "mbs": 10000,
+          "mia": 0,
+          "cni": 0,
+          "cbs": 0,
+          "ol": "/in-cse/in-name/BehavTest-20261209094243/ALARM-T3/ol",
+          "la": "/in-cse/in-name/BehavTest-20261209094243/ALARM-T3/la"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T3",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.9,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t3",
+          "ty": 23,
+          "ri": "/in-cse/sub-475359851",
+          "pi": "/in-cse/cnt-458648125",
+          "ct": "20261209T094443",
+          "lt": "20261209T094443",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t3"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T3",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 3.6,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_596065794",
+          "ty": 4,
+          "ri": "/in-cse/cin-596065794",
+          "pi": "/in-cse/cnt-458648125",
+          "ct": "20261209T094443",
+          "lt": "20261209T094443",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 59,
+          "con": "{\"seq\": 0, \"t\": 1796780683.6869552, \"note\": \"short-outage\"}"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T3",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 9.2,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_242892704",
+          "ty": 4,
+          "ri": "/in-cse/cin-242892704",
+          "pi": "/in-cse/cnt-458648125",
+          "ct": "20261209T094446",
+          "lt": "20261209T094446",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 59,
+          "con": "{\"seq\": 1, \"t\": 1796780686.6933594, \"note\": \"short-outage\"}"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T3",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 6.6,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_953632628",
+          "ty": 4,
+          "ri": "/in-cse/cin-953632628",
+          "pi": "/in-cse/cnt-458648125",
+          "ct": "20261209T094459",
+          "lt": "20261209T094459",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 67,
+          "con": "{\"seq\": 100, \"t\": 1796780699.7155807, \"note\": \"after-short-outage\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T3/sub-t3",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 10.6,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t3",
+          "ty": 23,
+          "ri": "/in-cse/sub-475359851",
+          "pi": "/in-cse/cnt-458648125",
+          "ct": "20261209T094443",
+          "lt": "20261209T094443",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t3"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T3",
+      "http": 200,
+      "rsc": 2002,
+      "elapsed_ms": 10.3,
+      "error": null,
+      "body": null
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 8.2,
+      "error": null,
+      "body": {
+        "m2m:cnt": {
+          "rn": "ALARM-T4-pn1",
+          "ty": 3,
+          "ri": "/in-cse/cnt-69421338",
+          "pi": "/in-cse/CAE593646988",
+          "ct": "20261209T094505",
+          "lt": "20261209T094505",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "et": "20271209T094505",
+          "st": 0,
+          "mni": 1000,
+          "mbs": 10000,
+          "mia": 0,
+          "cni": 0,
+          "cbs": 0,
+          "ol": "/in-cse/in-name/BehavTest-20261209094243/ALARM-T4-pn1/ol",
+          "la": "/in-cse/in-name/BehavTest-20261209094243/ALARM-T4-pn1/la"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T4-pn1",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.6,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t4-pn1",
+          "ty": 23,
+          "ri": "/in-cse/sub-814662954",
+          "pi": "/in-cse/cnt-69421338",
+          "ct": "20261209T094505",
+          "lt": "20261209T094505",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t4-pn1"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T4-pn1/sub-t4-pn1",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 1.5,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t4-pn1",
+          "ty": 23,
+          "ri": "/in-cse/sub-814662954",
+          "pi": "/in-cse/cnt-69421338",
+          "ct": "20261209T094505",
+          "lt": "20261209T094505",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t4-pn1"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T4-pn1",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 2.9,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_688769437",
+          "ty": 4,
+          "ri": "/in-cse/cin-688769437",
+          "pi": "/in-cse/cnt-69421338",
+          "ct": "20261209T094505",
+          "lt": "20261209T094505",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 50,
+          "con": "{\"seq\": 0, \"t\": 1796780705.4416707, \"note\": \"pn1\"}"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T4-pn1",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.9,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_294655313",
+          "ty": 4,
+          "ri": "/in-cse/cin-294655313",
+          "pi": "/in-cse/cnt-69421338",
+          "ct": "20261209T094508",
+          "lt": "20261209T094508",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 50,
+          "con": "{\"seq\": 1, \"t\": 1796780708.4472213, \"note\": \"pn1\"}"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T4-pn1",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 12.4,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_342192913",
+          "ty": 4,
+          "ri": "/in-cse/cin-342192913",
+          "pi": "/in-cse/cnt-69421338",
+          "ct": "20261209T094521",
+          "lt": "20261209T094521",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 58,
+          "con": "{\"seq\": 100, \"t\": 1796780721.4602067, \"note\": \"pn1-after\"}"
+        }
+      }
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T4-pn1",
+      "http": 200,
+      "rsc": 2002,
+      "elapsed_ms": 14.2,
+      "error": null,
+      "body": null
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 5.2,
+      "error": null,
+      "body": {
+        "m2m:cnt": {
+          "rn": "ALARM-T4-pn2",
+          "ty": 3,
+          "ri": "/in-cse/cnt-569221486",
+          "pi": "/in-cse/CAE593646988",
+          "ct": "20261209T094524",
+          "lt": "20261209T094524",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "et": "20271209T094524",
+          "st": 0,
+          "mni": 1000,
+          "mbs": 10000,
+          "mia": 0,
+          "cni": 0,
+          "cbs": 0,
+          "ol": "/in-cse/in-name/BehavTest-20261209094243/ALARM-T4-pn2/ol",
+          "la": "/in-cse/in-name/BehavTest-20261209094243/ALARM-T4-pn2/la"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T4-pn2",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 6.9,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t4-pn2",
+          "ty": 23,
+          "ri": "/in-cse/sub-229516780",
+          "pi": "/in-cse/cnt-569221486",
+          "ct": "20261209T094524",
+          "lt": "20261209T094524",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t4-pn2"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T4-pn2/sub-t4-pn2",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 1.9,
+      "error": null,
+      "body": {
+        "m2m:sub": {
+          "rn": "sub-t4-pn2",
+          "ty": 23,
+          "ri": "/in-cse/sub-229516780",
+          "pi": "/in-cse/cnt-569221486",
+          "ct": "20261209T094524",
+          "lt": "20261209T094524",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "nu": [
+            "http://127.0.0.1:9090/t4-pn2"
+          ],
+          "nct": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T4-pn2",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 3.1,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_90419691",
+          "ty": 4,
+          "ri": "/in-cse/cin-90419691",
+          "pi": "/in-cse/cnt-569221486",
+          "ct": "20261209T094524",
+          "lt": "20261209T094524",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 50,
+          "con": "{\"seq\": 0, \"t\": 1796780724.6039639, \"note\": \"pn2\"}"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T4-pn2",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 12.1,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_392075266",
+          "ty": 4,
+          "ri": "/in-cse/cin-392075266",
+          "pi": "/in-cse/cnt-569221486",
+          "ct": "20261209T094527",
+          "lt": "20261209T094527",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 50,
+          "con": "{\"seq\": 1, \"t\": 1796780727.6100552, \"note\": \"pn2\"}"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T4-pn2",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 5.1,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_107681293",
+          "ty": 4,
+          "ri": "/in-cse/cin-107681293",
+          "pi": "/in-cse/cnt-569221486",
+          "ct": "20261209T094543",
+          "lt": "20261209T094543",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 58,
+          "con": "{\"seq\": 100, \"t\": 1796780743.2417734, \"note\": \"pn2-after\"}"
+        }
+      }
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T4-pn2",
+      "http": 200,
+      "rsc": 2002,
+      "elapsed_ms": 18.5,
+      "error": null,
+      "body": null
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 5.8,
+      "error": null,
+      "body": {
+        "m2m:cnt": {
+          "rn": "ALARM-T5",
+          "ty": 3,
+          "ri": "/in-cse/cnt-774106841",
+          "pi": "/in-cse/CAE593646988",
+          "ct": "20261209T094546",
+          "lt": "20261209T094546",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "et": "20271209T094546",
+          "st": 0,
+          "mni": 1000,
+          "mbs": 10000,
+          "mia": 0,
+          "cni": 0,
+          "cbs": 0,
+          "ol": "/in-cse/in-name/BehavTest-20261209094243/ALARM-T5/ol",
+          "la": "/in-cse/in-name/BehavTest-20261209094243/ALARM-T5/la"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 5.6,
+      "error": null,
+      "body": {
+        "m2m:pch": {
+          "rn": "pch",
+          "ty": 15,
+          "ri": "/in-cse/pch-370233767",
+          "pi": "/in-cse/CAE593646988",
+          "ct": "20261209T094546",
+          "lt": "20261209T094546",
+          "m2m:pcu": "/in-cse/pcu-370233767"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/pch",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 1.9,
+      "error": null,
+      "body": {
+        "m2m:pch": {
+          "rn": "pch",
+          "ty": 15,
+          "ri": "/in-cse/pch-370233767",
+          "pi": "/in-cse/CAE593646988",
+          "ct": "20261209T094546",
+          "lt": "20261209T094546",
+          "m2m:pcu": "/in-cse/pcu-370233767"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/pch/pcu",
+      "http": 404,
+      "rsc": 4004,
+      "elapsed_ms": 1.5,
+      "error": null,
+      "body": "Resource not found"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T5",
+      "http": 500,
+      "rsc": 5204,
+      "elapsed_ms": 3.3,
+      "error": null,
+      "body": "Error during the verification request"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T5",
+      "http": 200,
+      "rsc": 2002,
+      "elapsed_ms": 3.2,
+      "error": null,
+      "body": null
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 3.9,
+      "error": null,
+      "body": {
+        "m2m:cnt": {
+          "rn": "ALARM-T6",
+          "ty": 3,
+          "ri": "/in-cse/cnt-929887799",
+          "pi": "/in-cse/CAE593646988",
+          "ct": "20261209T094546",
+          "lt": "20261209T094546",
+          "acpi": [
+            "/in-cse/acp-872791904"
+          ],
+          "et": "20271209T094546",
+          "st": 0,
+          "mni": 1000,
+          "mbs": 10000,
+          "mia": 0,
+          "cni": 0,
+          "cbs": 0,
+          "ol": "/in-cse/in-name/BehavTest-20261209094243/ALARM-T6/ol",
+          "la": "/in-cse/in-name/BehavTest-20261209094243/ALARM-T6/la"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T6",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 2.6,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_101986246",
+          "ty": 4,
+          "ri": "/in-cse/cin-101986246",
+          "pi": "/in-cse/cnt-929887799",
+          "ct": "20261209T094546",
+          "lt": "20261209T094546",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 64,
+          "con": "{\"seq\": -1, \"t\": 1796780746.3939652, \"note\": \"discovery-marker\"}"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T6",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.1,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_287819247",
+          "ty": 4,
+          "ri": "/in-cse/cin-287819247",
+          "pi": "/in-cse/cnt-929887799",
+          "ct": "20261209T094547",
+          "lt": "20261209T094547",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 59,
+          "con": "{\"seq\": 0, \"t\": 1796780747.496789, \"note\": \"discovery-new\"}"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T6",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 4.1,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_270155667",
+          "ty": 4,
+          "ri": "/in-cse/cin-270155667",
+          "pi": "/in-cse/cnt-929887799",
+          "ct": "20261209T094547",
+          "lt": "20261209T094547",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 60,
+          "con": "{\"seq\": 1, \"t\": 1796780747.5010307, \"note\": \"discovery-new\"}"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T6",
+      "http": 201,
+      "rsc": 2001,
+      "elapsed_ms": 3.3,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_83719895",
+          "ty": 4,
+          "ri": "/in-cse/cin-83719895",
+          "pi": "/in-cse/cnt-929887799",
+          "ct": "20261209T094547",
+          "lt": "20261209T094547",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 60,
+          "con": "{\"seq\": 2, \"t\": 1796780747.5052254, \"note\": \"discovery-new\"}"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T6?fu=1&ty=4",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 12.7,
+      "error": null,
+      "body": {
+        "m2m:uril": [
+          "/in-cse/in-name/BehavTest-20261209094243/ALARM-T6/cin_101986246",
+          "/in-cse/in-name/BehavTest-20261209094243/ALARM-T6/cin_270155667",
+          "/in-cse/in-name/BehavTest-20261209094243/ALARM-T6/cin_287819247",
+          "/in-cse/in-name/BehavTest-20261209094243/ALARM-T6/cin_83719895"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T6?fu=1&ty=4&cra=20261209T094546",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.0,
+      "error": null,
+      "body": {
+        "m2m:uril": [
+          "/in-cse/in-name/BehavTest-20261209094243/ALARM-T6/cin_101986246",
+          "/in-cse/in-name/BehavTest-20261209094243/ALARM-T6/cin_270155667",
+          "/in-cse/in-name/BehavTest-20261209094243/ALARM-T6/cin_287819247",
+          "/in-cse/in-name/BehavTest-20261209094243/ALARM-T6/cin_83719895"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T6?fu=1&ty=4&lim=2",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.1,
+      "error": null,
+      "body": {
+        "m2m:uril": [
+          "/in-cse/in-name/BehavTest-20261209094243/ALARM-T6/cin_101986246",
+          "/in-cse/in-name/BehavTest-20261209094243/ALARM-T6/cin_270155667"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T6/cin_83719895",
+      "http": 200,
+      "rsc": 2000,
+      "elapsed_ms": 2.1,
+      "error": null,
+      "body": {
+        "m2m:cin": {
+          "rn": "cin_83719895",
+          "ty": 4,
+          "ri": "/in-cse/cin-83719895",
+          "pi": "/in-cse/cnt-929887799",
+          "ct": "20261209T094547",
+          "lt": "20261209T094547",
+          "st": 0,
+          "cnf": "application/json",
+          "cs": 60,
+          "con": "{\"seq\": 2, \"t\": 1796780747.5052254, \"note\": \"discovery-new\"}"
+        }
+      }
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243/ALARM-T6",
+      "http": 200,
+      "rsc": 2002,
+      "elapsed_ms": 5.0,
+      "error": null,
+      "body": null
+    },
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18080/~/in-cse/in-name/BehavTest-20261209094243",
+      "http": 200,
+      "rsc": 2002,
+      "elapsed_ms": 7.0,
+      "error": null,
+      "body": null
+    }
+  ]
+}

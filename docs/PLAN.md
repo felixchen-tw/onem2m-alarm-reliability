@@ -29,13 +29,23 @@ oneM2M 的通知預設是「送出就算」：Hosting CSE 把 NOTIFY 送到 noti
 | 做法 | 告警怎麼到 App | 預期：App 端斷線 | 預期：場域上行斷線 |
 |---|---|---|---|
 | 直接通知（基準） | App 經 WireGuard 可達，MN-CSE 直接 HTTP NOTIFY | 漏接 | 漏接 |
-| 輪詢信箱 | MN 的訂閱通知轉寫進 IN-CSE 上 App 專屬的信箱 container，App 長輪詢或定期 RETRIEVE | 不漏（信箱代存） | 漏接（MN 送不到 IN，且連續失敗後訂閱被刪） |
+| 輪詢信箱 | MN 的訂閱通知轉寫進 IN-CSE 上 App 專屬的信箱 container，App 長輪詢或定期 RETRIEVE | 不漏（信箱代存） | 漏接（MN 送不到 IN；上游原版還會在連續失敗後刪訂閱） |
 | Discovery 主動補回 | App 重連後檢查並重建訂閱，用 Discovery 列出 ALARM 底下全部告警 URI，在 App 端依 resourceID 過濾出漏掉的，逐筆取回並去重 | 不漏 | 不漏，代價是查詢流量與補回延遲 |
 | MQTT 持久連線（選做） | MN-CSE 與 App 都連 VPS 上的 broker，QoS 1、persistent session | 不漏（broker 代存） | 取決於 MN 端 client 是否暫存 |
 
 Discovery 補回不依賴 CSE 實作細節：告警早已寫進 MN-CSE 的 ALARM container，只要資料在資源樹上就查得回來。
 
 為什麼這樣定：OM2M 行為實測（見 `docs/om2m-static-findings.md` 的實測對照表與 `docs/evidence/om2m-behavior-20261208/`）發現，OM2M 1.4.1 通知失敗不重送、不暫存，門檻 3 時第 5 次連續失敗就刪訂閱；`pn` 被接受但沒有作用；pollingChannelURI 讀取回 4004，不能長輪詢；Discovery 的 `cra` 被忽略、`lim` 有效。所以「CSE 補送」拿掉，改寫成規格落差；原生 `<pollingChannel>` 用不了，輪詢改用 IN-CSE 上的信箱 container；Discovery 補回不帶 `cra`，改成列出全部 URI 再由 App 依 resourceID 過濾，重連時也要檢查並重建訂閱。
+
+### 用哪個版本的 OM2M（12/09 定案）
+
+主實驗用**課程 Lab 5 修改版**的 OM2M 1.4.1，跟課堂和 Lab 8 的 Docker image（`om2m1.4_mncse`）一致。
+Lab 5 改了 Notifier.java 兩處：通知改用管理者身分送（第 257–259 行），以及連續失敗不刪訂閱（第 316–317 行註解掉 `deleteSubscription`）。
+12/09 在這一版補跑了一次行為實測（`docs/evidence/om2m-behavior-20261209-lab5/`），跟上游原版只差兩點：訂閱不會被刪、通知的 From 變成 `admin:admin`。
+不重送、不暫存、`pn` 無效、pollingChannel 不能用、`cra` 被忽略，兩版都一樣，所以上面的做法不用改。
+12/08 上游原版的結果留作對照。
+
+上游還有 2025-11-28 發布的 1.5.0（課程用的鏡像只到 1.4.1）。我只讀了原始碼、沒有實測：1.5.0 的 Discovery 支援 `cra`，其他跟通知有關的行為不變。細節見 `docs/om2m-static-findings.md` 最後一節。
 
 ## 4. 系統架構與設備
 
@@ -83,7 +93,7 @@ in-cse <CSEBase>
 
 - **Discovery 補回**：App 記下已收到的 resourceID 集合與最後 `ct`；重連後送 `fu=1&ty=4` 到 ALARM（OM2M 忽略 `cra`，所以不帶），取得全部 URI 清單，對不在集合裡的逐筆 RETRIEVE（兩階段）。清單大小由 ALARM 的 `mni` 控制。
 - **去重**：通知與補回可能同時送到同一筆告警，以 contentInstance 的 resourceID 去重，並記錄重複次數。
-- **訂閱存活檢查**：OM2M 連續失敗後會刪訂閱，App 重連時檢查 `sub-app` 是否存在，不在就重建（建立時接收端必須在線，因為 OM2M 會先送驗證請求）。
+- **訂閱存活檢查**：上游原版的 OM2M 連續失敗後會刪訂閱（Lab 5 修改版不會，但保留這個檢查，換到上游版本也能用），App 重連時檢查 `sub-app` 是否存在，不在就重建（建立時接收端必須在線，因為 OM2M 會先送驗證請求）。
 - **門檻判斷**：放在告警規則 AE，因為 `eventNotificationCriteria` 不能比較內容數值。
 - **故障注入**：App 端斷線在 App 腳本或手機上切斷；場域上行斷線在 Mini PC 用 iptables 只擋往 VPS 的埠（不要整台斷網）；`tc netem` 加延遲與掉包。全部腳本化、可重複。
 - **部署**：IN 與 MN 各一個 docker compose，README 可一鍵重現。
@@ -92,7 +102,7 @@ in-cse <CSEBase>
 
 ### OM2M 行為實測（最先做）
 
-`tests/om2m_behavior/run_behavior_tests.py`，測項 T0–T6，產出「規格 vs. OM2M」對照表。12/08 已完成，結果已經用來定下第 3 節的做法。
+`tests/om2m_behavior/run_behavior_tests.py`，測項 T0–T6，產出「規格 vs. OM2M」對照表。12/08 已完成，結果已經用來定下第 3 節的做法。12/09 在 Lab 5 修改版補跑一次，主實驗以這一版為準。
 
 ### 對照實驗
 

@@ -50,7 +50,7 @@ docs/            實測紀錄、規格對照
 - [x] 專案骨架、[開發用計畫書](docs/PLAN.md)
 - [x] OM2M 1.4.1 原始碼層級的靜態檢查，見 [docs/om2m-static-findings.md](docs/om2m-static-findings.md)
 - [x] OM2M 行為實測腳本，見 [tests/om2m_behavior/](tests/om2m_behavior/)
-- [x] 在 WSL 的 OM2M 上跑完行為實測、填好規格對照表（證據在 [docs/evidence/om2m-behavior-20261208/](docs/evidence/om2m-behavior-20261208/README.md)），也依結果決定了要比較哪些做法
+- [x] 在 WSL 的 OM2M 上跑完行為實測、填好規格對照表（課程 Lab 5 修改版和上游原版各測一次，證據在 [docs/evidence/om2m-behavior-20261209-lab5/](docs/evidence/om2m-behavior-20261209-lab5/README.md) 與 [docs/evidence/om2m-behavior-20261208/](docs/evidence/om2m-behavior-20261208/README.md)），也依結果決定了要比較哪些做法
 - [ ] VPS 與 Mini PC 部署、跨公網註冊
 - [ ] 各做法實作、故障注入、實驗矩陣
 - [ ] 分析與 Demo

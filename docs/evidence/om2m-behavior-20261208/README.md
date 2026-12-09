@@ -1,5 +1,8 @@
 # OM2M 行為實測證據（2026-12-08，第二輪）
 
+這是**未修改的上游 1.4.1**：`~/om2m/src` 的 Notifier.java 沒有 Lab 5 的兩處修改，連續失敗會刪訂閱。
+課堂用的 Lab 5 修改版另外在 2026-12-09 測過，見 [../om2m-behavior-20261209-lab5/](../om2m-behavior-20261209-lab5/README.md)；主實驗以那一版為準，這裡留作上游行為的對照。
+
 這裡放的是 [../../om2m-static-findings.md](../../om2m-static-findings.md) 文末「實測對照表」的佐證。
 資料來自 2026-12-08 的第二輪真機實測：用 `tests/om2m_behavior/run_behavior_tests.py` 對真的 OM2M 跑出來，原始輸出在 `tests/om2m_behavior/results/20261208-191912/`，沒有進 git。
 
@@ -8,7 +11,7 @@
 | 項目 | 值 |
 |---|---|
 | 日期時間 | 2026-12-08 19:19:12–19:22:16（台灣時間），OM2M 於 19:19:04 啟動 |
-| OM2M | 課程 Lab 版，原始碼 tag 1.4.1，自行建置的 IN-CSE product；Jetty 8.1.16 |
+| OM2M | 原始碼 tag 1.4.1（沒有 Lab 5 修改），在 `~/om2m/src` 自行建置的 IN-CSE product；Jetty 8.1.16 |
 | CSE | `in-cse` / `in-name`，`http://127.0.0.1:18080`（Windows 的 8080 被其他程式佔用，改用 18080） |
 | 刪除門檻 | `org.eclipse.om2m.subscriptions.nbOfFailedNotificationsBeforeDeletion=3` |
 | 資料庫 | `dbReset=true`，每次啟動清空 |
