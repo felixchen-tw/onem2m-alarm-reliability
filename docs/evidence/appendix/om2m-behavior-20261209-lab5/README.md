@@ -1,9 +1,9 @@
 # OM2M 行為實測證據（2026-12-09，Lab 5 修改版）
 
 這一輪測的是課程 Lab 5 改過的 OM2M，也就是課堂上和 Lab 8 Docker image 用的那一版。
-後來發現這一版會把管理者帳密放進每一則通知，主實驗和部署改用只保留「不刪訂閱」的專案版，見 [../om2m-behavior-20261209-project/](../om2m-behavior-20261209-project/README.md)。這裡留作對照。
+後來發現這一版會把管理者帳密放進每一則通知，主實驗和部署改用只保留「不刪訂閱」的專案版，見 [../om2m-behavior-20261209-project/](../../om2m-behavior-20261209-project/README.md)。這裡留作對照。
 前一天測的是沒改過的上游 1.4.1，放在 [../om2m-behavior-20261208/](../om2m-behavior-20261208/README.md)，留著當對照。
-兩版結果的比較見 [../../om2m-static-findings.md](../../om2m-static-findings.md) 文末的實測對照表。
+兩版結果的比較見 [../../om2m-static-findings.md](../../../om2m-static-findings.md) 文末的實測對照表。
 
 腳本和指令都跟前一天一樣，原始輸出在 `tests/om2m_behavior/results/20261209-094243/`，沒有進 git。
 

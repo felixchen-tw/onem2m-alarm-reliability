@@ -4,12 +4,12 @@
 
 課程 Lab 5 還有另一處修改：把通知的發送者改成管理者帳密。這一版沒有採用，因為那樣每一則通知都會把管理者帳密送到手機上。說明見 [deploy/om2m/README.md](../../../deploy/om2m/README.md)。
 
-另外兩輪留作對照：
+附錄有另外兩輪當對照，用來說明為什麼要改 OM2M：
 
-- [../om2m-behavior-20261208/](../om2m-behavior-20261208/README.md)：沒改過的上游 1.4.1。
-- [../om2m-behavior-20261209-lab5/](../om2m-behavior-20261209-lab5/README.md)：課程 Lab 5 修改版。
+- [appendix/om2m-behavior-20261208/](../appendix/om2m-behavior-20261208/README.md)：沒改過的上游 1.4.1。
+- [appendix/om2m-behavior-20261209-lab5/](../appendix/om2m-behavior-20261209-lab5/README.md)：課程 Lab 5 修改版。
 
-三版的比較見 [../../om2m-static-findings.md](../../om2m-static-findings.md) 文末的實測對照表。腳本和參數跟另外兩輪一樣，原始輸出在 `tests/om2m_behavior/results/20261209-150156/`，沒有進 git。
+規格和專案版的對照見 [../../om2m-static-findings.md](../../om2m-static-findings.md) 文末的實測對照表。腳本和參數跟附錄那兩輪一樣，原始輸出在 `tests/om2m_behavior/results/20261209-150156/`，沒有進 git。
 
 ## 環境
 

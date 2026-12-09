@@ -35,25 +35,15 @@ oneM2M 的通知預設是「送出就算」：Hosting CSE 把 NOTIFY 送到 noti
 
 Discovery 補回不依賴 CSE 實作細節：告警早已寫進 MN-CSE 的 ALARM container，只要資料在資源樹上就查得回來。
 
-為什麼這樣定：OM2M 行為實測（見 `docs/om2m-static-findings.md` 的實測對照表與 `docs/evidence/om2m-behavior-20261208/`）發現，OM2M 1.4.1 通知失敗不重送、不暫存，門檻 3 時第 5 次連續失敗就刪訂閱；`pn` 被接受但沒有作用；pollingChannelURI 讀取回 4004，不能長輪詢；Discovery 的 `cra` 被忽略、`lim` 有效。所以「CSE 補送」拿掉，改寫成規格落差；原生 `<pollingChannel>` 用不了，輪詢改用 IN-CSE 上的信箱 container；Discovery 補回不帶 `cra`，改成列出全部 URI 再由 App 依 resourceID 過濾，重連時也要檢查並重建訂閱。
+為什麼這樣定：OM2M 行為實測（見 `docs/om2m-static-findings.md` 的實測對照表與 `docs/evidence/om2m-behavior-20261209-project/`）發現，OM2M 通知失敗不重送、不暫存；`pn` 被接受但沒有作用；pollingChannelURI 讀取回 4004，不能長輪詢；Discovery 的 `cra` 被忽略、`lim` 有效。所以「CSE 補送」拿掉，改寫成規格落差；原生 `<pollingChannel>` 用不了，輪詢改用 IN-CSE 上的信箱 container；Discovery 補回不帶 `cra`，改成列出全部 URI 再由 App 依 resourceID 過濾，重連時也要檢查並重建訂閱。
 
 ### 用哪個版本的 OM2M（12/09 定案）
 
 主實驗和部署都用**專案版**：上游 OM2M 1.4.1 只套用 `deploy/om2m/no-delete-subscription.patch`，也就是「連續失敗不刪訂閱」這一處。編譯方式見 `deploy/om2m/README.md`。
 
-為什麼不直接用課程 Lab 5 的版本：Lab 5 改了 Notifier.java 兩處，除了不刪訂閱，還把通知的發送者改成管理者帳密（第 257–259 行）。
-這樣每一則通知的 `X-M2M-Origin` 都帶著管理者帳密，送到手機上的 App，等於把管理者帳密交給所有收件端。專案版只留不刪訂閱，發送者維持原版的 `/in-cse`、`/mn-cse`。
-IN-CSE 和 MN-CSE 之間的通知，改用課程 `lab5_acp.py` 的做法放行：在 IN-CSE 收件的資源掛一個 ACP，`acor` 放 `/mn-cse`，`acop` 給 16（只有 NOTIFY）。
+為什麼要改：上游原版連續失敗 5 次就刪訂閱；課程 Lab 5 的版本雖然不刪，卻讓管理者帳密跟著每一則通知送出去。兩者的證據放在 `docs/evidence/appendix/`，說明見 `docs/om2m-static-findings.md` 的「為什麼要改 OM2M」。
 
-12/09 三版都實測過（`docs/evidence/` 底下的 `-20261208`、`-20261209-lab5`、`-20261209-project`）：
-
-- 專案版跟 Lab 5 版一樣不刪訂閱，但通知的發送者是 `/in-cse`，不帶管理者帳密。
-- 不重送、不暫存、`pn` 無效、pollingChannel 不能用、`cra` 被忽略，三版都一樣，所以上面的做法不用改。
-- 上游原版和 Lab 5 版的結果留作對照。
-
-ACP 放行 `/mn-cse` 這一步還沒在 IN-CSE 加 MN-CSE 的環境實測過，部署時要先確認通知送得到。
-
-上游還有 2025-11-28 發布的 1.5.0（課程用的鏡像只到 1.4.1）。我只讀了原始碼、沒有實測：1.5.0 的 Discovery 支援 `cra`，其他跟通知有關的行為不變。細節見 `docs/om2m-static-findings.md` 最後一節。
+IN-CSE 和 MN-CSE 之間的通知用 ACP 放行：在 IN-CSE 收件的資源掛一個 ACP，`acor` 放 `/mn-cse`，`acop` 給 16（只有 NOTIFY），做法跟課程的 `lab5_acp.py` 相同。這一步還沒在 IN 加 MN 的環境實測過，部署時要先確認通知送得到。
 
 ## 4. 系統架構與設備
 
@@ -110,7 +100,7 @@ in-cse <CSEBase>
 
 ### OM2M 行為實測（最先做）
 
-`tests/om2m_behavior/run_behavior_tests.py`，測項 T0–T6，產出「規格 vs. OM2M」對照表。12/08 已完成，結果已經用來定下第 3 節的做法。12/09 又在 Lab 5 修改版和專案版各跑一次，主實驗以專案版為準。
+`tests/om2m_behavior/run_behavior_tests.py`，測項 T0–T6，產出「規格 vs. OM2M」對照表。已在專案版完成（12/09），結果已經用來定下第 3 節的做法。
 
 ### 對照實驗
 
@@ -134,7 +124,7 @@ in-cse <CSEBase>
 
 - 改掉 OM2M 預設帳密：每台 CSE 的 `config.ini` 裡 `adminRequestingEntity` 和 `guestRequestingEntity` 都換成強密碼，值只放 `.env` 或主機上。OM2M 只在第一次初始化時用這兩個值建立預設 ACP，所以改完要用新的資料庫啟動。
 - CSE 不直接對外，只經反向代理，對外只開 443
-- 通知不帶管理者帳密：用專案版 OM2M（不採用 Lab 5 把發送者改成管理者的那處修改），IN-CSE 和 MN-CSE 之間的通知用 ACP 放行 `/mn-cse`（acop 16，只有 NOTIFY）
+- 通知不帶管理者帳密：用專案版 OM2M，IN-CSE 和 MN-CSE 之間的通知用 ACP 放行 `/mn-cse`（acop 16，只有 NOTIFY）
 - 本機行為實測用的 `admin:admin` 只限本機，不對外
 - 每個 AE 有自己的 AE-ID：CAdmin、CPM-F1-01、CPM-F2-01、CTH-F1-01、CTH-F2-01、CAlarmRule、CAlarmApp、CViewer
 - ACP（acop：C=1 R=2 U=4 D=8 N=16 Disc=32）：
@@ -148,7 +138,7 @@ in-cse <CSEBase>
 
 ### W13 安全檢核清單對照
 
-W13 有一份安全檢核清單，Demo 前逐條對照。目前整理到第一條，課程原文還要再核對一次，其餘條目之後補上。
+出處：課程 W13 簡報第 20 頁「實務安全檢核清單（Term Project 適用）」，這份清單會出現在 Term Project 的評分表裡。Demo 前逐條對照；目前整理到第一條，其餘條目之後補上。
 
 | 檢核項目 | 怎麼做到 | 怎麼驗證 | 狀態 |
 |---|---|---|---|
