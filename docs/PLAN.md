@@ -150,7 +150,7 @@ in-cse <CSEBase>
 |---|---|---|---|
 | 沒有使用預設帳密；每個 AE 有自己的身分 | `adminRequestingEntity`、`guestRequestingEntity` 換成強密碼並用新資料庫初始化；通知不帶管理者帳密（專案版 OM2M）；每個 AE 用上面列的 AE-ID，權限由各自的 ACP 給 | 用 `admin:admin`、`guest:guest` 打 VPS 上的 CSE 都要被拒絕；抓一則通知看 `X-M2M-Origin` 是 CSE 自己的 ID；列出 AE 確認每個 AE-ID 都不一樣 | 部分完成：12/09 在 VPS 和 Mini PC 上驗證，預設帳密都回 4103，MN 送到 IN 的通知 `X-M2M-Origin` 是 `/mn-cse`（`deploy/verify_deploy.py`，證據在 `docs/evidence/deploy-20261209/`）；各 AE 身分待 12/17 |
 
-## 7. 時程（以 12/31 W17 週四 Demo 為準，全部內容在那之前完成）
+## 7. 時程（12/31 W17 週四 Demo）
 
 可用時間：週二下午、週三、週四早上、週六。
 
@@ -158,7 +158,7 @@ in-cse <CSEBase>
 |---|---|
 | 12/08（二） | 專案骨架、OM2M 行為實測腳本（已完成） |
 | 12/09（三） | VPS 架 IN-CSE；Mini PC 架 MN-CSE 並註冊；兩台走 Tailscale（已完成，TLS 移到 12/19） |
-| 12/10（四） | 繳交 Proposal |
+| 12/10（四） | 繳交 Proposal（已完成） |
 | 12/12（六） | 在 WSL 的 OM2M 跑行為實測 T0–T6（12/08 已提前完成） |
 | 12/15（二） | 行為實測結論、決定最終比較的做法（12/08 已提前完成） |
 | 12/16（三） | Discovery 補回、告警規則 AE、感測器模擬 |
@@ -169,8 +169,8 @@ in-cse <CSEBase>
 | 12/24（四） | Mac Demo 環境 |
 | 12/26（六） | 分析與圖表 |
 | 12/29–12/30 | Demo 簡報、彩排、錄備援影片、README 一鍵啟動 |
-| 12/31（四） | 所有內容完成（可能 Demo） |
-| 1/07 | 若 Demo 未提前則此時 Demo；書面報告 1/14 繳交 |
+| 12/31（四） | Demo |
+| 1/14 | 繳交書面報告 |
 
 ## 8. 評分重點（W18 規準）
 
