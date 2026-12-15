@@ -14,5 +14,17 @@ services:
     tty: true
     stdin_open: true
     restart: unless-stopped
+
+  # 把 MN-CSE 送來的告警轉寫進 App 的 MAILBOX；只有 IN-CSE 連得到，不對外開埠
+  mailbox:
+    image: python:3.13-alpine
+    init: true
+    command: python -B /ae/mailbox.py
+    environment:
+      IN_URL: http://in-cse:8080
+      PYTHONUNBUFFERED: "1"
+    volumes: [../../ae:/ae:ro]
+    depends_on: [in-cse]
+    restart: unless-stopped
 volumes:
   indb:

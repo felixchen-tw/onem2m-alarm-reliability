@@ -1,9 +1,11 @@
 # fault-injection：斷線與網路劣化腳本
 
-| 斷線類型 | 做法（待補腳本） |
+| 斷線類型 | 做法 |
 |---|---|
-| App 端斷線 | 手機切飛航模式；實驗時改由 App 腳本暫停連線，方便自動化 |
-| 場域上行斷線 | Mini PC 上用 `iptables` 只擋往 VPS 的 OM2M／WireGuard 埠，**不要整台斷網**，否則 SSH 也會斷 |
-| 網路劣化 | `tc netem` 加延遲與掉包 |
+| App 端斷線 | 實驗時用 `ae/alarm_app.py --offline 開始:長度`；真機驗證時手機切飛航模式 |
+| 場域上行斷線 | `uplink.sh cut [秒數]`：擋掉 MN-CSE 和 IN-CSE、App 之間的連線 |
+| 網路劣化 | `uplink.sh netem delay 100ms loss 5%`：加延遲與掉包 |
 
-每個腳本都要有對應的「恢復」指令，並記錄開始與結束時間給分析用。
+`uplink.sh` 在 Mini PC 上用 `om2m` 帳號跑，不需要 root。規則只加在 rootless Docker 自己的網路裡，所以 SSH 和同一台的其他服務都不受影響。斷線時，感測器和告警規則照常運作，告警會繼續寫進 MN-CSE。
+
+`uplink.sh restore` 恢復，`uplink.sh status` 看目前狀態。每次斷線和恢復的時間記在 `results/faults.jsonl`，給分析用。

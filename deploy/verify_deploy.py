@@ -18,7 +18,7 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tests" / "om2m_behavior"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "ae"))
 from om2m import CSE, TY_ACP, TY_AE, TY_CIN, TY_CNT, TY_SUB  # noqa: E402
 from receiver import NotificationReceiver  # noqa: E402
 

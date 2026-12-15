@@ -1,9 +1,23 @@
 # ae：各個 AE 程式
 
-| AE | 跑在哪 | 做什麼（待補） |
-|---|---|---|
-| 感測器模擬 | Mini PC | 兩層樓電表、溫溼度，定時寫入 contentInstance |
-| 告警規則 | Mini PC | 訂閱電表資料，超過門檻就寫入 `ALARM` container（附序號與產生時間） |
-| 告警 App | Android（Termux） | 依做法接收告警：直接通知、輪詢、Discovery 補回；以 resourceID 去重並記錄收到時間 |
+| 程式 | AE-ID | 跑在哪 | 做什麼 |
+|---|---|---|---|
+| `sensors.py` | CPM-F1-01、CPM-F2-01、CTH-F1-01、CTH-F2-01 | Mini PC | 模擬兩層樓的電表和溫溼度計，定時寫入 contentInstance |
+| `alarm_rule.py` | CAlarmRule | Mini PC | 收電表資料的通知，超過門檻就寫入 `ALARM` container（附序號與產生時間） |
+| `mailbox.py` | CMailbox | VPS | 把 MN-CSE 送來的告警通知轉寫進 App 的 `MAILBOX` container |
+| `alarm_app.py` | CAlarmApp | MacBook、Android（Termux） | 用 `--mode` 切換直接通知、輪詢信箱、Discovery 補回；去重並記錄收到時間 |
+| `setup_tree.py` | 管理者 | Mini PC | 建立 ACP、AE、container 和電表訂閱，再逐條檢查各身分的權限 |
 
-共用的 oneM2M 客戶端會從 `tests/om2m_behavior/om2m.py` 移到這裡。
+`om2m.py` 是共用的 oneM2M 客戶端，`receiver.py` 是通知接收器，行為實測也用這兩支。全部只用 Python 標準函式庫。
+
+## 怎麼跑
+
+Mini PC 和 VPS 上的程式寫在 `deploy/` 的 compose 裡，`docker compose up -d` 就會一起啟動。第一次部署時，先開 `alarm-rule` 和 `mailbox`，再跑一次 `setup_tree.py`，最後開 `sensors`。建立電表訂閱時，OM2M 會先送驗證請求，所以告警規則要先開著。
+
+App 在 repo 根目錄的 `.env` 填好 `MN_URL`、`IN_URL`、`APP_HOST`（這台的 Tailscale IP），然後：
+
+```bash
+python3 ae/alarm_app.py --mode discovery --log results/app.jsonl
+```
+
+加上 `--offline 30:60`，會在第 30 秒起模擬 App 端斷線 60 秒。

@@ -75,7 +75,8 @@ class _Server(ThreadingHTTPServer):
 
 class NotificationReceiver:
     def __init__(self, bind: str = "0.0.0.0", port: int = 9090, jsonl: str | Path | None = None,
-                 blackhole_seconds: float = 30.0):
+                 blackhole_seconds: float = 30.0, on_event=None):
+        self.on_event = on_event             # 有給就把事件交給它、不留在 events（長時間執行的 AE 用）
         self.bind, self.port = bind, port
         self.jsonl = Path(jsonl) if jsonl else None
         self.blackhole_seconds = blackhole_seconds
@@ -125,8 +126,11 @@ class NotificationReceiver:
               "resource": notified_resource(body),
               "headers": {k: v for k, v in headers.items() if k.lower().startswith("x-m2m")},
               "body": body}
-        with self._lock:
-            self.events.append(ev)
+        if self.on_event:
+            self.on_event(ev)
+        else:
+            with self._lock:
+                self.events.append(ev)
         if self.jsonl:
             self.jsonl.parent.mkdir(parents=True, exist_ok=True)
             with self.jsonl.open("a", encoding="utf-8") as f:

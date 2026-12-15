@@ -18,7 +18,7 @@ deploy/**/wireguard/
 # 原始實驗資料與實測輸出（只提交整理後的摘要）
 experiments/raw/
 experiments/runs/
-tests/**/results/
+results/
 *.pcap
 *.pcapng
 *.jsonl

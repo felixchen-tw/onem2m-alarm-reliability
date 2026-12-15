@@ -8,8 +8,8 @@
 | 檔案 | 用途 |
 |---|---|
 | `run_behavior_tests.py` | 主程式，依序跑 T0–T6，輸出 `results/<時間>/` |
-| `receiver.py` | 通知接收器，可以切換成 `ok`、`http204`、`http500`、`reset`、`down`、`blackhole`，也能單獨執行。模擬斷線請用 `reset`（收到連線就回 RST）；`down`（直接關掉 socket）在 WSL mirrored 網路下連線不會馬上被拒，只能用來觀察封包遲到 |
-| `om2m.py` | 極簡 oneM2M HTTP 客戶端（只用標準函式庫，之後 AE 也會沿用） |
+| `../../ae/receiver.py` | 通知接收器，可以切換成 `ok`、`http204`、`http500`、`reset`、`down`、`blackhole`，也能單獨執行。模擬斷線請用 `reset`（收到連線就回 RST）；`down`（直接關掉 socket）在 WSL mirrored 網路下連線不會馬上被拒，只能用來觀察封包遲到 |
+| `../../ae/om2m.py` | 極簡 oneM2M HTTP 客戶端（只用標準函式庫，跟 AE 共用） |
 | `mock_cse.py` | 模擬 CSE，只用來確認腳本能跑，**結果不能當數據** |
 
 ## 測項
@@ -55,6 +55,6 @@ python3 tests/om2m_behavior/run_behavior_tests.py
 ## 單獨使用接收器
 
 ```bash
-python3 tests/om2m_behavior/receiver.py --port 9090            # 正常回 200
-python3 tests/om2m_behavior/receiver.py --port 9090 --mode http500
+python3 ae/receiver.py --port 9090            # 正常回 200
+python3 ae/receiver.py --port 9090 --mode http500
 ```
