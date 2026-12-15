@@ -2,7 +2,7 @@
 # 場域上行斷線與網路劣化，在 Mini PC 上用 om2m 帳號跑，不需要 root。
 #
 #   uplink.sh cut [秒數]          斷線；有給秒數就自動恢復
-#   uplink.sh netem <參數…>       劣化，例如：uplink.sh netem delay 100ms loss 5%
+#   uplink.sh netem <參數…>       劣化 MN-CSE 往外的連線（App 連進來的不受影響），例如：uplink.sh netem delay 100ms loss 5%
 #   uplink.sh restore             恢復（兩種都清掉，可以重複執行）
 #   uplink.sh status
 #

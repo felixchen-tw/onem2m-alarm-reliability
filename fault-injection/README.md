@@ -8,4 +8,6 @@
 
 `uplink.sh` 在 Mini PC 上用 `om2m` 帳號跑，不需要 root。規則只加在 rootless Docker 自己的網路裡，所以 SSH 和同一台的其他服務都不受影響。斷線時，感測器和告警規則照常運作，告警會繼續寫進 MN-CSE。
 
+`netem` 只影響 MN-CSE 往外送的通知；App 連進 MN-CSE 做 Discovery 的流量不經過那個介面，不會變慢。
+
 `uplink.sh restore` 恢復，`uplink.sh status` 看目前狀態。每次斷線和恢復的時間記在 `results/faults.jsonl`，給分析用。

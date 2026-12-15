@@ -17,6 +17,7 @@ import json
 import sys
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from om2m import CSE, TY_SUB, load_env, uril
@@ -77,27 +78,29 @@ class AlarmApp:
         if ev["mode"] == "ok" and not ev["verification"] and ev["resource"]:
             self.accept(ev["resource"]["rn"], ev["resource"]["con"], "notify")
 
-    # ── 兩種做法共用：列出 container 裡全部項目，把沒看過的逐筆拿回來 ──
+    # ── 兩種做法共用：列出 container 裡全部項目，把沒看過的拿回來 ──
     def sync(self, cse: CSE, cnt: str, known: set[str]) -> bool:
         listing = cse.discover(cnt, ty=4)
         if not listing.ok:
             return False
-        for uri in uril(listing):
-            if self.offline:
-                return False
-            if name(uri) in known:
-                continue
-            r = cse.retrieve(uri)
-            if r.rsc == 4004:      # 列出之後剛好被 mni 擠掉
-                continue
-            if not r.ok:
-                return False
-            con = r.res()["con"]
-            if cnt == MAILBOX:
-                box = json.loads(con)
-                self.accept(box["key"], box["con"], "mailbox", name(uri))
-            else:
-                self.accept(name(uri), con, "discovery")
+        todo = [u for u in uril(listing) if name(u) not in known]
+        with ThreadPoolExecutor(8) as pool:   # 逐筆拿會被來回時間拖慢，漏幾十筆就要好幾秒
+            return all(list(pool.map(lambda u: self.fetch(cse, cnt, u), todo)))
+
+    def fetch(self, cse: CSE, cnt: str, uri: str) -> bool:
+        if self.offline:
+            return False
+        r = cse.retrieve(uri)
+        if r.rsc == 4004:      # 列出之後剛好被 mni 擠掉
+            return True
+        if not r.ok:
+            return False
+        con = r.res()["con"]
+        if cnt == MAILBOX:
+            box = json.loads(con)
+            self.accept(box["key"], box["con"], "mailbox", name(uri))
+        else:
+            self.accept(name(uri), con, "discovery")
         return True
 
     # ── 訂閱：同一時間只留一個 sub-app，nu 依做法而定 ──
