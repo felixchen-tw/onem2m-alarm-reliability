@@ -20,4 +20,4 @@ App 在 repo 根目錄的 `.env` 填好 `MN_URL`、`IN_URL`、`APP_HOST`（這�
 python3 ae/alarm_app.py --mode discovery --log results/app.jsonl
 ```
 
-加上 `--offline 30:60`，會在第 30 秒起模擬 App 端斷線 60 秒。
+模擬 App 端斷線時，在 Mini PC 跑 `fault-injection/uplink.sh cut-app 60`，MN-CSE 和 App 之間的封包會被丟掉。輪詢信箱還要加上 `--offline 30:60`（第 30 秒起 60 秒不送請求），因為 App 是向 VPS 拿告警，Mini PC 擋不到那一段。

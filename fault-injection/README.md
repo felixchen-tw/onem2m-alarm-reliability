@@ -2,7 +2,7 @@
 
 | 斷線類型 | 做法 |
 |---|---|
-| App 端斷線 | 實驗時用 `ae/alarm_app.py --offline 開始:長度`；真機驗證時手機切飛航模式 |
+| App 端斷線 | 實驗時用 `uplink.sh cut-app [秒數]`，丟掉 MN-CSE 和 App 之間的封包；輪詢信箱再加 `ae/alarm_app.py --offline 開始:長度`，停止向 VPS 輪詢。真機驗證時手機切飛航模式 |
 | 場域上行斷線 | `uplink.sh cut [秒數]`：擋掉 MN-CSE 和 IN-CSE、App 之間的連線 |
 | 網路劣化 | `uplink.sh netem delay 100ms loss 5%`：加延遲與掉包 |
 

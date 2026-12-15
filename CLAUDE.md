@@ -36,7 +36,7 @@ python3 ae/receiver.py --port 9090
 ## 目錄
 
 ```
-deploy/          in-cse（VPS）、mn-cse（Mini PC）的 docker compose 與反向代理
+deploy/          in-cse（VPS）、mn-cse（Mini PC）的 docker compose
 ae/              感測器模擬、告警規則、告警 App
 tests/           OM2M 行為實測
 fault-injection/ 斷線與網路劣化腳本

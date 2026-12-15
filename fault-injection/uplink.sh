@@ -2,6 +2,7 @@
 # 場域上行斷線與網路劣化，在 Mini PC 上用 om2m 帳號跑，不需要 root。
 #
 #   uplink.sh cut [秒數]          斷線；有給秒數就自動恢復
+#   uplink.sh cut-app [秒數]      App 端斷線：只丟掉 MN-CSE 和 App 之間的封包，MN 到 IN 照常
 #   uplink.sh netem <參數…>       劣化 MN-CSE 往外的連線（App 連進來的不受影響），例如：uplink.sh netem delay 100ms loss 5%
 #   uplink.sh restore             恢復（兩種都清掉，可以重複執行）
 #   uplink.sh status
@@ -29,15 +30,16 @@ restore() {
 }
 
 case "${1:-}" in
-  cut)
+  cut|cut-app)
+    ports=8080,9090; [ "$1" = cut-app ] && ports=9090
     [[ "${2:-1}" =~ ^[0-9]+$ ]] || { echo "秒數要是整數" >&2; exit 1; }
     restore
     ns iptables -N $CHAIN
-    ns iptables -A $CHAIN -o tap0 -p tcp -m multiport --dports 8080,9090 -j DROP
+    ns iptables -A $CHAIN -o tap0 -p tcp -m multiport --dports $ports -j DROP
     ns iptables -A $CHAIN -p tcp --dport 8282 -j DROP
     ns iptables -I DOCKER-USER -j $CHAIN
     ns iptables -I OUTPUT -j $CHAIN
-    note cut "${2:-}"
+    note "$1" "${2:-}"
     if [ -n "${2:-}" ]; then
       trap 'restore; note restore' EXIT
       trap 'exit 130' INT TERM HUP
@@ -51,5 +53,5 @@ case "${1:-}" in
     note netem "$*" ;;
   restore) restore; note restore ;;
   status) ns iptables -S | grep $CHAIN || echo "沒有斷線規則"; ns tc qdisc show dev tap0 ;;
-  *) sed -n '2,12p' "$0"; exit 1 ;;
+  *) sed -n '2,13p' "$0"; exit 1 ;;
 esac

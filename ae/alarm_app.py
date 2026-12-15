@@ -8,7 +8,7 @@
 每收到一筆就寫一行 JSON 到 --log，重開同一個 log 會接著用，不會把收過的再算一次。
 
   python3 ae/alarm_app.py --mode discovery --log results/app.jsonl
-  python3 ae/alarm_app.py --mode discovery --log results/run1.jsonl --offline 30:60 --duration 180   # 第 30 秒起斷線 60 秒
+  python3 ae/alarm_app.py --mode mailbox --log results/run1.jsonl --offline 30:60 --duration 180   # 第 30 秒起 60 秒不送請求
 """
 from __future__ import annotations
 
@@ -32,8 +32,8 @@ def name(uri: str) -> str:
 
 
 class AlarmApp:
-    def __init__(self, mode: str, mn: CSE, inc: CSE, nu: str, log: Path, receiver=None):
-        self.mode, self.mn, self.inc, self.nu, self.log, self.receiver = mode, mn, inc, nu, log, receiver
+    def __init__(self, mode: str, mn: CSE, inc: CSE, nu: str, log: Path):
+        self.mode, self.mn, self.inc, self.nu, self.log = mode, mn, inc, nu, log
         self.seen: set[str] = set()      # 收過的告警，用 MN-CSE 上的資源名稱（cin_…，跟 resourceID 一對一）
         self.fetched: set[str] = set()   # 拿過的 MAILBOX 項目
         self.offline = False
@@ -166,11 +166,9 @@ class AlarmApp:
             self.write(event="recovered")
 
     def set_offline(self, off: bool) -> None:
-        """模擬 App 端斷線：不收通知，也不往外送請求。"""
+        """App 端斷線時停止往外送請求；通知那一半由 Mini PC 的 uplink.sh cut-app 丟封包。"""
         self.write(event="offline" if off else "online")
         self.offline = off
-        if self.receiver:
-            self.receiver.set_mode("reset" if off else "ok")
 
 
 def main() -> None:
@@ -178,7 +176,7 @@ def main() -> None:
     ap.add_argument("--mode", choices=("direct", "mailbox", "discovery"), required=True)
     ap.add_argument("--log", type=Path, default=Path("results/app.jsonl"))
     ap.add_argument("--interval", type=float, default=2, help="輪詢或心跳間隔（秒）")
-    ap.add_argument("--offline", action="append", default=[], metavar="開始:長度", help="模擬斷線，可以給多次")
+    ap.add_argument("--offline", action="append", default=[], metavar="開始:長度", help="這段時間不送請求，搭配 uplink.sh cut-app；可以給多次")
     ap.add_argument("--duration", type=float, default=0, help="跑幾秒後結束，0 是一直跑")
     a = ap.parse_args()
     env = load_env()
@@ -188,8 +186,7 @@ def main() -> None:
     nu = f"{env['IN_URL']}/~/in-cse/in-name/AE-Mailbox" if a.mode == "mailbox" else f"http://{env['APP_HOST']}:{port}/"
     app = AlarmApp(a.mode, mn, inc, nu, a.log)
     if a.mode != "mailbox":
-        app.receiver = NotificationReceiver(port=port, on_event=app.on_event)
-        app.receiver.start()
+        NotificationReceiver(port=port, on_event=app.on_event).start()
     # 建立訂閱要等 MN-CSE 送完驗證請求，比平常的請求久
     mn.timeout = inc.timeout = 15
     app.start()

@@ -8,7 +8,7 @@ services:
       OM2M_ADMIN: ${OM2M_CSE_ADMIN:?}
       OM2M_GUEST: ${OM2M_GUEST:?}
       CSE_BASE_ADDRESS: ${CSE_BASE_ADDRESS:?}
-    # 只綁在 Tailscale IP（給 MN-CSE）或 127.0.0.1（給反向代理），不直接對公網
+    # 只綁在 Tailscale IP（給 MN-CSE 和告警 App），不直接對公網
     ports: ["${CSE_BIND:-127.0.0.1}:8080:8080"]
     volumes: [indb:/om2m/database]
     tty: true

@@ -2,7 +2,7 @@
 
 | 目錄 | 機器 | 內容 |
 |---|---|---|
-| `in-cse/` | 台灣 VPS | OM2M IN-CSE 的 docker compose（已完成）；反向代理（TLS，只開 443）（待補）；IN 和 MN 之間走 Tailscale |
+| `in-cse/` | 台灣 VPS | OM2M IN-CSE 的 docker compose和信箱轉寫 AE（已完成）；IN 和 MN 之間走 Tailscale |
 | `mn-cse/` | Debian 13 Mini PC | OM2M MN-CSE 的 docker compose，註冊到 VPS 的 IN-CSE（已完成） |
 | `om2m/` | 兩台都用 | 專案版 OM2M 的 patch、Dockerfile（在容器裡套 patch 編譯，IN、MN 共用一個映像）、啟動腳本（拒絕預設帳密） |
 | `verify_deploy.py` | 部署後 | 檢查預設帳密被拒、MN 已註冊、ACP 放行通知、通知不帶管理者帳密 |

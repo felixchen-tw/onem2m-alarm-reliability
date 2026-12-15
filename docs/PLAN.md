@@ -28,10 +28,23 @@ oneM2M 的通知預設是「送出就算」：Hosting CSE 把 NOTIFY 送到 noti
 
 | 做法 | 告警怎麼到 App | 預期：App 端斷線 | 預期：場域上行斷線 |
 |---|---|---|---|
-| 直接通知（基準） | App 經 Tailscale 可達，MN-CSE 直接 HTTP NOTIFY 到 App 的 Tailscale IP | 漏接 | 漏接 |
-| 輪詢信箱 | MN 的訂閱通知轉寫進 IN-CSE 上 App 專屬的信箱 container，App 長輪詢或定期 RETRIEVE | 不漏（信箱代存） | 漏接（MN 送不到 IN；上游原版還會在連續失敗後刪訂閱） |
+| 直接通知（基準） | App 經 Tailscale 可達，MN-CSE 直接 HTTP NOTIFY 到 App 的 Tailscale IP | 約 1 分鐘內只是晚到，更久就漏接 | 約 1 分鐘內只是晚到，更久就漏接 |
+| 輪詢信箱 | MN 的訂閱通知轉寫進 IN-CSE 上 App 專屬的信箱 container，App 長輪詢或定期 RETRIEVE | 不漏（信箱代存） | 短斷線只是晚到，久了漏接（MN 送不到 IN；上游原版還會在連續失敗後刪訂閱） |
 | Discovery 主動補回 | App 重連後檢查並重建訂閱，用 Discovery 列出 ALARM 底下全部告警 URI，在 App 端依 resourceID 過濾出漏掉的，逐筆取回並去重 | 不漏 | 不漏，代價是查詢流量與補回延遲 |
 | MQTT 持久連線（選做） | MN-CSE 與 App 都連 VPS 上的 broker，QoS 1、persistent session | 不漏（broker 代存） | 取決於 MN 端 client 是否暫存 |
+
+12/15 各試跑一輪（每 5 秒一筆告警，不是正式數據）：
+
+| 做法 | 斷線 | 斷線中產生 | 漏掉 | 恢復後多久到齊 |
+|---|---|---|---|---|
+| 直接通知 | App 端 1 分鐘 | 12 筆 | 0 | 33 秒 |
+| 直接通知 | App 端 5 分鐘 | 60 筆 | 46 筆 | 沒有到齊 |
+| 直接通知 | 場域上行 1 分鐘 | 12 筆 | 0 | 33 秒 |
+| 直接通知 | 場域上行 5 分鐘 | 60 筆 | 46 筆 | 沒有到齊 |
+| Discovery 補回 | App 端 5 分鐘 | 60 筆 | 0 | 1.5 秒 |
+| Discovery 補回 | 場域上行 5 分鐘 | 60 筆 | 0 | 1.9 秒 |
+
+OM2M 自己不會重送，短斷線沒漏，推論是 Linux 的 TCP 在封包被丟掉時會自己重試連線約 67 秒：恢復前約 70 秒內產生的告警都有送到，更早的全漏。輪詢信箱的長時間斷線還沒測。
 
 Discovery 補回不依賴 CSE 實作細節：告警早已寫進 MN-CSE 的 ALARM container，只要資料在資源樹上就查得回來。
 
@@ -54,10 +67,10 @@ IN-CSE 和 MN-CSE 之間的通知用 ACP 放行：在 IN-CSE 收件的資源掛�
 | 位置 | 設備 | 節點與元件 |
 |---|---|---|
 | 家中（NAT 後） | Debian 13 Mini PC | MN-CSE（OM2M，Docker）、感測器模擬 AE ×4、告警規則 AE；場域上行斷線故障注入（iptables、tc netem） |
-| 公網 | 台灣 VPS | IN-CSE（OM2M，Docker）、TLS 反向代理（只開 443）、MQTT broker（選做） |
+| 公網 | 台灣 VPS | IN-CSE（OM2M，Docker）、信箱轉寫 AE、MQTT broker（選做） |
 | 行動網路（CGNAT 後） | Android 手機 | 告警 App AE（Termux + Python），走行動數據並裝 Tailscale；Demo 與真機驗證用，App 端斷線用飛航模式 |
 | 家中 | Windows PC（WSL） | 12/08 的 OM2M 行為實測在這台做；12/09 起開發移到 MacBook |
-| — | MacBook Air | 開發、對照實驗的告警 App（App 端斷線由腳本控制）、Demo 控制台（SSH、scrcpy 鏡像手機、OM2M 網頁介面）、數據分析 |
+| — | MacBook Air | 開發、對照實驗的告警 App、Demo 控制台（SSH、scrcpy 鏡像手機、OM2M 網頁介面）、數據分析 |
 
 ### 資源樹（MN-CSE）
 
@@ -95,7 +108,7 @@ in-cse <CSEBase>
 - **去重**：通知與補回可能同時送到同一筆告警，以 contentInstance 的 resourceID 去重，並記錄重複次數。
 - **訂閱存活檢查**：上游原版的 OM2M 連續失敗後會刪訂閱（專案版不會，但保留這個檢查，換到上游版本也能用），App 重連時檢查 `sub-app` 是否存在，不在就重建（建立時接收端必須在線，因為 OM2M 會先送驗證請求）。
 - **門檻判斷**：放在告警規則 AE，因為 `eventNotificationCriteria` 不能比較內容數值。
-- **故障注入**：App 端斷線在 App 腳本或手機上切斷；場域上行斷線在 Mini PC 用 iptables 只擋往 VPS 的埠（不要整台斷網）；`tc netem` 加延遲與掉包。全部腳本化、可重複。
+- **故障注入**：兩種斷線都在 Mini PC 用 iptables 丟封包，只擋特定的埠（不要整台斷網）。App 端斷線擋 MN-CSE 和 App 之間，場域上行斷線再加上 MN-CSE 往 IN-CSE；輪詢信箱是 App 向 VPS 拿告警，所以 App 端斷線時 App 也要停止輪詢。不用「立刻拒絕連線」來模擬，因為手機真的斷網時封包是直接消失，TCP 會重試一段時間，兩者的漏接情形不一樣；`tc netem` 加延遲與掉包。全部腳本化、可重複。
 - **部署**：IN 與 MN 各一個 docker compose，README 可一鍵重現。
 
 ## 5. 驗證計畫
@@ -106,7 +119,7 @@ in-cse <CSEBase>
 
 ### 對照實驗
 
-做法 × 斷線情境（正常、App 端斷線、場域上行斷線）× 斷線時長（30 秒、1 分鐘、5 分鐘）。每組以固定速率觸發告警（每 5 秒一筆），每種組合重複 5 次（時間不夠降為 3 次）。
+做法 × 斷線情境（正常、App 端斷線、場域上行斷線）× 斷線時長（30 秒、1 分鐘、5 分鐘）。三種時長都保留：30 秒和 1 分鐘看告警晚到多久，5 分鐘看漏掉多少。每組以固定速率觸發告警（每 5 秒一筆），每種組合重複 5 次（時間不夠降為 3 次）。
 
 完整矩陣約 135 輪，告警 App 跑在 MacBook 上，斷線的開始和長度由腳本控制，runner 可以整晚自動跑完。手機切飛航模式要人操作、時間抓不準，所以手機只做真機驗證：每種做法挑一個情境跑 3 到 5 次，確認 MacBook 上量到的結果在真的行動網路上也成立。手機上要開 `termux-wake-lock`，並把 Termux 和 Tailscale 排除在電池最佳化之外，免得省電讓 App 睡著。
 
@@ -127,7 +140,8 @@ in-cse <CSEBase>
 ## 6. 安全設計（摘要）
 
 - 改掉 OM2M 預設帳密：每台 CSE 的 `config.ini` 裡 `adminRequestingEntity` 和 `guestRequestingEntity` 都換成強密碼，值只放 `.env` 或主機上。OM2M 只在第一次初始化時用這兩個值建立預設 ACP，所以改完要用新的資料庫啟動。
-- CSE 不直接對外，只經反向代理，對外只開 443
+- CSE 不對公網開放，也不架 TLS 反向代理：IN-CSE、MN-CSE、告警 App 之間的連線都走 Tailscale，傳輸由 WireGuard 加密
+- 已知限制：OM2M 只看 AE-ID，沒有密碼，所以 Tailscale 內的裝置都能冒用別人的 AE-ID。能連到 CSE 的裝置由 Tailscale 管
 - 通知不帶管理者帳密：用專案版 OM2M，IN-CSE 和 MN-CSE 之間的通知用 ACP 放行 `/mn-cse`（acop 16，只有 NOTIFY）
 - 本機行為實測用的 `admin:admin` 只限本機，不對外
 - 每個 AE 有自己的 AE-ID：CAdmin、CPM-F1-01、CPM-F2-01、CTH-F1-01、CTH-F2-01、CAlarmRule、CAlarmApp、CViewer
@@ -135,7 +149,7 @@ in-cse <CSEBase>
   - acp-admin：CAdmin → 63
   - acp-sensor-〈裝置〉：該裝置 AE → 3（C+R）
   - acp-rule：CAlarmRule → 18（R+N）
-  - acp-alarm：CAlarmRule → 3；CAlarmApp → 50（R+N+Disc，Discovery 補回必需）
+  - acp-alarm：CAlarmRule → 3；CAlarmApp → 51（C+R+N+Disc）。Disc 給 Discovery 補回用，C 給 App 重建自己的訂閱用；OM2M 分不出「建訂閱」和「寫資料」，所以 App 也能寫入假告警
   - acp-viewer：CViewer → 34（R+Disc）
   - 所有 ACP 的 pvs：CAdmin → 63
 - 兩台都用專門的 `om2m` 帳號部署，不用 root。VPS 上 om2m 在 docker 群組；Mini PC 上還跑著其他服務，所以 MN-CSE 用 om2m 的 rootless Docker，碰不到其他容器
@@ -144,11 +158,12 @@ in-cse <CSEBase>
 
 ### W13 安全檢核清單對照
 
-出處：課程 W13 簡報第 20 頁「實務安全檢核清單（Term Project 適用）」，這份清單會出現在 Term Project 的評分表裡。Demo 前逐條對照；目前整理到第一條，其餘條目之後補上。
+出處：課程 W13 簡報第 20 頁「實務安全檢核清單（Term Project 適用）」，這份清單會出現在 Term Project 的評分表裡。Demo 前逐條對照；目前整理了身分和傳輸加密兩條，其餘條目之後補上。
 
 | 檢核項目 | 怎麼做到 | 怎麼驗證 | 狀態 |
 |---|---|---|---|
-| 沒有使用預設帳密；每個 AE 有自己的身分 | `adminRequestingEntity`、`guestRequestingEntity` 換成強密碼並用新資料庫初始化；通知不帶管理者帳密（專案版 OM2M）；每個 AE 用上面列的 AE-ID，權限由各自的 ACP 給 | 用 `admin:admin`、`guest:guest` 打 VPS 上的 CSE 都要被拒絕；抓一則通知看 `X-M2M-Origin` 是 CSE 自己的 ID；列出 AE 確認每個 AE-ID 都不一樣 | 部分完成：12/09 在 VPS 和 Mini PC 上驗證，預設帳密都回 4103，MN 送到 IN 的通知 `X-M2M-Origin` 是 `/mn-cse`（`deploy/verify_deploy.py`，證據在 `docs/evidence/deploy-20261209/`）；各 AE 身分待 12/17 |
+| 沒有使用預設帳密；每個 AE 有自己的身分 | `adminRequestingEntity`、`guestRequestingEntity` 換成強密碼並用新資料庫初始化；通知不帶管理者帳密（專案版 OM2M）；每個 AE 用上面列的 AE-ID，權限由各自的 ACP 給 | 用 `admin:admin`、`guest:guest` 打 VPS 上的 CSE 都要被拒絕；抓一則通知看 `X-M2M-Origin` 是 CSE 自己的 ID；列出 AE 確認每個 AE-ID 都不一樣 | 完成：12/09 在 VPS 和 Mini PC 上驗證，預設帳密都回 4103，MN 送到 IN 的通知 `X-M2M-Origin` 是 `/mn-cse`（`deploy/verify_deploy.py`，證據在 `docs/evidence/deploy-20261209/`）。12/15 各 AE 用自己的 AE-ID 註冊，15 項允許／拒絕檢查全過（`ae/setup_tree.py --check`） |
+| 傳輸加密（TLS；條目文字待對照簡報） | 不另外架 TLS。OM2M 的 CSE 之間寫死用 `http://`，所以把整段連線放進 Tailscale，由 WireGuard 加密；埠只綁在 Tailscale IP | 從公網連 VPS 的 8080 要連不到；手機關掉 Tailscale 後也要連不到 | 部分完成：12/15 從公網連 VPS 的 8080 連不到；手機的部分待驗證 |
 
 ## 7. 時程（12/31 W17 週四 Demo）
 
@@ -159,10 +174,8 @@ in-cse <CSEBase>
 | 12/08（二） | 專案骨架、OM2M 行為實測、決定比較的做法（已完成） |
 | 12/09（三） | VPS 架 IN-CSE；Mini PC 架 MN-CSE 並註冊；兩台走 Tailscale（已完成） |
 | 12/10（四） | 繳交 Proposal（已完成） |
-| 12/15（二下午） | 感測器模擬、告警規則 AE |
-| 12/16（三） | 告警 App（Mac 版）：直接通知、輪詢信箱、Discovery 補回 |
-| 12/17（四早上） | ACP 與各 AE 身分 |
-| 12/19（六） | 故障注入腳本；App 搬到手機 Termux；VPS 的 TLS 反向代理 |
+| 12/15（二下午） | 感測器模擬、告警規則 AE；告警 App（Mac 版）三種做法、ACP 與各 AE 身分、故障注入腳本也提前做完（已完成） |
+| 12/19（六） | App 搬到手機 Termux |
 | 12/22（二下午） | 實驗執行器、試跑一輪 |
 | 12/23（三） | 跑完整實驗矩陣（晚上讓它自動跑） |
 | 12/24（四早上） | 檢查數據、補跑失敗的組合；Mac Demo 環境 |

@@ -27,7 +27,7 @@
 
 | 設備 | 角色 |
 |---|---|
-| 台灣 VPS | IN-CSE（OM2M，Docker）、TLS 反向代理、WireGuard 中樞、MQTT broker（選做）。唯一有公網 IP 的節點 |
+| 台灣 VPS | IN-CSE（OM2M，Docker）、信箱轉寫 AE、MQTT broker（選做）。唯一有公網 IP 的節點 |
 | Debian 13 Mini PC | MN-CSE（OM2M，Docker）、感測器模擬 AE、告警規則 AE；場域上行斷線的故障注入（iptables、tc netem） |
 | Android 手機 | 告警 App AE（Termux + Python），走行動數據（CGNAT 後方） |
 | Windows PC（WSL） | 開發、OM2M 行為實測、本地重現拓樸的備案環境 |
@@ -36,7 +36,7 @@
 ## 目錄
 
 ```
-deploy/          IN-CSE、MN-CSE 的部署設定（docker compose、反向代理）
+deploy/          IN-CSE、MN-CSE 的部署設定（docker compose）
 ae/              各個 AE：感測器模擬、告警規則、告警 App
 tests/           OM2M 行為實測（第一步）
 fault-injection/ 斷線與網路劣化腳本
