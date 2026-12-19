@@ -80,17 +80,19 @@ with tempfile.TemporaryDirectory() as d:
     third.start()
     assert third.unique == 1, "App 關著的時候漏掉的，重開會補"
 assert gaps({3, 5, 6, 9, 10}) == "#4、#7-#8" and gaps({1, 2}) == "無" and gaps(set()) == "無"
+assert gaps(set(), 5, 7) == "#5-#7" and gaps({6}, 5, 8) == "#5、#7-#8", "整段沒收到也要看得出來"
+assert gaps(set(), 5, None) == "無" and gaps(set(), 5, 4) == "無", "還沒產生新告警時不算缺"
 
 with tempfile.TemporaryDirectory() as d:   # 直接通知：心跳只記斷線，不補回
     cse, log = FakeCSE(), Path(d) / "d.jsonl"
     app = AlarmApp("direct", cse, cse, "http://app/", log)
     app.start()
-    notify(app, 1)
     cse.up = False; app.tick()
     cse.alarms += [2, 3]
     cse.up = True; app.tick()
     notify(app, 4)
+    assert app.status().endswith("缺 #1-#3"), app.status()
     events = [json.loads(l).get("event") for l in log.read_text().splitlines()]
     assert "disconnected" in events and "reconnected" in events and "recovered" not in events
-    assert app.unique == 2 and app.status().endswith("缺 #2-#3"), app.status()
+    assert app.unique == 1
 print("通過")

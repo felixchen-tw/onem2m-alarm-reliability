@@ -33,12 +33,15 @@ def name(uri: str) -> str:
     return uri.rsplit("/", 1)[-1]
 
 
-def gaps(seqs: set[int]) -> str:
-    """把缺的序號寫成「#3、#7-#9」；只看目前收到的最小到最大之間。"""
-    if not seqs:
+def gaps(seqs: set[int], lo: int | None = None, hi: int | None = None) -> str:
+    """把缺的序號寫成「#3、#7-#9」。lo 是 App 啟動後的第一筆，hi 是心跳看到的最新一筆；
+    沒有這兩個就只看收到的最小到最大之間，整段都沒收到時會看不出來。"""
+    top = seqs | ({hi} if hi is not None else set())
+    if not top:
         return "無"
+    bottom = min(seqs | top) if lo is None else lo
     out, run = [], []
-    for n in sorted(set(range(min(seqs), max(seqs) + 1)) - seqs) + [None]:
+    for n in sorted(set(range(bottom, max(top) + 1)) - seqs) + [None]:
         if run and n == run[-1] + 1:
             run.append(n)
             continue
@@ -53,6 +56,8 @@ class AlarmApp:
         self.mode, self.mn, self.inc, self.nu, self.log, self.sub = mode, mn, inc, nu, log, sub
         self.seqs: set[int] = set()      # 收到的序號，畫面上用來算缺號
         self.recovered = 0               # 靠 Discovery 或信箱拿回來的筆數
+        self.lo: int | None = None       # 啟動後應該收到的第一個序號
+        self.hi: int | None = None       # 心跳看到 CSE 上最新的序號
         self.seen: set[str] = set()      # 收過的告警，用 MN-CSE 上的資源名稱（cin_…，跟 resourceID 一對一）
         self.fetched: set[str] = set()   # 拿過的 MAILBOX 項目
         self.offline = False
@@ -66,6 +71,8 @@ class AlarmApp:
                 rec = json.loads(line)
                 self.seen.update(rec.get("seen", [rec["key"]] if "key" in rec else []))
                 self.fetched.update(rec.get("fetched", [rec["box"]] if rec.get("box") else []))
+                if rec.get("event") == "baseline":
+                    self.lo = rec.get("lo")
                 if "seq" in rec and not rec["dup"]:
                     self.seqs.add(rec["seq"])
                     self.recovered += rec["via"] != "notify"
@@ -101,7 +108,7 @@ class AlarmApp:
         print(f"[{via}] #{seq} {a.get('src')} {a.get('value')} W  ｜{status}", flush=True)
 
     def status(self) -> str:
-        return f"已收 {len(self.seqs)} 筆，其中補回 {self.recovered}，缺 {gaps(self.seqs)}"
+        return f"已收 {len(self.seqs)} 筆，其中補回 {self.recovered}，缺 {gaps(self.seqs, self.lo, self.hi)}"
 
     def on_event(self, ev: dict) -> None:
         if ev["mode"] == "ok" and not ev["verification"] and ev["resource"]:
@@ -157,7 +164,9 @@ class AlarmApp:
                 if not r.ok:
                     sys.exit(f"讀不到 {cse.cse_id}/{cnt}：rsc={r.rsc} {r.error or r.body}")
                 known.update(map(name, uril(r)))
-            self.write(event="baseline", seen=sorted(self.seen), fetched=sorted(self.fetched))
+            last = self.mn.retrieve(f"{ALARM}/la")
+            self.lo = json.loads(last.res()["con"])["seq"] + 1 if last.ok else 1
+            self.write(event="baseline", lo=self.lo, seen=sorted(self.seen), fetched=sorted(self.fetched))
         if not self.subscribe(replace=True):
             sys.exit("建立訂閱失敗：確認 MN-CSE 連得到，而且 MN-CSE 連得回 APP_HOST")
         if self.mode == "discovery":
@@ -184,6 +193,13 @@ class AlarmApp:
             self._connected = True
             return
         new = name(latest.res()["ri"]).replace("-", "_") if latest.ok else None
+        if latest.ok:
+            try:   # 信箱裡的項目外面還包一層 {"key", "con"}
+                a = json.loads(latest.res()["con"])
+                seq = json.loads(a["con"])["seq"] if "key" in a else a["seq"]
+                self.hi = seq if self.hi is None else max(self.hi, seq)
+            except (KeyError, TypeError, ValueError):
+                pass
         if new in known:
             new = None
         if self.mode == "mailbox":
