@@ -15,7 +15,7 @@ oneM2M 期末專題：「斷線也不漏接：NAT 後方邊緣場域的 oneM2M �
 
 - 平台：Eclipse OM2M 1.4.1 的**專案版**，主實驗和部署都用它：上游只套用 `deploy/om2m/no-delete-subscription.patch`（連續失敗不刪訂閱）。不用課程 Lab 5 把通知發送者改成管理者的那處修改，因為那樣通知會帶著管理者帳密；IN-CSE 和 MN-CSE 之間的通知用 ACP 放行 `/mn-cse`（acop 16）。上游原版、Lab 5 修改版只當對照。
 - 帳密：部署時每台 CSE 的 `adminRequestingEntity`、`guestRequestingEntity` 都換成強密碼，放 `.env` 或主機上，改完用新資料庫初始化。`admin:admin` 只限本機實測。上游 1.5.0 只讀過原始碼、沒有實測（Discovery 支援 `cra`，其他通知行為不變），見 `docs/om2m-static-findings.md` 最後一節。HTTP 綁定、JSON，路徑格式 `/~/<cse-id>/<cse-name>/...`，`X-M2M-Origin` 帶身分，`Content-Type: application/json;ty=N`。
-- Python 3.8+（實測用 3.8.10），**優先只用標準函式庫**（告警 App 要能在 Android Termux 跑）。共用客戶端在 `tests/om2m_behavior/om2m.py`，之後會移到 `ae/`。
+- Python 3.8+（實測用 3.8.10），**優先只用標準函式庫**（告警 App 要能在 Android Termux 跑）。共用客戶端在 `ae/om2m.py`，通知接收器在 `ae/receiver.py`。
 - 設定一律從 `.env` 讀（範本 `.env.example`）。**不要把密碼、金鑰、WireGuard 設定、原始實驗資料 commit 進 git**（見 `.gitignore`）。
 - 故障注入腳本只擋特定埠，不要整台斷網（會把 SSH 一起斷掉）；每個注入都要有對應的恢復指令。
 - 實驗輸出：原始資料寫到 `experiments/raw/` 或 `results/`（不進 git），整理後的 CSV／摘要才提交。
@@ -28,7 +28,7 @@ python3 tests/om2m_behavior/run_behavior_tests.py
 # 沒有 OM2M 時用模擬 CSE 驗證腳本
 python3 tests/om2m_behavior/run_behavior_tests.py --mock
 # 單獨開通知接收器
-python3 tests/om2m_behavior/receiver.py --port 9090
+python3 ae/receiver.py --port 9090
 ```
 
 改完程式至少跑一次 `--mock` 確認沒壞。
@@ -36,7 +36,7 @@ python3 tests/om2m_behavior/receiver.py --port 9090
 ## 目錄
 
 ```
-deploy/          in-cse（VPS）、mn-cse（Mini PC）的 docker compose 與反向代理
+deploy/          in-cse（VPS）、mn-cse（Mini PC）的 docker compose
 ae/              感測器模擬、告警規則、告警 App
 tests/           OM2M 行為實測
 fault-injection/ 斷線與網路劣化腳本

@@ -15,5 +15,20 @@ services:
     tty: true
     stdin_open: true
     restart: unless-stopped
+
+  # 場域內的 AE。走容器之間的網路連 MN-CSE，所以上行斷線時照常運作
+  alarm-rule: &ae
+    image: python:3.13-alpine
+    init: true
+    command: python -B /ae/alarm_rule.py
+    environment:
+      MN_URL: http://mn-cse:8282
+      PYTHONUNBUFFERED: "1"
+    volumes: [../../ae:/ae:ro]
+    depends_on: [mn-cse]
+    restart: unless-stopped
+  sensors:
+    <<: *ae
+    command: python -B /ae/sensors.py
 volumes:
   mndb:

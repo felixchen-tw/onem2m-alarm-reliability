@@ -75,7 +75,7 @@ class CSE:
     cse_name: str = "in-name"
     origin: str = "admin:admin"
     timeout: float = 10.0
-    log: list = field(default_factory=list)   # 所有請求紀錄，方便寫進結果
+    log: list | None = field(default_factory=list)   # 所有請求紀錄，方便寫進結果；長時間執行的 AE 設成 None 不記
 
     @classmethod
     def from_env(cls, env: dict[str, str]) -> "CSE":
@@ -123,7 +123,8 @@ class CSE:
             status, hdrs, raw, err = e.code, e.headers, e.read(), None
         except (urllib.error.URLError, OSError) as e:
             resp = Resp(0, None, None, (time.perf_counter() - t0) * 1000, error=repr(e))
-            self.log.append({"method": method, "url": url, **resp.summary()})
+            if self.log is not None:
+                self.log.append({"method": method, "url": url, **resp.summary()})
             return resp
         elapsed = (time.perf_counter() - t0) * 1000
         rsc_h = hdrs.get("X-M2M-RSC") if hdrs else None
@@ -133,7 +134,8 @@ class CSE:
         except json.JSONDecodeError:
             parsed = text
         resp = Resp(status, int(rsc_h) if rsc_h and rsc_h.isdigit() else None, parsed, elapsed, err)
-        self.log.append({"method": method, "url": url, **resp.summary()})
+        if self.log is not None:
+            self.log.append({"method": method, "url": url, **resp.summary()})
         return resp
 
     def create(self, parent: str, ty: int, attrs: dict, **kw) -> Resp:
@@ -149,9 +151,9 @@ class CSE:
         return self.request("PUT", path, body={SHORT_NAME[ty]: attrs}, **kw)
 
     # ── 便利函式 ──
-    def discover(self, path: str, **filters) -> Resp:
+    def discover(self, path: str, origin: str | None = None, **filters) -> Resp:
         q = {"fu": 1, **filters}
-        return self.retrieve(path, query=q)
+        return self.retrieve(path, query=q, origin=origin)
 
     def exists(self, path: str) -> bool | None:
         r = self.retrieve(path)

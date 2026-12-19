@@ -30,7 +30,7 @@ import traceback
 from datetime import datetime
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[2] / "ae")]
 
 from om2m import CSE, TY_AE, TY_CIN, TY_CNT, TY_PCH, TY_SUB, Resp, load_env, uril  # noqa: E402
 from receiver import NotificationReceiver  # noqa: E402
