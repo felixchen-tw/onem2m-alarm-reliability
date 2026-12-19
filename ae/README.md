@@ -20,4 +20,6 @@ App 在 repo 根目錄的 `.env` 填好 `MN_URL`、`IN_URL`、`APP_HOST`（這�
 python3 ae/alarm_app.py --mode discovery --log results/app.jsonl
 ```
 
+Demo 時要在同一台並排兩個 App（例如直接通知和 Discovery 補回），各給不同的 `--name` 和 `--port`（9090～9099），兩邊的訂閱就不會互相蓋掉。畫面每收到一筆會顯示已收幾筆、其中幾筆是補回的、還缺哪些序號。App 結束時會刪掉自己的訂閱。
+
 模擬 App 端斷線時，在 Mini PC 跑 `fault-injection/uplink.sh cut-app 60`，MN-CSE 和 App 之間的封包會被丟掉。輪詢信箱還要加上 `--offline 30:60`（第 30 秒起 60 秒不送請求），因為 App 是向 VPS 拿告警，Mini PC 擋不到那一段。

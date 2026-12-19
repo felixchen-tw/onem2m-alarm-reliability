@@ -8,7 +8,7 @@
 #   uplink.sh status
 #
 # 規則只加在 om2m 的 rootless Docker 自己的網路命名空間裡，主機的網路、SSH 和其他服務都碰不到。
-# 擋的是 MN-CSE 對外的連線：送往 IN-CSE（8080）、App（9090），以及外面連進 MN-CSE（8282）。
+# 擋的是 MN-CSE 對外的連線：送往 IN-CSE（8080）、App（9090～9099，同一台可以開好幾個 App），以及外面連進 MN-CSE（8282）。
 # 場域內的感測器、告警規則走容器之間的網路，斷線時照常產生告警。
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -31,7 +31,7 @@ restore() {
 
 case "${1:-}" in
   cut|cut-app)
-    ports=8080,9090; [ "$1" = cut-app ] && ports=9090
+    ports=8080,9090:9099; [ "$1" = cut-app ] && ports=9090:9099
     [[ "${2:-1}" =~ ^[0-9]+$ ]] || { echo "秒數要是整數" >&2; exit 1; }
     restore
     ns iptables -N $CHAIN

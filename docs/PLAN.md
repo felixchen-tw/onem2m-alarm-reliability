@@ -85,7 +85,7 @@ mn-cse <CSEBase>
 ├─ AE-THSensor-F1-01 / F2-01   溫溼度
 └─ AE-AlarmRule <AE>
    └─ ALARM <container>    超標事件，mni=1000，mia=30 天
-      └─ sub-app <subscription>
+      └─ sub-app-〈名稱〉 <subscription>   每個 App 一個，同一台並排兩個也不會互相蓋掉
            nu  = 告警 App（依做法而定）
            enc = net:[3]（只通知新增子資源）
 
@@ -106,7 +106,7 @@ in-cse <CSEBase>
 
 - **Discovery 補回**：App 記下已收到的 resourceID 集合與最後 `ct`；重連後送 `fu=1&ty=4` 到 ALARM（OM2M 忽略 `cra`，所以不帶），取得全部 URI 清單，對不在集合裡的逐筆 RETRIEVE（兩階段）。清單大小由 ALARM 的 `mni` 控制。
 - **去重**：通知與補回可能同時送到同一筆告警，以 contentInstance 的 resourceID 去重，並記錄重複次數。
-- **訂閱存活檢查**：上游原版的 OM2M 連續失敗後會刪訂閱（專案版不會，但保留這個檢查，換到上游版本也能用），App 重連時檢查 `sub-app` 是否存在，不在就重建（建立時接收端必須在線，因為 OM2M 會先送驗證請求）。
+- **訂閱存活檢查**：上游原版的 OM2M 連續失敗後會刪訂閱（專案版不會，但保留這個檢查，換到上游版本也能用），App 重連時檢查自己的訂閱是否存在，不在就重建（建立時接收端必須在線，因為 OM2M 會先送驗證請求）。
 - **門檻判斷**：放在告警規則 AE，因為 `eventNotificationCriteria` 不能比較內容數值。
 - **故障注入**：兩種斷線都在 Mini PC 用 iptables 丟封包，只擋特定的埠（不要整台斷網）。App 端斷線擋 MN-CSE 和 App 之間，場域上行斷線再加上 MN-CSE 往 IN-CSE；輪詢信箱是 App 向 VPS 拿告警，所以 App 端斷線時 App 也要停止輪詢。不用「立刻拒絕連線」來模擬，因為手機真的斷網時封包是直接消失，TCP 會重試一段時間，兩者的漏接情形不一樣；`tc netem` 加延遲與掉包。全部腳本化、可重複。
 - **部署**：IN 與 MN 各一個 docker compose，README 可一鍵重現。

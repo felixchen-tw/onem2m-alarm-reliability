@@ -6,8 +6,10 @@
 
 設定從環境變數或 .env 讀：MN_URL、IN_URL（CSE 的 Tailscale 網址）、APP_HOST（這台的 Tailscale IP）、APP_PORT。
 每收到一筆就寫一行 JSON 到 --log，重開同一個 log 會接著用，不會把收過的再算一次。
+同一台要同時開兩個 App（Demo 時並排比較），各給不同的 --name 和 --port，訂閱就不會互相蓋掉。
 
   python3 ae/alarm_app.py --mode discovery --log results/app.jsonl
+  python3 ae/alarm_app.py --mode direct --name direct --port 9091 --log results/direct.jsonl   # 另開一個並排
   python3 ae/alarm_app.py --mode mailbox --log results/run1.jsonl --offline 30:60 --duration 180   # 第 30 秒起 60 秒不送請求
 """
 from __future__ import annotations
@@ -31,9 +33,26 @@ def name(uri: str) -> str:
     return uri.rsplit("/", 1)[-1]
 
 
+def gaps(seqs: set[int]) -> str:
+    """把缺的序號寫成「#3、#7-#9」；只看目前收到的最小到最大之間。"""
+    if not seqs:
+        return "無"
+    out, run = [], []
+    for n in sorted(set(range(min(seqs), max(seqs) + 1)) - seqs) + [None]:
+        if run and n == run[-1] + 1:
+            run.append(n)
+            continue
+        if run:
+            out.append(f"#{run[0]}" if len(run) == 1 else f"#{run[0]}-#{run[-1]}")
+        run = [n]
+    return "、".join(out) or "無"
+
+
 class AlarmApp:
-    def __init__(self, mode: str, mn: CSE, inc: CSE, nu: str, log: Path):
-        self.mode, self.mn, self.inc, self.nu, self.log = mode, mn, inc, nu, log
+    def __init__(self, mode: str, mn: CSE, inc: CSE, nu: str, log: Path, sub: str = "sub-app"):
+        self.mode, self.mn, self.inc, self.nu, self.log, self.sub = mode, mn, inc, nu, log, sub
+        self.seqs: set[int] = set()      # 收到的序號，畫面上用來算缺號
+        self.recovered = 0               # 靠 Discovery 或信箱拿回來的筆數
         self.seen: set[str] = set()      # 收過的告警，用 MN-CSE 上的資源名稱（cin_…，跟 resourceID 一對一）
         self.fetched: set[str] = set()   # 拿過的 MAILBOX 項目
         self.offline = False
@@ -47,6 +66,9 @@ class AlarmApp:
                 rec = json.loads(line)
                 self.seen.update(rec.get("seen", [rec["key"]] if "key" in rec else []))
                 self.fetched.update(rec.get("fetched", [rec["box"]] if rec.get("box") else []))
+                if "seq" in rec and not rec["dup"]:
+                    self.seqs.add(rec["seq"])
+                    self.recovered += rec["via"] != "notify"
         log.parent.mkdir(parents=True, exist_ok=True)
 
     def write(self, **rec) -> None:
@@ -71,8 +93,15 @@ class AlarmApp:
             self.dups += dup
             self.unique += not dup
             self.write(key=key, seq=seq, t_gen=t_gen, via=via, dup=dup, box=box)
-        if not dup:
-            print(f"[{via}] #{seq} {a.get('src')} {a.get('value')} W", flush=True)
+            if dup:
+                return
+            self.seqs.add(seq)
+            self.recovered += via != "notify"
+            status = self.status()
+        print(f"[{via}] #{seq} {a.get('src')} {a.get('value')} W  ｜{status}", flush=True)
+
+    def status(self) -> str:
+        return f"已收 {len(self.seqs)} 筆，其中補回 {self.recovered}，缺 {gaps(self.seqs)}"
 
     def on_event(self, ev: dict) -> None:
         if ev["mode"] == "ok" and not ev["verification"] and ev["resource"]:
@@ -103,9 +132,9 @@ class AlarmApp:
             self.accept(name(uri), con, "discovery")
         return True
 
-    # ── 訂閱：同一時間只留一個 sub-app，nu 依做法而定 ──
+    # ── 訂閱：每個 App 一個，名稱用 --name 區分，nu 依做法而定 ──
     def subscribe(self, replace: bool) -> bool:
-        path = f"{ALARM}/sub-app"
+        path = f"{ALARM}/{self.sub}"
         exists = self.mn.exists(path)
         if exists is None:
             return False
@@ -116,7 +145,7 @@ class AlarmApp:
         acp = self.mn.retrieve("acp-sub-app")
         if not acp.ok:
             return False
-        r = self.mn.create(ALARM, TY_SUB, {"rn": "sub-app", "nu": [self.nu], "nct": 1, "enc": {"net": [3]},
+        r = self.mn.create(ALARM, TY_SUB, {"rn": self.sub, "nu": [self.nu], "nct": 1, "enc": {"net": [3]},
                                            "acpi": [acp.res()["ri"]]})
         self.write(event="subscribe", rsc=r.rsc)
         return r.ok
@@ -134,16 +163,25 @@ class AlarmApp:
         if self.mode == "discovery":
             self.sync(self.mn, ALARM, self.seen)
 
+    def unsubscribe(self) -> None:
+        """結束時把自己的訂閱刪掉，免得 MN-CSE 一直往已經關掉的 App 送通知。"""
+        self.mn.delete(f"{ALARM}/{self.sub}")
+
     def tick(self) -> None:
-        """每隔一段時間做一次；直接通知沒有事要做。"""
-        if self.mode == "direct":
-            return
+        """每隔一段時間做一次。直接通知的心跳只記斷線和恢復的時間，不補回。"""
         cse, cnt, known = (self.inc, MAILBOX, self.fetched) if self.mode == "mailbox" else (self.mn, ALARM, self.seen)
         latest = None if self.offline else cse.retrieve(f"{cnt}/la")
         if latest is None or not (latest.ok or latest.rsc == 4004):
             if self._connected:
                 self.write(event="disconnected")
+                print(f"⚠ 斷線  ｜{self.status()}", flush=True)
             self._connected = False
+            return
+        if self.mode == "direct":
+            if not self._connected:
+                self.write(event="reconnected")
+                print(f"✓ 恢復連線（直接通知不補回）  ｜{self.status()}", flush=True)
+            self._connected = True
             return
         new = name(latest.res()["ri"]).replace("-", "_") if latest.ok else None
         if new in known:
@@ -164,6 +202,8 @@ class AlarmApp:
         self._connected = True
         if need and self.mode == "discovery":
             self.write(event="recovered")
+        if back:
+            print(f"✓ 恢復連線  ｜{self.status()}", flush=True)
 
     def set_offline(self, off: bool) -> None:
         """App 端斷線時停止往外送請求；通知那一半由 Mini PC 的 uplink.sh cut-app 丟封包。"""
@@ -177,14 +217,16 @@ def main() -> None:
     ap.add_argument("--log", type=Path, default=Path("results/app.jsonl"))
     ap.add_argument("--interval", type=float, default=2, help="輪詢或心跳間隔（秒）")
     ap.add_argument("--offline", action="append", default=[], metavar="開始:長度", help="這段時間不送請求，搭配 uplink.sh cut-app；可以給多次")
+    ap.add_argument("--name", help="訂閱名稱 sub-app-<名稱>，預設是 --mode")
+    ap.add_argument("--port", type=int, help="接收通知的埠，預設讀 APP_PORT")
     ap.add_argument("--duration", type=float, default=0, help="跑幾秒後結束，0 是一直跑")
     a = ap.parse_args()
     env = load_env()
-    port = int(env.get("APP_PORT", "9090"))
+    port = a.port or int(env.get("APP_PORT", "9090"))
     mn = CSE(env["MN_URL"], "mn-cse", "mn-name", "CAlarmApp", timeout=2, log=None)
     inc = CSE(env["IN_URL"], "in-cse", "in-name", "CAlarmApp", timeout=2, log=None)
     nu = f"{env['IN_URL']}/~/in-cse/in-name/AE-Mailbox" if a.mode == "mailbox" else f"http://{env['APP_HOST']}:{port}/"
-    app = AlarmApp(a.mode, mn, inc, nu, a.log)
+    app = AlarmApp(a.mode, mn, inc, nu, a.log, f"sub-app-{a.name or a.mode}")
     if a.mode != "mailbox":
         NotificationReceiver(port=port, on_event=app.on_event).start()
     # 建立訂閱要等 MN-CSE 送完驗證請求，比平常的請求久
@@ -206,7 +248,8 @@ def main() -> None:
             time.sleep(a.interval)
     except KeyboardInterrupt:
         pass
-    print(f"結束：收到 {app.unique} 筆，重複 {app.dups} 筆")
+    app.unsubscribe()
+    print(f"結束：{app.status()}，重複 {app.dups} 筆")
 
 
 if __name__ == "__main__":

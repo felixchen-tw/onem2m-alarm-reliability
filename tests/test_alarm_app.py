@@ -5,7 +5,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ae"))
-from alarm_app import AlarmApp  # noqa: E402
+from alarm_app import AlarmApp, gaps  # noqa: E402
 from om2m import Resp  # noqa: E402
 
 
@@ -79,4 +79,18 @@ with tempfile.TemporaryDirectory() as d:
     third = AlarmApp("discovery", cse, cse, "http://app/", log)
     third.start()
     assert third.unique == 1, "App 關著的時候漏掉的，重開會補"
+assert gaps({3, 5, 6, 9, 10}) == "#4、#7-#8" and gaps({1, 2}) == "無" and gaps(set()) == "無"
+
+with tempfile.TemporaryDirectory() as d:   # 直接通知：心跳只記斷線，不補回
+    cse, log = FakeCSE(), Path(d) / "d.jsonl"
+    app = AlarmApp("direct", cse, cse, "http://app/", log)
+    app.start()
+    notify(app, 1)
+    cse.up = False; app.tick()
+    cse.alarms += [2, 3]
+    cse.up = True; app.tick()
+    notify(app, 4)
+    events = [json.loads(l).get("event") for l in log.read_text().splitlines()]
+    assert "disconnected" in events and "reconnected" in events and "recovered" not in events
+    assert app.unique == 2 and app.status().endswith("缺 #2-#3"), app.status()
 print("通過")
