@@ -19,6 +19,8 @@ deploy/**/wireguard/
 experiments/raw/
 experiments/runs/
 results/
+# 整理後的實驗摘要要提交
+!experiments/results/
 *.pcap
 *.pcapng
 *.jsonl
