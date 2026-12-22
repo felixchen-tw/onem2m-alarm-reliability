@@ -20,3 +20,16 @@ python3 experiments/run_matrix.py --only discovery-uplink-300 --reps 1
 每組一列寫進 `results/summary.csv`：產生、收到、漏掉、重複的筆數，補齊時間（斷線中產生的告警全部到齊、距離恢復的秒數；有漏就留空），以及斷線以外告警的延遲 p50、p95。原始紀錄在 `raw/<組名>/`，不進 git。
 
 延遲是 Mac 的收到時間減掉 Mini PC 的產生時間，兩台都靠 NTP 校時。
+
+## 原始紀錄的備份
+
+原始紀錄不進 git，12/22 跑完後備份了一份到 Mini PC：
+
+- 位置：Mini PC 的 `om2m` 帳號底下 `~/backups/raw-20261222.tar.gz`（約 1 MB，壓縮前約 4.7 MB）
+- SHA-256：`c0d4f81862659b6dc10fae0d4636f219de4b47379980873ed6ad9c9eb346c5d4`
+- 內容：
+  - `experiments/raw/`：12/22 完整實驗的 105 組，每組一個資料夾，裡面有 `app.jsonl`（App 收到的每一筆告警與斷線、重連事件）、`app.out`（App 的畫面輸出）、`fault.json`（這組斷線和恢復的時間點）
+  - `results/smoke/`：12/15 到 12/19 手動試跑的紀錄，`docs/PLAN.md` 的試跑結果表就是從這裡整理的
+- 另外，每次斷線和恢復的完整紀錄一直寫在 Mini PC 的 `~/onem2m/results/faults.jsonl`，沒有放進備份檔
+
+還原：在 repo 根目錄執行 `ssh mini-pc-om2m 'cat ~/backups/raw-20261222.tar.gz' | tar xzf -`。
