@@ -1,6 +1,6 @@
 # 斷線也不漏接：NAT 後方邊緣場域的 oneM2M 告警可靠遞送
 
-物聯網核心網路技術 期末專題（一人組）
+物聯網核心網路技術 期末專題
 
 這個專題要處理的情況是：場域躲在 NAT 後面、對外網路會斷，MN-CSE 發出的超標告警在送到手機 App 的途中遇到斷線，不能就這樣消失。我也要量出做到「零漏接」得多付多少延遲和流量。
 
@@ -14,8 +14,8 @@
 
 | 做法 | 告警怎麼到 App |
 |---|---|
-| 直接通知（基準） | App 透過 WireGuard 連進來，CSE 直接用 HTTP NOTIFY 推給它 |
-| 輪詢信箱 | 告警轉寫進 IN-CSE 上 App 專屬的信箱 container，App 長輪詢或定期取回 |
+| 直接通知（基準） | App 透過 Tailscale 連進來，CSE 直接用 HTTP NOTIFY 推給它 |
+| 輪詢信箱 | 告警轉寫進 IN-CSE 上 App 專屬的信箱 container，App 每 2 秒取回一次 |
 | Discovery 主動補回 | App 重新連上後，先確認訂閱還在（不在就重建），再用 Discovery 列出所有告警，挑出還沒收過的取回；重複的依 resourceID 去掉 |
 | MQTT 持久連線（選做） | MN-CSE 與 App 都連 VPS 上的 broker，QoS 1 |
 
@@ -29,9 +29,8 @@
 |---|---|
 | 台灣 VPS | IN-CSE（OM2M，Docker）、信箱轉寫 AE、MQTT broker（選做）。唯一有公網 IP 的節點 |
 | Debian 13 Mini PC | MN-CSE（OM2M，Docker）、感測器模擬 AE、告警規則 AE；場域上行斷線的故障注入（iptables、tc netem） |
-| Android 手機 | 告警 App AE（Termux + Python），走行動數據（CGNAT 後方） |
-| Windows PC（WSL） | 開發、OM2M 行為實測、本地重現拓樸的備案環境 |
-| MacBook Air | Demo 控制台（SSH、scrcpy 鏡像手機）、數據分析 |
+| Android 手機 | 告警 App AE（Termux + Python），走行動數據（CGNAT 後方），透過 Tailscale 連到兩台 CSE |
+| MacBook | 開發、跑實驗矩陣、Demo 控制台（SSH、scrcpy 鏡像手機）、數據分析。OM2M 不在 Mac 上編，改在 Mini PC 的 Docker 裡編譯 |
 
 ## 目錄
 
@@ -51,8 +50,10 @@ docs/            實測紀錄、規格對照
 - [x] OM2M 1.4.1 原始碼層級的靜態檢查，見 [docs/om2m-static-findings.md](docs/om2m-static-findings.md)
 - [x] OM2M 行為實測腳本，見 [tests/om2m_behavior/](tests/om2m_behavior/)
 - [x] 在 WSL 的 OM2M 上跑完行為實測、填好規格對照表（測的是專案版 OM2M，只改「連續失敗不刪訂閱」，見 [deploy/om2m/](deploy/om2m/README.md)；證據在 [docs/evidence/om2m-behavior-20261209-project/](docs/evidence/om2m-behavior-20261209-project/README.md)），也依結果決定了要比較哪些做法
-- [ ] VPS 與 Mini PC 部署、跨公網註冊
-- [ ] 各做法實作、故障注入、實驗矩陣
+- [x] VPS 的 IN-CSE 與 Mini PC 的 MN-CSE 部署完成，兩台之間和手機都走 Tailscale，埠只開在 Tailscale 上
+- [x] 三種做法實作、故障注入、實驗執行器，見 [experiments/](experiments/README.md)
+- [x] 12/22 跑完完整實驗：3 種做法 × 3 種斷線情境 × 3 種時長，共 5 輪 105 組，摘要在 [experiments/results/summary.csv](experiments/results/summary.csv)
+- [x] 課程 W13 安全檢核表逐條對照，見 [docs/PLAN.md](docs/PLAN.md) 第 6 節
 - [ ] 分析與 Demo
 
 ## 快速開始：OM2M 行為實測
@@ -70,3 +71,11 @@ python3 tests/om2m_behavior/run_behavior_tests.py --mock
 ```
 
 詳見 [tests/om2m_behavior/README.md](tests/om2m_behavior/README.md)。
+
+部署好兩台 CSE 之後，跑完整實驗：
+
+```bash
+python3 experiments/run_matrix.py --reps 5
+```
+
+流程和輸出見 [experiments/README.md](experiments/README.md)。

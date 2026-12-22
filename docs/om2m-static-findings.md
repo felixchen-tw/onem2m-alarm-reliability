@@ -64,6 +64,16 @@ Discovery 補回要改成：用 `fu=1&ty=4` 拿到全部 URI，再在 App 端依
 `Notifier.performVerificationRequest`：若 notificationURI 不等於建立者自己，OM2M 會先送一個 `vrq=true` 的 NOTIFY，
 失敗就讓建立訂閱失敗。所以**建立訂閱時接收端必須在線**，App 斷線中無法重建訂閱，要等連上後再建。
 
+## 7. container 的 mbs、mia 和訂閱的 exc：存下來，但沒有作用
+
+原始碼裡，新增 contentInstance 時只檢查 `mni`；`mbs`、`mia` 只在建立或更新 container 時存下來，送通知時也沒有遞減 `exc`。12/22 在 Mini PC 的 MN-CSE 上用一個暫時的 container 實測（`tests/om2m_behavior/limits_check.py`，結果在 `docs/evidence/limits-20261222/`），三個都沒有作用：
+
+- `mbs` 設 200 位元組，連寫 4 筆，`cbs` 到 316 位元組，每筆都回 2001，舊的也沒被刪
+- `mia` 設 5 秒，10 秒後 4 筆都還在
+- 訂閱的 `exc` 設 2，連寫 4 筆，4 筆都送出通知，訂閱也沒被刪；讀回訂閱時也沒有 `exc`
+
+所以在 OM2M 1.4.1 上，擋住資源耗盡的只有 `mni`。每種只測了一次。
+
 ## 實測對照表
 
 測的是專案版 IN-CSE：上游 1.4.1（commit `da120910`，Jetty 8.1.16）只套用 [no-delete-subscription.patch](../deploy/om2m/no-delete-subscription.patch)。

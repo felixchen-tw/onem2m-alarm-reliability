@@ -1,0 +1,9 @@
+{
+ "date": "2026-12-22",
+ "target": "Mini PC 上的 MN-CSE（專案版 OM2M 1.4.1）",
+ "script": "tests/om2m_behavior/limits_check.py",
+ "mbs": {"mbs": 200, "cbs": 316, "cni": 4, "rsc": [2001, 2001, 2001, 2001], "enforced": false},
+ "mia": {"mia": 5, "cni_after_10s": 4, "enforced": false},
+ "exc": {"exc": 2, "notifications": 4, "sub_still_exists": true, "exc_after": null, "enforced": false},
+ "note": "第一次執行時建立訂閱回 4004，重跑一次就正常，原因沒有查。exc_after 是 null：OM2M 讀回訂閱時沒有帶 exc。"
+}
