@@ -167,12 +167,20 @@ in-cse <CSEBase>
 
 ### W13 安全檢核清單對照
 
-出處：課程 W13 簡報第 20 頁「實務安全檢核清單（Term Project 適用）」，這份清單會出現在 Term Project 的評分表裡。Demo 前逐條對照；目前整理了身分和傳輸加密兩條，其餘條目之後補上。
+出處：課程 W13 簡報第 21 頁「實務安全檢核清單（Term Project 適用）」，這份清單會出現在 Term Project 的評分表裡。12/22 逐條對照完，能實測的都實測過；mbs、mia、exc 的實測腳本是 `tests/om2m_behavior/limits_check.py`，結果在 `docs/evidence/limits-20261222/`。
 
 | 檢核項目 | 怎麼做到 | 怎麼驗證 | 狀態 |
 |---|---|---|---|
 | 沒有使用預設帳密；每個 AE 有自己的身分 | `adminRequestingEntity`、`guestRequestingEntity` 換成強密碼並用新資料庫初始化；通知不帶管理者帳密（專案版 OM2M）；每個 AE 用上面列的 AE-ID，權限由各自的 ACP 給 | 用 `admin:admin`、`guest:guest` 打 VPS 上的 CSE 都要被拒絕；抓一則通知看 `X-M2M-Origin` 是 CSE 自己的 ID；列出 AE 確認每個 AE-ID 都不一樣 | 完成：12/09 在 VPS 和 Mini PC 上驗證，預設帳密都回 4103，MN 送到 IN 的通知 `X-M2M-Origin` 是 `/mn-cse`（`deploy/verify_deploy.py`，證據在 `docs/evidence/deploy-20261209/`）。12/15 各 AE 用自己的 AE-ID 註冊，15 項允許／拒絕檢查全過（`ae/setup_tree.py --check`） |
-| 傳輸加密（TLS；條目文字待對照簡報） | 不另外架 TLS。OM2M 的 CSE 之間寫死用 `http://`，所以把整段連線放進 Tailscale，由 WireGuard 加密；埠只綁在 Tailscale IP | 從公網連 VPS 的 8080 要連不到；手機關掉 Tailscale 後也要連不到 | 部分完成：12/15 從公網連 VPS 的 8080 連不到；手機的部分待驗證 |
+| 金鑰或憑證不在程式碼中，且已加入 .gitignore | 帳密只放各主機的 `.env`（權限 600），repo 只有空白範本 `.env.example`；`.gitignore` 擋掉 `.env`、金鑰、憑證、WireGuard 設定 | 用 `git check-ignore` 確認三個 `.env` 都被擋；掃過整個 git 歷史，只找到空白範本 | 完成（12/22） |
+| 每個 container 都有明確的 acpi，不依賴預設政策 | `ae/setup_tree.py` 建立每個 AE 和 container 時都指定 acpi | 用管理者身分讀回：MN-CSE 的 5 個 AE、7 個 container，IN-CSE 的 2 個 AE 和 MAILBOX 都掛著自己的 ACP | 完成（12/22）。例外是 OM2M 自帶的範例 AE `SDT_IPE`，只用預設 ACP |
+| 最小權限：訂閱者只有 50，訪客只有 34，寫入者不給 DELETE | 見上面的 ACP 清單。CViewer 34；感測器 3、告警規則 3、CMailbox 1，寫入者都沒有 DELETE | 讀回 8 個 ACP 的 pv；`ae/setup_tree.py --check` 的 15 項允許／拒絕全過 | 完成，有一處偏離：App 在 ALARM 是 51 而不是 50，多了建立，才能自己重建訂閱；代價是 App 也能寫入假告警 |
+| selfPrivileges 保留了管理員身分 | 每個 ACP 的 pvs 都給管理者 63 | 讀回 8 個 ACP，pvs 都有管理者 63 | 完成（12/22） |
+| 至少在對外的介面啟用 TLS（若環境允許） | 不另外架 TLS。OM2M 的 CSE 之間寫死用 `http://`，所以把整段連線放進 Tailscale，由 WireGuard 加密；埠只綁在 Tailscale IP | 從公網連 VPS 的 8080 要連不到；手機關掉 Tailscale 後也要連不到 | 部分完成：12/15 從公網連 VPS 的 8080 連不到；手機的部分待驗證 |
+| 說明哪些段落是明文、風險為何 | 跨主機的連線（MN-CSE 到 IN-CSE、CSE 到 App）都走 Tailscale，有加密。明文 HTTP 只在同一台主機的 Docker 網路裡：Mini PC 上感測器、告警規則到 MN-CSE，VPS 上信箱轉寫到 IN-CSE | 對照 compose 設定與實際連線位址 | 完成（12/22）。風險：主機被入侵就看得到明文；而且 OM2M 只看 AE-ID 不驗密碼，Tailscale 內的裝置都能冒用別人的 AE-ID |
+| 訂閱設有 enc 過濾與 exc 上限，避免通知風暴 | 所有訂閱都設 `enc` 只通知新增的 contentInstance（net 3）。exc 沒設，因為 OM2M 1.4.1 不執行它 | 實測：訂閱設 exc 2、連寫 4 筆，4 筆都送出通知，訂閱也還在 | 部分完成：enc 有效；exc 是 OM2M 和規格的落差。通知量改靠告警規則 AE 只在超過門檻時寫入 |
+| container 設有 mni / mbs / mia，避免資源耗盡 | 每個 container 都設 mni；mbs、mia 也設了，但 OM2M 1.4.1 不執行 | 實測：mni 有效；mbs 設 200 位元組，寫到 316 位元組都沒被擋或刪掉；mia 設 5 秒，10 秒後 4 筆都還在 | 部分完成：真正擋住資源耗盡的只有 mni；mbs、mia 是 OM2M 和規格的落差 |
+| 關鍵操作有記錄，事後可追查誰在何時做了什麼 | OM2M 的 `log.out` 會記每個請求的時間、操作、目標、發起身分和結果碼 | 讀過 MN-CSE 的 log：AE 的每次讀寫都看得到 `from=` 和結果碼 | 部分完成。限制：log 只留 10 MB 兩份，大約 15 小時就被覆蓋；而且管理者身分是 `帳號:密碼`，密碼會明文寫進 log |
 
 ## 7. 時程（12/31 W17 週四 Demo）
 

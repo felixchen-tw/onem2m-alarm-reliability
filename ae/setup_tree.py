@@ -21,15 +21,20 @@ METERS = [rn for rn in SENSORS if "PowerMeter" in rn]
 
 
 def ensure(cse: CSE, parent: str, ty: int, attrs: dict, origin: str | None = None) -> str:
-    """建立資源並回傳 resourceID；已經存在就沿用，ACP 則更新成目前的權限。"""
+    """建立資源並回傳 resourceID；已經存在就沿用，ACP 和 container 則更新成目前的設定。"""
     path = f"{parent}/{attrs['rn']}" if parent else attrs["rn"]
     r = cse.create(parent, ty, attrs, origin=origin)
-    if r.rsc == 4105 and ty == TY_ACP:
+    if r.rsc == 4105 and ty in (TY_ACP, TY_CNT):
         r = cse.update(path, ty, {k: v for k, v in attrs.items() if k != "rn"})
     if not r.ok and r.rsc != 4105:
         sys.exit(f"建立 {cse.cse_id}/{path} 失敗：http={r.http} rsc={r.rsc} {r.body or r.error}")
     print(f"{'沿用' if r.rsc == 4105 else '完成'} {cse.cse_id}/{path}")
     return cse.retrieve(path).res()["ri"]
+
+
+def limits(mni: int, days: int) -> dict:
+    # OM2M 1.4.1 只執行 mni，mbs、mia 存下來但沒有作用（tests/om2m_behavior/limits_check.py），照規格還是設上
+    return {"mni": mni, "mbs": 1_000_000, "mia": days * 86400}
 
 
 def acp(cse: CSE, rn: str, rules: dict[str, int], self_rules: dict[str, int] | None = None) -> str:
@@ -45,15 +50,15 @@ def build(mn: CSE, inc: CSE, rule_url: str, mailbox_url: str) -> None:
     for rn, aei in SENSORS.items():
         ids = admin + [viewer, acp(mn, f"acp-sensor-{aei[1:]}", {aei: C | R})]
         ensure(mn, "", TY_AE, {"rn": rn, "api": "sensor", "rr": False, "acpi": ids}, origin=aei)
-        ensure(mn, rn, TY_CNT, {"rn": "DATA", "mni": 1440, "acpi": ids})
+        ensure(mn, rn, TY_CNT, {"rn": "DATA", **limits(1440, 2), "acpi": ids})
         if rn in METERS:
-            ensure(mn, rn, TY_CNT, {"rn": "ENERGY", "mni": 1000, "acpi": ids})
+            ensure(mn, rn, TY_CNT, {"rn": "ENERGY", **limits(1000, 30), "acpi": ids})
     rule = acp(mn, "acp-rule", {"CAlarmRule": R | N})
     ensure(mn, "", TY_AE, {"rn": "AE-AlarmRule", "api": "alarm-rule", "rr": True, "acpi": admin + [rule, viewer]},
            origin="CAlarmRule")
     # App 要在重連時重建自己的訂閱，所以在 ALARM 上需要 C；OM2M 分不出「建訂閱」和「寫資料」的 C
     alarm = acp(mn, "acp-alarm", {"CAlarmRule": C | R, "CAlarmApp": C | R | N | DISC})
-    ensure(mn, "AE-AlarmRule", TY_CNT, {"rn": "ALARM", "mni": 1000, "mia": 30 * 86400,
+    ensure(mn, "AE-AlarmRule", TY_CNT, {"rn": "ALARM", **limits(1000, 30),
                                        "acpi": admin + [alarm, viewer]})
     # 只掛在 App 的訂閱上；self 權限讓 App 讀得到這個 ACP 的 resourceID
     acp(mn, "acp-sub-app", {"CAlarmApp": R | U | D}, {"CAlarmApp": R})
@@ -70,7 +75,7 @@ def build(mn: CSE, inc: CSE, rule_url: str, mailbox_url: str) -> None:
                             "acpi": admin + [notify]}, origin="CMailbox")
     ensure(inc, "", TY_AE, {"rn": "AE-AlarmApp", "api": "alarm-app", "rr": False, "acpi": admin + [app]},
            origin="CAlarmApp")
-    ensure(inc, "AE-AlarmApp", TY_CNT, {"rn": "MAILBOX", "mni": 1000, "acpi": admin + [mailbox]})
+    ensure(inc, "AE-AlarmApp", TY_CNT, {"rn": "MAILBOX", **limits(1000, 30), "acpi": admin + [mailbox]})
 
 
 def check(mn: CSE, inc: CSE) -> bool:
