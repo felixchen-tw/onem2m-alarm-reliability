@@ -35,6 +35,8 @@ class _Handler(BaseHTTPRequestHandler):
         rx = self.server.owner
         length = int(self.headers.get("Content-Length") or 0)
         raw = self.rfile.read(length) if length else b""
+        rx.traffic["requests"] += 1
+        rx.traffic["bytes"] += len(self.requestline) + len(str(self.headers)) + len(raw)
         try:
             body = json.loads(raw) if raw else None
         except json.JSONDecodeError:
@@ -87,6 +89,7 @@ class NotificationReceiver:
         self._thread: threading.Thread | None = None
         self._blackhole = threading.Event()
         self.mode = "ok"
+        self.traffic = {"requests": 0, "bytes": 0}   # 收到的通知數與位元組（不含回應）
 
     # ── 控制 ──
     def start(self) -> None:

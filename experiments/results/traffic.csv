@@ -1,0 +1,7 @@
+run,rep,mode,scenario,outage_s,generated,received,missing,dup,recovery_s,lat_p50_ms,lat_p95_ms,started,app_s,out_req,out_bytes,notify_req,notify_bytes
+direct-normal-0-r1,1,direct,normal,0,10,10,0,0,,59,70,1797953343,140,75,157304,11,9791
+direct-uplink-300-r1,1,direct,uplink,300,70,23,47,0,,68,100,1797953486,440,74,156568,24,22126
+mailbox-normal-0-r1,1,mailbox,normal,0,10,10,0,0,,1588,2303,1797953927,140,94,681358,0,0
+mailbox-uplink-300-r1,1,mailbox,uplink,300,70,23,47,0,,1437,2263,1797954068,440,257,1081931,0,0
+discovery-normal-0-r1,1,discovery,normal,0,10,10,0,0,,69,90,1797954510,140,76,211305,11,9799
+discovery-uplink-300-r1,1,discovery,uplink,300,70,70,0,12,1.23,75,95,1797954654,440,136,308438,24,22129
