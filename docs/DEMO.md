@@ -1,6 +1,6 @@
 # Demo 流程
 
-整段大約 12 分鐘。手機畫面用 scrcpy 投到 Mac，台下看得到兩個 App 並排：左邊是直接通知，右邊是 Discovery 補回。斷線演兩次，一次是手機開飛航模式（App 端斷線），一次是從 Mac 擋掉 Mini PC 的上行（場域上行斷線）。
+整段大約 12 分鐘。手機畫面用 scrcpy 投到 Mac，台下看得到兩個 App 上下並排：上面是直接通知，下面是 Discovery 補回。斷線演兩次，一次是手機開飛航模式（App 端斷線），一次是從 Mac 擋掉 Mini PC 的上行（場域上行斷線）。
 
 ## 事前準備（Demo 前 10 分鐘）
 
@@ -27,14 +27,14 @@
 
 1. 關掉 Wi-Fi，只用行動數據；確認 Tailscale 開著
 2. 打開 Termux，先執行 `termux-wake-lock`，避免手機進入省電模式
-3. 開兩個 Termux 視窗（左緣往右滑 → New session），分割畫面左右並排
-4. 左邊視窗，直接通知：
+3. Android 的分割畫面放不了兩個 Termux，改用 tmux 切上下兩塊：執行 `tmux`（第一次要先 `pkg install tmux`），按 Ctrl+B 再按 `"`。Ctrl+B 再按方向鍵 ↑ ↓ 切換。scrcpy 投著畫面時，直接用 Mac 的鍵盤打最方便
+4. 上面那塊，直接通知：
 
    ```bash
    cd ~/onem2m && rm -f results/demo-direct.jsonl && python ae/alarm_app.py --mode direct --name demo-direct --port 9091 --log results/demo-direct.jsonl
    ```
 
-5. 右邊視窗，Discovery 補回：
+5. 下面那塊，Discovery 補回：
 
    ```bash
    cd ~/onem2m && rm -f results/demo-disc.jsonl && python ae/alarm_app.py --mode discovery --name demo-disc --port 9092 --log results/demo-disc.jsonl
@@ -66,7 +66,7 @@ cd ~/onem2m/deploy/mn-cse && docker compose run --rm -T sensors python -B /ae/se
 2. 等的時候講：OM2M 1.4.1 送不到通知就丟掉，不會補送，規格裡的 `pendingNotification` 跟 `pollingChannel` 它都沒做
 3. 關掉飛航模式，等 Tailscale 重新連上（大約 10 秒）
 
-要講的：左邊直接通知的「缺」會列出一整段序號；右邊 Discovery 補回幾秒內就補齊，「缺」回到「無」，畫面會寫補回幾筆。
+要講的：上面直接通知的「缺」會列出一整段序號；下面 Discovery 補回幾秒內就補齊，「缺」回到「無」，畫面會寫補回幾筆。
 
 ### 4. 場域上行斷線：擋掉 Mini PC 的對外連線（約 3 分鐘）
 
@@ -78,7 +78,7 @@ cd ~/onem2m && fault-injection/uplink.sh cut 150
 
 這會擋掉 Mini PC 對外送出的通知和外面連進 MN-CSE 的連線，150 秒後自動恢復，只擋這幾個埠，SSH 不受影響。等的時候講：這模擬場域的家用寬頻斷掉，告警還是照樣產生，只是送不出去。
 
-要講的：恢復後，左邊又多一段缺號；右邊照樣補齊。
+要講的：恢復後，上面又多一段缺號；下面照樣補齊。
 
 ### 5. 實驗數據（約 2 分鐘）
 
@@ -86,7 +86,7 @@ cd ~/onem2m && fault-injection/uplink.sh cut 150
 
 ## 收尾
 
-1. 手機兩個 Termux 視窗按 Ctrl+C 結束 App，App 會自己刪掉訂閱
+1. tmux 上下兩塊各按 Ctrl+C 結束 App，App 會自己刪掉訂閱
 2. Mac 的終端機：產生告警的指令按 Ctrl+C；再確認一次斷線規則已經清掉
 
    ```bash
@@ -97,8 +97,8 @@ cd ~/onem2m && fault-injection/uplink.sh cut 150
 
 | 狀況 | 怎麼辦 |
 |---|---|
-| scrcpy 視窗沒出現 | `adb devices` 要看到手機；看不到就換線，或手機通知列把 USB 模式改成「傳輸檔案」 |
+| scrcpy 視窗沒出現，或線碰到後畫面消失 | 重跑上面那行 `scrcpy …`；`adb devices` 要看到手機，看不到就換線，或手機通知列把 USB 模式改成「傳輸檔案」 |
 | App 啟動時說建立訂閱失敗 | 手機的 Tailscale 沒開，或 MN-CSE 連不回手機；開 Tailscale 後重跑 |
-| 關掉飛航模式後右邊一直沒補 | Tailscale 還沒連上，再等 10 秒；還是不行就到 Tailscale App 手動連線 |
+| 關掉飛航模式後下面一直沒補 | Tailscale 還沒連上，再等 10 秒；還是不行就到 Tailscale App 手動連線 |
 | 斷線之後收不到任何告警 | `uplink.sh status` 看是不是規則沒清掉，用 `uplink.sh restore` 清掉 |
 | 現場網路完全不能用 | 播預錄的備援影片 |
