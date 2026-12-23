@@ -7,19 +7,8 @@
 ### Mac
 
 1. 手機用 USB-C 線直接插 Mac 本體，不要經過 Hub。手機的 USB 偵錯要開著
-2. 開手機畫面：
-
-   ```bash
-   scrcpy --stay-awake --window-title "手機（S24）" --max-size 1600
-   ```
-
-3. 開一個終端機，連到 Mini PC：`ssh mini-pc-om2m`，先確認沒有殘留的斷線規則：
-
-   ```bash
-   cd ~/onem2m && fault-injection/uplink.sh status
-   ```
-
-   要看到「沒有斷線規則」。
+2. 在 repo 根目錄開手機畫面：`./demo.sh phone`。Mac 上要下的指令都包在 `demo.sh` 裡，直接打 `./demo.sh` 會列出全部
+3. 另開一個終端機分頁，跑 `./demo.sh check`：手機、兩台 CSE 都要打勾，最後要看到「沒有斷線規則」
 4. 瀏覽器開 OM2M 的網頁介面（MN-CSE 是 Mini PC 的 `:8282/webpage`，IN-CSE 是 VPS 的 `:8080/webpage`，位址用 Tailscale 的），用管理者帳密登入，停在 `AE-AlarmRule/ALARM`
 5. 視窗排版：左半邊手機畫面，右上終端機，右下瀏覽器
 
@@ -50,13 +39,9 @@
 
 ### 2. 正常情況（約 1 分鐘）
 
-在 Mac 的終端機讓電表每 5 秒產生一筆超標讀數，跑 15 分鐘：
+在 Mac 的終端機讓電表每 5 秒產生一筆超標讀數，跑 15 分鐘：`./demo.sh alarms`。
 
-```bash
-cd ~/onem2m/deploy/mn-cse && docker compose run --rm -T sensors python -B /ae/sensors.py --only AE-PowerMeter-F2-01 --interval 5 --over-prob 1 --count 180
-```
-
-這個指令會佔住終端機，斷線指令要另開一個 `ssh mini-pc-om2m` 的分頁來下。
+這個指令會佔住終端機，斷線指令要在另一個分頁下。
 
 要講的：兩邊每 5 秒都收到一筆，序號連續，「缺」那欄是「無」。
 
@@ -70,11 +55,7 @@ cd ~/onem2m/deploy/mn-cse && docker compose run --rm -T sensors python -B /ae/se
 
 ### 4. 場域上行斷線：擋掉 Mini PC 的對外連線（約 3 分鐘）
 
-在另一個終端機分頁：
-
-```bash
-cd ~/onem2m && fault-injection/uplink.sh cut 150
-```
+在另一個終端機分頁：`./demo.sh cut`
 
 這會擋掉 Mini PC 對外送出的通知和外面連進 MN-CSE 的連線，150 秒後自動恢復，只擋這幾個埠，SSH 不受影響。等的時候講：這模擬場域的家用寬頻斷掉，告警還是照樣產生，只是送不出去。
 
@@ -87,18 +68,14 @@ cd ~/onem2m && fault-injection/uplink.sh cut 150
 ## 收尾
 
 1. tmux 上下兩塊各按 Ctrl+C 結束 App，App 會自己刪掉訂閱
-2. Mac 的終端機：產生告警的指令按 Ctrl+C；再確認一次斷線規則已經清掉
-
-   ```bash
-   cd ~/onem2m && fault-injection/uplink.sh restore && fault-injection/uplink.sh status
-   ```
+2. Mac 的終端機：產生告警的指令按 Ctrl+C；再跑 `./demo.sh restore`，確認斷線規則已經清掉
 
 ## 出狀況時
 
 | 狀況 | 怎麼辦 |
 |---|---|
-| scrcpy 視窗沒出現，或線碰到後畫面消失 | 重跑上面那行 `scrcpy …`；`adb devices` 要看到手機，看不到就換線，或手機通知列把 USB 模式改成「傳輸檔案」 |
+| scrcpy 視窗沒出現，或線碰到後畫面消失 | 重跑 `./demo.sh phone`；`adb devices` 要看到手機，看不到就換線，或手機通知列把 USB 模式改成「傳輸檔案」 |
 | App 啟動時說建立訂閱失敗 | 手機的 Tailscale 沒開，或 MN-CSE 連不回手機；開 Tailscale 後重跑 |
 | 關掉飛航模式後下面一直沒補 | Tailscale 還沒連上，再等 10 秒；還是不行就到 Tailscale App 手動連線 |
-| 斷線之後收不到任何告警 | `uplink.sh status` 看是不是規則沒清掉，用 `uplink.sh restore` 清掉 |
+| 斷線之後收不到任何告警 | 跑 `./demo.sh restore` 清掉斷線規則 |
 | 現場網路完全不能用 | 播預錄的備援影片 |
