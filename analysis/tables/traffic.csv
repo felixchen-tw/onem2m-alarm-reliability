@@ -1,0 +1,7 @@
+mode,scenario,kb,kb_no_startup,missing,generated
+direct,normal,167,62,0,10
+direct,uplink,179,74,47,70
+mailbox,normal,681,576,0,10
+mailbox,uplink,1082,977,47,70
+discovery,normal,221,116,0,10
+discovery,uplink,331,226,0,70
