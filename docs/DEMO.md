@@ -27,7 +27,7 @@
 
 1. 關掉 Wi-Fi，只用行動數據；確認 Tailscale 開著
 2. 打開 Termux，先執行 `termux-wake-lock`，避免手機進入省電模式
-3. Android 的分割畫面放不了兩個 Termux，改用 tmux 切上下兩塊：執行 `tmux`（第一次要先 `pkg install tmux`），按 Ctrl+B 再按 `"`。Ctrl+B 再按方向鍵 ↑ ↓ 切換。scrcpy 投著畫面時，直接用 Mac 的鍵盤打最方便
+3. Android 的分割畫面放不了兩個 Termux，改用 tmux 切上下兩塊：執行 `tmux`（第一次要先 `pkg install tmux`），按 Ctrl+B 再按 `"`，再執行 `tmux set -g mouse on`，之後點哪一塊就切到哪一塊。不要用 Ctrl+B 加方向鍵，Mac 會把 Ctrl+方向鍵當成切換桌面。scrcpy 投著畫面時，直接用 Mac 的鍵盤打最方便
 4. 上面那塊，直接通知：
 
    ```bash
