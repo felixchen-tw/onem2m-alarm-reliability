@@ -33,7 +33,8 @@ METER = "AE-PowerMeter-F2-01"
 SSH = ["ssh", "-o", "BatchMode=yes", "mini-pc-om2m"]
 RAW, SUMMARY = ROOT / "experiments/raw", ROOT / "experiments/results/summary.csv"
 FIELDS = ["run", "rep", "mode", "scenario", "outage_s", "generated", "received", "missing", "dup",
-          "recovery_s", "lat_p50_ms", "lat_p95_ms", "started"]
+          "recovery_s", "lat_p50_ms", "lat_p95_ms", "started",
+          "app_s", "out_req", "out_bytes", "notify_req", "notify_bytes"]
 
 
 def runs(reps: int):
@@ -71,12 +72,16 @@ def summarize(run: str, rep: int, mode: str, scenario: str, outage: int, lo: int
     during = [r for r in first.values() if cut and cut <= r["t_gen"] <= back]
     outside = [r["t"] - r["t_gen"] for r in first.values() if r not in during]
     missing = len(gen - set(first))
+    tr = next((r for r in recs if r.get("event") == "traffic"), {})
     return {"run": run, "rep": rep, "mode": mode, "scenario": scenario, "outage_s": outage,
             "generated": len(gen), "received": len(first), "missing": missing,
             "dup": sum(1 for r in recs if r.get("dup") and lo < r.get("seq", 0) <= hi),
             # 斷線中產生的告警全部到齊，才算得出補齊時間
             "recovery_s": round(max(r["t"] for r in during) - back, 2) if during and not missing and back else "",
-            "lat_p50_ms": pct(outside, 0.5), "lat_p95_ms": pct(outside, 0.95), "started": round(started)}
+            "lat_p50_ms": pct(outside, 0.5), "lat_p95_ms": pct(outside, 0.95), "started": round(started),
+            # App 這一側整段執行（含建立、刪除訂閱）的流量；12/22 之前的紀錄沒有，留空
+            "app_s": PRE + outage + POST + LATE if tr else "", "out_req": tr.get("out", ""),
+            "out_bytes": tr.get("out_bytes", ""), "notify_req": tr.get("notify", ""), "notify_bytes": tr.get("notify_bytes", "")}
 
 
 def run_one(run: str, rep: int, mode: str, scenario: str, outage: int, mn: CSE) -> dict:
@@ -124,11 +129,18 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=1)
     ap.add_argument("--only", help="只跑這些組，用組名去掉 -r<次> 的部分，逗號分隔")
+    ap.add_argument("--out", type=Path, default=SUMMARY, help="摘要 CSV，預設 experiments/results/summary.csv")
     a = ap.parse_args()
+    out = a.out
+    global RAW
+    if out.resolve() != SUMMARY:   # 另一份摘要的原始紀錄放子資料夾，不蓋掉主實驗的
+        RAW = RAW / out.stem
+    if out.exists() and next(csv.reader(out.open())) != FIELDS:
+        sys.exit(f"{out} 的欄位跟這版執行器不同，換一個 --out")
     env = load_env()
     mn = CSE(env["MN_URL"], "mn-cse", "mn-name", "CAlarmApp", timeout=5, log=None)
-    SUMMARY.parent.mkdir(parents=True, exist_ok=True)
-    done = {r["run"] for r in csv.DictReader(SUMMARY.open())} if SUMMARY.exists() else set()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    done = {r["run"] for r in csv.DictReader(out.open())} if out.exists() else set()
     only = set(a.only.split(",")) if a.only else None
     todo = [r for r in runs(a.reps) if r[0] not in done and (not only or r[0].rsplit("-r", 1)[0] in only)]
     print(f"要跑 {len(todo)} 組，跳過已完成的 {len(done)} 組", flush=True)
@@ -138,8 +150,8 @@ def main() -> None:
         for i, r in enumerate(todo, 1):
             t = time.time()
             row = run_one(*r, mn)
-            new = not SUMMARY.exists()
-            with SUMMARY.open("a", newline="") as f:
+            new = not out.exists()
+            with out.open("a", newline="") as f:
                 w = csv.DictWriter(f, FIELDS)
                 if new:
                     w.writeheader()

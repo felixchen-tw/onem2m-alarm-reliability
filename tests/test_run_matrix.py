@@ -28,4 +28,9 @@ with tempfile.TemporaryDirectory() as d:
     log.write_text("\n".join(map(json.dumps, recs)))
     row = summarize("x", 1, "discovery", "uplink", 60, 10, 15, log, fault, 0)
     assert row["missing"] == 0 and row["recovery_s"] == 5.0, row
+    assert row["out_req"] == "" and row["app_s"] == "", "沒有流量紀錄就留空"
+    recs.append({"event": "traffic", "out": 40, "out_bytes": 9000, "notify": 5, "notify_bytes": 3000})
+    log.write_text("\n".join(map(json.dumps, recs)))
+    row = summarize("x", 1, "discovery", "uplink", 60, 10, 15, log, fault, 0)
+    assert (row["app_s"], row["out_req"], row["notify_bytes"]) == (200, 40, 3000), row
 print("通過")

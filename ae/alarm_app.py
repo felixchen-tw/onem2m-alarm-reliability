@@ -243,8 +243,9 @@ def main() -> None:
     inc = CSE(env["IN_URL"], "in-cse", "in-name", "CAlarmApp", timeout=2, log=None)
     nu = f"{env['IN_URL']}/~/in-cse/in-name/AE-Mailbox" if a.mode == "mailbox" else f"http://{env['APP_HOST']}:{port}/"
     app = AlarmApp(a.mode, mn, inc, nu, a.log, f"sub-app-{a.name or a.mode}")
+    rx = NotificationReceiver(port=port, on_event=app.on_event)
     if a.mode != "mailbox":
-        NotificationReceiver(port=port, on_event=app.on_event).start()
+        rx.start()
     # 建立訂閱要等 MN-CSE 送完驗證請求，比平常的請求久
     mn.timeout = inc.timeout = 15
     app.start()
@@ -265,6 +266,8 @@ def main() -> None:
     except KeyboardInterrupt:
         pass
     app.unsubscribe()
+    app.write(event="traffic", out=mn.traffic["requests"] + inc.traffic["requests"],
+              out_bytes=mn.traffic["bytes"] + inc.traffic["bytes"], notify=rx.traffic["requests"], notify_bytes=rx.traffic["bytes"])
     print(f"結束：{app.status()}，重複 {app.dups} 筆")
 
 

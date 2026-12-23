@@ -76,6 +76,8 @@ class CSE:
     origin: str = "admin:admin"
     timeout: float = 10.0
     log: list | None = field(default_factory=list)   # 所有請求紀錄，方便寫進結果；長時間執行的 AE 設成 None 不記
+    # 有收到回應的請求數、HTTP 請求加回應的位元組（起始行、標頭、內容；不含 TCP/IP）
+    traffic: dict = field(default_factory=lambda: {"requests": 0, "bytes": 0})
 
     @classmethod
     def from_env(cls, env: dict[str, str]) -> "CSE":
@@ -127,6 +129,9 @@ class CSE:
                 self.log.append({"method": method, "url": url, **resp.summary()})
             return resp
         elapsed = (time.perf_counter() - t0) * 1000
+        sent = len(f"{method} {url} HTTP/1.1\r\n") + sum(len(k) + len(v) + 4 for k, v in headers.items()) + len(data or b"")
+        self.traffic["requests"] += 1
+        self.traffic["bytes"] += sent + len(str(hdrs or "")) + len(raw or b"")
         rsc_h = hdrs.get("X-M2M-RSC") if hdrs else None
         text = raw.decode("utf-8", "replace") if raw else ""
         try:
