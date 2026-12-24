@@ -1,6 +1,6 @@
 # analysis：數據分析與畫圖
 
-`analyze.py` 讀 `experiments/results/` 的 `summary.csv`（5 輪 105 組）和 `traffic.csv`，算出各組條件的指標，並畫成報告與簡報用的圖。需要 matplotlib，只在 Mac 上跑：
+`analyze.py` 讀 `experiments/results/` 的 `summary.csv`（5 輪 105 組）和 `traffic.csv`，算出各組條件的指標，並畫成報告與簡報用的圖。需要 matplotlib，在專案的 conda 環境裡跑（見根目錄 README）：
 
 ```bash
 python3 analysis/analyze.py

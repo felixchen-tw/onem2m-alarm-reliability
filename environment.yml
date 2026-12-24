@@ -1,0 +1,9 @@
+# conda env create -f environment.yml && conda activate onem2m-alarm
+name: onem2m-alarm
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13.18  # 跟 deploy 的 AE 容器（python:3.13.18-alpine）同一版
+  - pip
+  - pip:
+      - -r requirements.txt

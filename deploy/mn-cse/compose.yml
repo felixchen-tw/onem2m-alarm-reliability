@@ -18,7 +18,7 @@ services:
 
   # 場域內的 AE。走容器之間的網路連 MN-CSE，所以上行斷線時照常運作
   alarm-rule: &ae
-    image: python:3.13-alpine
+    image: python:3.13.18-alpine  # 跟根目錄 environment.yml 同一版
     init: true
     command: python -B /ae/alarm_rule.py
     environment:
