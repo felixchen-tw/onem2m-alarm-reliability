@@ -24,7 +24,7 @@ SCEN = {"app": "App 端斷線", "uplink": "場域上行斷線"}
 COLOR = {"direct": "#257de0", "mailbox": "#f47230", "discovery": "#00b894"}   # 預設色盤前三格，已驗證
 STARTUP_KB = 105   # 每種做法啟動時列 ALARM、MAILBOX 各一次當基準，見 experiments/README.md
 
-plt.rcParams.update({"font.family": "PingFang TC", "font.size": 11, "axes.spines.top": False,
+plt.rcParams.update({"font.family": ["PingFang TC", "Heiti TC", "Microsoft JhengHei", "Arial Unicode MS"], "font.size": 11, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.edgecolor": "#888", "axes.labelcolor": "#333",
                      "xtick.color": "#555", "ytick.color": "#555", "figure.dpi": 100, "savefig.dpi": 200})
 

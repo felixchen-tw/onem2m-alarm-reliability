@@ -60,6 +60,15 @@ docs/            實測紀錄、規格對照
 
 需要 Python 3.8 以上（實測用 3.8.10），只用標準函式庫。
 
+用 conda 建環境（Python 3.8，加上畫圖要用的 matplotlib）：
+
+```bash
+conda env create -f environment.yml
+conda activate onem2m-alarm
+```
+
+手機的 Termux 不用 conda，直接用 Termux 的 Python 就能跑告警 App。
+
 ```bash
 cp .env.example .env          # 填入 CSE 位址與帳密
 # 1. 先啟動 OM2M IN-CSE（Lab 環境即可，預設 http://127.0.0.1:8080）
