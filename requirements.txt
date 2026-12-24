@@ -1,2 +1,2 @@
 # 主程式（ae/、tests/、experiments/）只用標準函式庫；這裡只有分析畫圖要用的套件
-matplotlib>=3.7,<3.8
+matplotlib==3.11.2

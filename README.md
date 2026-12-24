@@ -60,7 +60,7 @@ docs/            實測紀錄、規格對照
 
 需要 Python 3.8 以上（實測用 3.8.10），只用標準函式庫。
 
-用 conda 建環境（Python 3.8，加上畫圖要用的 matplotlib）：
+用 conda 建環境，Python 跟部署的 AE 容器一樣是 3.13.18，另外裝畫圖要用的 matplotlib：
 
 ```bash
 conda env create -f environment.yml

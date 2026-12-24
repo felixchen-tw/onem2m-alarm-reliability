@@ -17,7 +17,7 @@ services:
 
   # 把 MN-CSE 送來的告警轉寫進 App 的 MAILBOX；只有 IN-CSE 連得到，不對外開埠
   mailbox:
-    image: python:3.13-alpine
+    image: python:3.13.18-alpine  # 跟根目錄 environment.yml 同一版
     init: true
     command: python -B /ae/mailbox.py
     environment:
