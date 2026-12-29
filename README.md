@@ -12,12 +12,12 @@
 
 ## 比較的做法
 
-| 做法 | 告警怎麼到 App |
-|---|---|
-| 直接通知（基準） | App 透過 Tailscale 連進來，CSE 直接用 HTTP NOTIFY 推給它 |
-| 輪詢信箱 | 告警轉寫進 IN-CSE 上 App 專屬的信箱 container，App 每 2 秒取回一次 |
-| Discovery 主動補回 | App 重新連上後，先確認訂閱還在（不在就重建），再用 Discovery 列出所有告警，挑出還沒收過的取回；重複的依 resourceID 去掉 |
-| MQTT 持久連線（選做） | MN-CSE 與 App 都連 VPS 上的 broker，QoS 1 |
+| 做法                  | 告警怎麼到 App                                                                                                          |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 直接通知（基準）      | App 透過 Tailscale 連進來，CSE 直接用 HTTP NOTIFY 推給它                                                                |
+| 輪詢信箱              | 告警轉寫進 IN-CSE 上 App 專屬的信箱 container，App 每 2 秒取回一次                                                      |
+| Discovery 主動補回    | App 重新連上後，先確認訂閱還在（不在就重建），再用 Discovery 列出所有告警，挑出還沒收過的取回；重複的依 resourceID 去掉 |
+| MQTT 持久連線（選做） | MN-CSE 與 App 都連 VPS 上的 broker，QoS 1                                                                               |
 
 「CSE 補送」（subscription 設 `pn`）和原生 `<pollingChannel>` 長輪詢，實測在 OM2M 1.4.1 上都用不了，所以不放進比較，改當成規格和實作的落差來討論，見 [docs/om2m-static-findings.md](docs/om2m-static-findings.md)。
 
@@ -25,12 +25,12 @@
 
 ## 設備與角色
 
-| 設備 | 角色 |
-|---|---|
-| 台灣 VPS | IN-CSE（OM2M，Docker）、信箱轉寫 AE、MQTT broker（選做）。唯一有公網 IP 的節點 |
-| Debian 13 Mini PC | MN-CSE（OM2M，Docker）、感測器模擬 AE、告警規則 AE；場域上行斷線的故障注入（iptables、tc netem） |
-| Android 手機 | 告警 App AE（Termux + Python），走行動數據（CGNAT 後方），透過 Tailscale 連到兩台 CSE |
-| MacBook | 開發、跑實驗矩陣、Demo 控制台（SSH、scrcpy 鏡像手機）、數據分析。OM2M 不在 Mac 上編，改在 Mini PC 的 Docker 裡編譯 |
+| 設備              | 角色                                                                                                               |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 台灣 VPS          | IN-CSE（OM2M，Docker）、信箱轉寫 AE、MQTT broker（選做）。唯一有公網 IP 的節點                                     |
+| Debian 13 Mini PC | MN-CSE（OM2M，Docker）、感測器模擬 AE、告警規則 AE；場域上行斷線的故障注入（iptables、tc netem）                   |
+| Android 手機      | 告警 App AE（Termux + Python），走行動數據（CGNAT 後方），透過 Tailscale 連到兩台 CSE                              |
+| MacBook           | 開發、跑實驗矩陣、Demo 控制台（SSH、scrcpy 鏡像手機）、數據分析。OM2M 不在 Mac 上編，改在 Mini PC 的 Docker 裡編譯 |
 
 ## 目錄
 
@@ -54,7 +54,7 @@ docs/            實測紀錄、規格對照
 - [x] 三種做法實作、故障注入、實驗執行器，見 [experiments/](experiments/README.md)
 - [x] 12/22 跑完完整實驗：3 種做法 × 3 種斷線情境 × 3 種時長，共 5 輪 105 組，摘要在 [experiments/results/summary.csv](experiments/results/summary.csv)
 - [x] 課程 W13 安全檢核表逐條對照，見 [docs/PLAN.md](docs/PLAN.md) 第 6 節
-- [ ] 分析與 Demo
+- [x] 分析與 Demo
 
 ## 快速開始：OM2M 行為實測
 
